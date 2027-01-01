@@ -109,14 +109,12 @@ TX / RX are top per-direction concurrent AirDrop race averages, not peaks. A das
 3. Uygulamayı açın ve **Ayarlar → Genel → Dil** bölümünden **Türkçe** seçin.
 4. Desteklenen bir Wi-Fi kartınız varsa iPhone/iPad/Mac ile doğrudan AirDrop kullanabilir; kartınız AWDL desteklemiyorsa **OPPO Share**, **Xiaomi Share**, **Quick Share**, **Huawei Share** veya **LocalSend** protokollerini yerel ağda kullanabilirsiniz.
 
-## License & Upstream Attribution
+## License
 
 **GNU General Public License v2.0 only (`GPL-2.0-only`)** — see [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), and the [GPUI 0.3.0 Apache-2.0 linking exception](docs/GPUI.md).
 
-Archura Windrop `v2.0.0` is an independent derivative work of [`AybarsBarut/Archura-Windrop`](https://github.com/AybarsBarut/Archura-Windrop) (`v3.9.4`). All upstream contributor credits, referenced open-source projects, and third-party license notices are preserved verbatim in [docs/CREDITS.md](docs/CREDITS.md).
-
 ### Disclaimer
 
-- Archura Windrop is **not** affiliated with, sponsored by, or endorsed by `AybarsBarut/Archura-Windrop`, Apple, Microsoft, Google, Huawei, Xiaomi, OPPO, vivo, Honor, Intel, MediaTek, Realtek, or Qualcomm.
+- Archura Windrop is **not** affiliated with, sponsored by, or endorsed by Apple, Microsoft, Google, Huawei, Xiaomi, OPPO, vivo, Honor, Intel, MediaTek, Realtek, or Qualcomm.
 - AirDrop, iPhone, iPad, Mac, Windows, Quick Share, Huawei Share, Xiaomi Share, OPPO Share, LocalSend, and all other names are trademarks of their respective owners and are used strictly for descriptive compatibility purposes.
 - This software is experimental and provided "AS IS" under GPL-2.0-only without warranty of any kind. Users are responsible for complying with applicable local radio-frequency and legal regulations.
