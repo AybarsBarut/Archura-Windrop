@@ -4,18 +4,16 @@
 use crate::assets::{WINDROP_ICO, TRAY_BACKGROUND_PNG, TRAY_RECEIVING_PNG, TRAY_WAITING_PNG};
 use crate::chrome::windows_build_number;
 use crate::contract::{RgbaColor, ShellUiSnapshot};
-use crate::d2d::{d2d_color, ensure_com_sta, D2dEnv};
+use crate::d2d::{d2d_color, draw_swirl, ensure_com_sta, fill_droplet, D2dEnv};
 use std::mem::size_of;
 use std::ptr::{null, null_mut};
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 use windows::Win32::Graphics::Direct2D::Common::{
-    D2D1_BEZIER_SEGMENT, D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_BEGIN_HOLLOW,
-    D2D1_FIGURE_END_CLOSED, D2D1_FIGURE_END_OPEN, D2D_POINT_2F, D2D_RECT_F, D2D_SIZE_F,
+    D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_END_CLOSED, D2D_POINT_2F, D2D_RECT_F,
 };
 use windows::Win32::Graphics::Direct2D::{
-    ID2D1Bitmap, ID2D1RenderTarget, ID2D1SolidColorBrush, D2D1_ARC_SEGMENT, D2D1_ARC_SIZE_LARGE,
-    D2D1_ARC_SIZE_SMALL, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, D2D1_ELLIPSE,
-    D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
+    ID2D1Bitmap, ID2D1RenderTarget, ID2D1SolidColorBrush,
+    D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, D2D1_ELLIPSE,
 };
 use windows::Win32::Graphics::Gdi::{
     CreateBitmap, CreateDIBSection, DeleteObject, BITMAPINFO, BITMAPINFOHEADER, BI_RGB,
@@ -151,67 +149,16 @@ fn draw_mono_bgra(
         radiusX: r * k,
         radiusY: r * k,
     };
-    let arc = |x: f32, y: f32, r: f32, sweep, arc_size| D2D1_ARC_SEGMENT {
-        point: p(x, y),
-        size: D2D_SIZE_F {
-            width: r * k,
-            height: r * k,
-        },
-        rotationAngle: 0.0,
-        sweepDirection: sweep,
-        arcSize: arc_size,
-    };
     let (bx, by) = (24.5f32, 24.5f32);
 
-    let mut px = render_layer(&env, size, color, |rt, brush| unsafe {
-        let path = env.d2d.CreatePathGeometry()?;
-        let sink = path.Open()?;
-        sink.BeginFigure(p(17.2, 2.1), D2D1_FIGURE_BEGIN_FILLED);
-        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-            point1: p(22.5, 9.4),
-            point2: p(26.5, 14.6),
-            point3: p(26.5, 20.1),
-        });
-        sink.AddArc(&arc(
-            5.5,
-            20.1,
-            10.5,
-            D2D1_SWEEP_DIRECTION_CLOCKWISE,
-            D2D1_ARC_SIZE_SMALL,
-        ));
-        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-            point1: p(5.5, 14.6),
-            point2: p(9.5, 9.4),
-            point3: p(14.8, 2.1),
-        });
-        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-            point1: p(15.4, 1.3),
-            point2: p(16.6, 1.3),
-            point3: p(17.2, 2.1),
-        });
-        sink.EndFigure(D2D1_FIGURE_END_CLOSED);
-        sink.Close()?;
-        rt.FillGeometry(&path, brush, None);
-        Ok(())
+    let sz = size as f32;
+    let mut px = render_layer(&env, size, color, |rt, brush| {
+        fill_droplet(&env, rt, 0.0, 0.0, sz, brush)
     })?;
 
     // Everything in this layer is cut out of the droplet.
     let cut = render_layer(&env, size, RgbaColor::rgb(0, 0, 0), |rt, brush| unsafe {
-        let path = env.d2d.CreatePathGeometry()?;
-        let sink = path.Open()?;
-        sink.BeginFigure(p(3.0, 21.9), D2D1_FIGURE_BEGIN_HOLLOW);
-        sink.AddLine(p(16.7, 21.9));
-        sink.AddArc(&arc(
-            13.2,
-            18.4,
-            3.5,
-            D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
-            D2D1_ARC_SIZE_LARGE,
-        ));
-        sink.EndFigure(D2D1_FIGURE_END_OPEN);
-        sink.Close()?;
-        let style = env.round_cap_stroke(false)?;
-        rt.DrawGeometry(&path, brush, 2.6 * k, &style);
+        draw_swirl(&env, rt, 0.0, 0.0, sz, brush)?;
         if state != TrayReceiveState::Idle {
             rt.FillEllipse(&circle(bx, by, 8.5), brush);
         }
@@ -756,6 +703,28 @@ mod transfer_icon_tests {
             for (x, y) in [(0, 0), (31, 0), (0, 31)] {
                 assert_eq!(alpha(&px, x, y), 0, "{state:?} has an opaque background");
             }
+        }
+    }
+
+    #[test]
+    fn brand_mark_is_the_droplet() {
+        ensure_com_sta();
+        let env = D2dEnv::new().unwrap();
+        let blue = RgbaColor::rgb(0, 110, 220);
+        let white = RgbaColor::rgb(255, 255, 255);
+        let px = render_layer(&env, 32, blue, |rt, _| {
+            crate::d2d::draw_cat_mark(&env, rt, 0.0, 0.0, 32.0, blue, white);
+            Ok(())
+        })
+        .unwrap();
+        let at = |x: usize, y: usize| &px[4 * (y * 32 + x)..][..4];
+        assert_eq!(at(16, 6), [220, 110, 0, 255]);
+        assert_eq!(at(12, 21), [255, 255, 255, 255]);
+        // No ears, and the swirl does not stick out on the left.
+        assert_eq!(at(6, 5)[3], 0);
+        assert_eq!(at(3, 21)[3], 0);
+        if let Some(out) = std::env::var_os("WINDROP_GLYPH_QA") {
+            std::fs::write(std::path::PathBuf::from(out).join("mark-32.bgra"), &px).unwrap();
         }
     }
 

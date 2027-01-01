@@ -18,7 +18,7 @@ use windows::Win32::Graphics::Direct2D::{
     D2D1_ARC_SIZE_SMALL, D2D1_CAP_STYLE_ROUND, D2D1_DASH_STYLE_CUSTOM, D2D1_DASH_STYLE_SOLID,
     D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1_RENDER_TARGET_PROPERTIES,
     D2D1_RENDER_TARGET_TYPE_SOFTWARE, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES,
-    D2D1_SWEEP_DIRECTION_CLOCKWISE,
+    D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
 };
 use windows::Win32::Graphics::DirectWrite::{
     DWriteCreateFactory, IDWriteFactory, IDWriteTextFormat, IDWriteTextLayout,
@@ -443,89 +443,114 @@ pub fn draw_airdrop_mark(
     }
 }
 
-/// Draws the cat silhouette mark matching `app/assets/cat-mark.svg` (32x32 viewBox).
-pub fn draw_cat_mark(
+/// Fills the droplet of `app/assets/windrop.png` in a `size`x`size` box at (`x`, `y`).
+pub fn fill_droplet(
     env: &D2dEnv,
     rt: &ID2D1RenderTarget,
     x: f32,
     y: f32,
     size: f32,
-    fur: RgbaColor,
-    eye: RgbaColor,
-) {
+    brush: &ID2D1SolidColorBrush,
+) -> windows::core::Result<()> {
     let s = size / 32.0;
     let p = |px: f32, py: f32| D2D_POINT_2F {
         x: x + px * s,
         y: y + py * s,
     };
     unsafe {
-        if let Ok(path) = env.d2d.CreatePathGeometry() {
-            if let Ok(sink) = path.Open() {
-                sink.BeginFigure(p(16.0, 6.32), D2D1_FIGURE_BEGIN_FILLED);
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(17.97, 6.32),
-                    point2: p(19.35, 6.75),
-                    point3: p(20.5, 7.12),
-                });
-                sink.AddLine(p(26.3, 2.46));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(26.96, 1.92),
-                    point2: p(28.0, 2.03),
-                    point3: p(28.1, 3.23),
-                });
-                sink.AddLine(p(28.87, 12.6));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(29.81, 13.78),
-                    point2: p(30.5, 16.1),
-                    point3: p(30.5, 19.0),
-                });
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(30.5, 26.29),
-                    point2: p(23.59, 29.89),
-                    point3: p(16.0, 29.89),
-                });
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(8.41, 29.89),
-                    point2: p(1.5, 26.29),
-                    point3: p(1.5, 19.0),
-                });
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(1.5, 16.1),
-                    point2: p(2.19, 13.78),
-                    point3: p(3.13, 12.6),
-                });
-                sink.AddLine(p(3.9, 3.23));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(4.0, 2.03),
-                    point2: p(5.04, 1.92),
-                    point3: p(5.7, 2.46),
-                });
-                sink.AddLine(p(11.5, 7.12));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(12.65, 6.75),
-                    point2: p(14.03, 6.32),
-                    point3: p(16.0, 6.32),
-                });
-                sink.EndFigure(D2D1_FIGURE_END_CLOSED);
-                if sink.Close().is_ok() {
-                    if let Ok(b) = brush(rt, fur) {
-                        rt.FillGeometry(&path, &b, None);
-                    }
-                }
-            }
-        }
-        if let Ok(eb) = brush(rt, eye) {
-            for (ex, ey) in [(10.82f32, 18.56f32), (21.18f32, 18.56f32)] {
-                rt.FillEllipse(
-                    &windows::Win32::Graphics::Direct2D::D2D1_ELLIPSE {
-                        point: p(ex, ey),
-                        radiusX: 1.75 * s,
-                        radiusY: 1.75 * s,
-                    },
-                    &eb,
-                );
-            }
-        }
+        let path = env.d2d.CreatePathGeometry()?;
+        let sink = path.Open()?;
+        sink.BeginFigure(p(17.2, 2.1), D2D1_FIGURE_BEGIN_FILLED);
+        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
+            point1: p(22.5, 9.4),
+            point2: p(26.5, 14.6),
+            point3: p(26.5, 20.1),
+        });
+        sink.AddArc(&D2D1_ARC_SEGMENT {
+            point: p(5.5, 20.1),
+            size: D2D_SIZE_F {
+                width: 10.5 * s,
+                height: 10.5 * s,
+            },
+            rotationAngle: 0.0,
+            sweepDirection: D2D1_SWEEP_DIRECTION_CLOCKWISE,
+            arcSize: D2D1_ARC_SIZE_SMALL,
+        });
+        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
+            point1: p(5.5, 14.6),
+            point2: p(9.5, 9.4),
+            point3: p(14.8, 2.1),
+        });
+        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
+            point1: p(15.4, 1.3),
+            point2: p(16.6, 1.3),
+            point3: p(17.2, 2.1),
+        });
+        sink.EndFigure(D2D1_FIGURE_END_CLOSED);
+        sink.Close()?;
+        rt.FillGeometry(&path, brush, None);
+    }
+    Ok(())
+}
+
+/// Draws the wind swirl that runs into the droplet from its left edge, in the same box.
+pub fn draw_swirl(
+    env: &D2dEnv,
+    rt: &ID2D1RenderTarget,
+    x: f32,
+    y: f32,
+    size: f32,
+    brush: &ID2D1SolidColorBrush,
+) -> windows::core::Result<()> {
+    let s = size / 32.0;
+    let p = |px: f32, py: f32| D2D_POINT_2F {
+        x: x + px * s,
+        y: y + py * s,
+    };
+    unsafe {
+        let path = env.d2d.CreatePathGeometry()?;
+        let sink = path.Open()?;
+        sink.BeginFigure(p(5.3, 21.9), D2D1_FIGURE_BEGIN_HOLLOW);
+        sink.AddLine(p(16.7, 21.9));
+        sink.AddArc(&D2D1_ARC_SEGMENT {
+            point: p(13.2, 18.4),
+            size: D2D_SIZE_F {
+                width: 3.5 * s,
+                height: 3.5 * s,
+            },
+            rotationAngle: 0.0,
+            sweepDirection: D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
+            arcSize: D2D1_ARC_SIZE_LARGE,
+        });
+        sink.EndFigure(D2D1_FIGURE_END_OPEN);
+        sink.Close()?;
+        // Flat at the droplet's edge, so nothing sticks out of it; round at the inner end.
+        rt.DrawGeometry(&path, brush, 2.6 * s, None);
+        rt.FillEllipse(
+            &windows::Win32::Graphics::Direct2D::D2D1_ELLIPSE {
+                point: p(13.2, 18.4),
+                radiusX: 1.3 * s,
+                radiusY: 1.3 * s,
+            },
+            brush,
+        );
+    }
+    Ok(())
+}
+
+/// Draws the brand mark (theme `brandMark: "cat"`), matching `app/assets/cat-mark.svg`.
+pub fn draw_cat_mark(
+    env: &D2dEnv,
+    rt: &ID2D1RenderTarget,
+    x: f32,
+    y: f32,
+    size: f32,
+    body: RgbaColor,
+    swirl: RgbaColor,
+) {
+    if let (Ok(body), Ok(swirl)) = (brush(rt, body), brush(rt, swirl)) {
+        let _ = fill_droplet(env, rt, x, y, size, &body);
+        let _ = draw_swirl(env, rt, x, y, size, &swirl);
     }
 }
 

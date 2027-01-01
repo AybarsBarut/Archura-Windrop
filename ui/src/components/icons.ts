@@ -135,12 +135,12 @@ export function airDropMarkSvg(colorCss = 'currentColor', size = 20): string {
   return wrap(inner, size, '0 0 20 20', 'nd-airdrop-mark');
 }
 
-/** The black cat (app/assets/cat-mark.svg) on its 32 x 32 grid. */
+/** The droplet mark (app/assets/cat-mark.svg) on its 32 x 32 grid. */
 export function catMarkSvg(size = 32): string {
   const inner =
-    '<path fill="#111111" d="M 16.0,6.32 C 17.97,6.32 19.35,6.75 20.5,7.12 L 26.3,2.46 C 26.96,1.92 28.0,2.03 28.1,3.23 L 28.87,12.6 C 29.81,13.78 30.5,16.1 30.5,19.0 C 30.5,26.29 23.59,29.89 16.0,29.89 C 8.41,29.89 1.5,26.29 1.5,19.0 C 1.5,16.1 2.19,13.78 3.13,12.6 L 3.9,3.23 C 4.0,2.03 5.04,1.92 5.7,2.46 L 11.5,7.12 C 12.65,6.75 14.03,6.32 16.0,6.32 Z"/>' +
-    '<circle cx="10.82" cy="18.56" r="1.75" fill="#FFFFFF"/>' +
-    '<circle cx="21.18" cy="18.56" r="1.75" fill="#FFFFFF"/>';
+    '<path fill="#111111" d="M17.2 2.1C22.5 9.4 26.5 14.6 26.5 20.1A10.5 10.5 0 0 1 5.5 20.1C5.5 14.6 9.5 9.4 14.8 2.1C15.4 1.3 16.6 1.3 17.2 2.1Z"/>' +
+    '<path fill="none" stroke="#FFFFFF" stroke-width="2.6" d="M5.3 21.9H16.7A3.5 3.5 0 1 0 13.2 18.4"/>' +
+    '<circle cx="13.2" cy="18.4" r="1.3" fill="#FFFFFF"/>';
   return wrap(inner, size, '0 0 32 32', 'nd-cat-mark');
 }
 
