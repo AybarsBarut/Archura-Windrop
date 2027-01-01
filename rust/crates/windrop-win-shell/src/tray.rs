@@ -9,10 +9,13 @@ use std::mem::size_of;
 use std::ptr::{null, null_mut};
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 use windows::Win32::Graphics::Direct2D::Common::{
-    D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_END_CLOSED, D2D_POINT_2F, D2D_RECT_F,
+    D2D1_BEZIER_SEGMENT, D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_BEGIN_HOLLOW,
+    D2D1_FIGURE_END_CLOSED, D2D1_FIGURE_END_OPEN, D2D_POINT_2F, D2D_RECT_F, D2D_SIZE_F,
 };
 use windows::Win32::Graphics::Direct2D::{
-    ID2D1Bitmap, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, D2D1_ELLIPSE,
+    ID2D1Bitmap, ID2D1RenderTarget, ID2D1SolidColorBrush, D2D1_ARC_SEGMENT, D2D1_ARC_SIZE_LARGE,
+    D2D1_ARC_SIZE_SMALL, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, D2D1_ELLIPSE,
+    D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
 };
 use windows::Win32::Graphics::Gdi::{
     CreateBitmap, CreateDIBSection, DeleteObject, BITMAPINFO, BITMAPINFOHEADER, BI_RGB,
@@ -108,193 +111,205 @@ pub fn taskbar_is_light() -> bool {
     }
 }
 
-/// Draws the monochrome cat-head glyph at `size`x`size` in straight BGRA (`len = size * size * 4`).
-pub fn draw_glyph_bgra(size: u32, color: RgbaColor) -> windows::core::Result<Vec<u8>> {
-    ensure_com_sta();
-    let env = D2dEnv::new()?;
-    let scale = size as f32 / 32.0;
-
-    // 1. Render head + two ears
-    let (bmp_head, rt_head) = env.create_wic_target(size, size, 96.0)?;
+/// Renders one antialiased layer in `color` on a transparent `size`x`size` canvas.
+fn render_layer(
+    env: &D2dEnv,
+    size: u32,
+    color: RgbaColor,
+    draw: impl FnOnce(&ID2D1RenderTarget, &ID2D1SolidColorBrush) -> windows::core::Result<()>,
+) -> windows::core::Result<Vec<u8>> {
+    let (bmp, rt) = env.create_wic_target(size, size, 96.0)?;
     unsafe {
-        let b = rt_head.CreateSolidColorBrush(&d2d_color(color), None)?;
-        rt_head.BeginDraw();
-        rt_head.Clear(Some(&D2D1_COLOR_F {
-            r: 0.0,
-            g: 0.0,
-            b: 0.0,
-            a: 0.0,
-        }));
-        rt_head.FillEllipse(
-            &D2D1_ELLIPSE {
-                point: D2D_POINT_2F {
-                    x: 16.0 * scale,
-                    y: 19.25 * scale,
-                },
-                radiusX: 13.0 * scale,
-                radiusY: 9.75 * scale,
-            },
-            &b,
-        );
-        for tri in [
-            [(4.0f32, 18.0f32), (6.0, 2.5), (15.5, 11.0)],
-            [(28.0, 18.0), (26.0, 2.5), (16.5, 11.0)],
-        ] {
-            let path = env.d2d.CreatePathGeometry()?;
-            let sink = path.Open()?;
-            sink.BeginFigure(
-                D2D_POINT_2F {
-                    x: tri[0].0 * scale,
-                    y: tri[0].1 * scale,
-                },
-                D2D1_FIGURE_BEGIN_FILLED,
-            );
-            sink.AddLine(D2D_POINT_2F {
-                x: tri[1].0 * scale,
-                y: tri[1].1 * scale,
-            });
-            sink.AddLine(D2D_POINT_2F {
-                x: tri[2].0 * scale,
-                y: tri[2].1 * scale,
-            });
-            sink.EndFigure(D2D1_FIGURE_END_CLOSED);
-            sink.Close()?;
-            rt_head.FillGeometry(&path, &b, None);
-        }
-        rt_head.EndDraw(None, None)?;
+        let brush = rt.CreateSolidColorBrush(&d2d_color(color), None)?;
+        rt.BeginDraw();
+        rt.Clear(Some(&D2D1_COLOR_F::default()));
+        let drawn = draw(&rt, &brush);
+        rt.EndDraw(None, None)?;
+        drawn?;
     }
-
-    // 2. Render eyes coverage mask
-    let (bmp_eyes, rt_eyes) = env.create_wic_target(size, size, 96.0)?;
-    unsafe {
-        let eb = rt_eyes.CreateSolidColorBrush(
-            &D2D1_COLOR_F {
-                r: 0.0,
-                g: 0.0,
-                b: 0.0,
-                a: 1.0,
-            },
-            None,
-        )?;
-        rt_eyes.BeginDraw();
-        rt_eyes.Clear(Some(&D2D1_COLOR_F {
-            r: 0.0,
-            g: 0.0,
-            b: 0.0,
-            a: 0.0,
-        }));
-        for (ex, ey) in [(11.5f32, 19.4f32), (20.5f32, 19.4f32)] {
-            rt_eyes.FillEllipse(
-                &D2D1_ELLIPSE {
-                    point: D2D_POINT_2F {
-                        x: ex * scale,
-                        y: ey * scale,
-                    },
-                    radiusX: 2.3 * scale,
-                    radiusY: 2.3 * scale,
-                },
-                &eb,
-            );
-        }
-        rt_eyes.EndDraw(None, None)?;
-    }
-
-    let mut head_px = copy_wic_bgra(&env, &bmp_head, size)?;
-    let eyes_px = copy_wic_bgra(&env, &bmp_eyes, size)?;
-
-    for i in (0..head_px.len()).step_by(4) {
-        let cut = eyes_px[i + 3] as u32;
-        if cut == 0 {
-            continue;
-        }
-        let a = head_px[i + 3] as u32;
-        head_px[i + 3] = ((a * (255 - cut)) / 255) as u8;
-    }
-    Ok(head_px)
+    copy_wic_bgra(env, &bmp, size)
 }
 
-/// Draws `Waiting` or `Receiving` icon at `size`x`size` in straight BGRA.
+/// Draws the monochrome droplet glyph at `size`x`size` in straight BGRA (`len = size * size * 4`).
+pub fn draw_glyph_bgra(size: u32, color: RgbaColor) -> windows::core::Result<Vec<u8>> {
+    draw_mono_bgra(size, color, TrayReceiveState::Idle)
+}
+
+/// The droplet and wind swirl of `app/assets/windrop.png`, on a 32x32 grid. Transfer
+/// states add a badge: a dot (waiting), a down arrow (receiving) or an up arrow (sending).
+fn draw_mono_bgra(
+    size: u32,
+    color: RgbaColor,
+    state: TrayReceiveState,
+) -> windows::core::Result<Vec<u8>> {
+    ensure_com_sta();
+    let env = D2dEnv::new()?;
+    let k = size as f32 / 32.0;
+    let p = |x: f32, y: f32| D2D_POINT_2F { x: x * k, y: y * k };
+    let circle = |x: f32, y: f32, r: f32| D2D1_ELLIPSE {
+        point: p(x, y),
+        radiusX: r * k,
+        radiusY: r * k,
+    };
+    let arc = |x: f32, y: f32, r: f32, sweep, arc_size| D2D1_ARC_SEGMENT {
+        point: p(x, y),
+        size: D2D_SIZE_F {
+            width: r * k,
+            height: r * k,
+        },
+        rotationAngle: 0.0,
+        sweepDirection: sweep,
+        arcSize: arc_size,
+    };
+    let (bx, by) = (24.5f32, 24.5f32);
+
+    let mut px = render_layer(&env, size, color, |rt, brush| unsafe {
+        let path = env.d2d.CreatePathGeometry()?;
+        let sink = path.Open()?;
+        sink.BeginFigure(p(17.2, 2.1), D2D1_FIGURE_BEGIN_FILLED);
+        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
+            point1: p(22.5, 9.4),
+            point2: p(26.5, 14.6),
+            point3: p(26.5, 20.1),
+        });
+        sink.AddArc(&arc(
+            5.5,
+            20.1,
+            10.5,
+            D2D1_SWEEP_DIRECTION_CLOCKWISE,
+            D2D1_ARC_SIZE_SMALL,
+        ));
+        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
+            point1: p(5.5, 14.6),
+            point2: p(9.5, 9.4),
+            point3: p(14.8, 2.1),
+        });
+        sink.AddBezier(&D2D1_BEZIER_SEGMENT {
+            point1: p(15.4, 1.3),
+            point2: p(16.6, 1.3),
+            point3: p(17.2, 2.1),
+        });
+        sink.EndFigure(D2D1_FIGURE_END_CLOSED);
+        sink.Close()?;
+        rt.FillGeometry(&path, brush, None);
+        Ok(())
+    })?;
+
+    // Everything in this layer is cut out of the droplet.
+    let cut = render_layer(&env, size, RgbaColor::rgb(0, 0, 0), |rt, brush| unsafe {
+        let path = env.d2d.CreatePathGeometry()?;
+        let sink = path.Open()?;
+        sink.BeginFigure(p(3.0, 21.9), D2D1_FIGURE_BEGIN_HOLLOW);
+        sink.AddLine(p(16.7, 21.9));
+        sink.AddArc(&arc(
+            13.2,
+            18.4,
+            3.5,
+            D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
+            D2D1_ARC_SIZE_LARGE,
+        ));
+        sink.EndFigure(D2D1_FIGURE_END_OPEN);
+        sink.Close()?;
+        let style = env.round_cap_stroke(false)?;
+        rt.DrawGeometry(&path, brush, 2.6 * k, &style);
+        if state != TrayReceiveState::Idle {
+            rt.FillEllipse(&circle(bx, by, 8.5), brush);
+        }
+        Ok(())
+    })?;
+    for (out, cut) in px.chunks_exact_mut(4).zip(cut.chunks_exact(4)) {
+        out[3] = (out[3] as u32 * (255 - cut[3] as u32) / 255) as u8;
+    }
+
+    if state != TrayReceiveState::Idle {
+        let badge = render_layer(&env, size, color, |rt, brush| unsafe {
+            // +1 points down, -1 points up.
+            let dir = match state {
+                TrayReceiveState::Receiving => 1.0,
+                TrayReceiveState::Sending => -1.0,
+                _ => {
+                    rt.FillEllipse(&circle(bx, by, 5.0), brush);
+                    return Ok(());
+                }
+            };
+            let path = env.d2d.CreatePathGeometry()?;
+            let sink = path.Open()?;
+            sink.BeginFigure(p(bx, by + 6.5 * dir), D2D1_FIGURE_BEGIN_FILLED);
+            for (x, y) in [
+                (-6.5, 0.0),
+                (-2.0, 0.0),
+                (-2.0, -6.5),
+                (2.0, -6.5),
+                (2.0, 0.0),
+                (6.5, 0.0),
+            ] {
+                sink.AddLine(p(bx + x, by + y * dir));
+            }
+            sink.EndFigure(D2D1_FIGURE_END_CLOSED);
+            sink.Close()?;
+            rt.FillGeometry(&path, brush, None);
+            Ok(())
+        })?;
+        for (out, badge) in px.chunks_exact_mut(4).zip(badge.chunks_exact(4)) {
+            if badge[3] > out[3] {
+                out.copy_from_slice(badge);
+            }
+        }
+    }
+    // Fully transparent pixels come back black; keep the glyph one flat colour.
+    for out in px.chunks_exact_mut(4) {
+        out[..3].copy_from_slice(&[color.b, color.g, color.r]);
+    }
+    Ok(px)
+}
+
+/// Draws a transfer-state icon at `size`x`size` in straight BGRA.
 pub fn draw_receive_state_bgra(
     size: u32,
     state: TrayReceiveState,
     monochrome: Option<RgbaColor>,
 ) -> windows::core::Result<Vec<u8>> {
+    if let Some(fg) = monochrome {
+        return draw_mono_bgra(size, fg, state);
+    }
     ensure_com_sta();
     let env = D2dEnv::new()?;
-    let (bmp, rt) = env.create_wic_target(size, size, 96.0)?;
     let src_bytes = match state {
         TrayReceiveState::Waiting => TRAY_WAITING_PNG,
         _ => TRAY_RECEIVING_PNG,
     };
-
-    unsafe {
-        rt.BeginDraw();
-        rt.Clear(Some(&D2D1_COLOR_F {
-            r: 0.0,
-            g: 0.0,
-            b: 0.0,
-            a: 0.0,
-        }));
+    // The layer's colour is only used for the sending badge.
+    render_layer(&env, size, RgbaColor::rgb(139, 92, 246), |rt, brush| unsafe {
         let sz = size as f32;
-        if let Some(src_bmp) = env.decode_bitmap_from_bytes(&rt, src_bytes) {
-            if monochrome.is_none() {
-                if let Some(bg_bmp) = env.decode_bitmap_from_bytes(&rt, TRAY_BACKGROUND_PNG) {
-                    draw_bitmap_hq(&rt, &bg_bmp, 0.0, 0.0, sz, sz);
-                }
-                let inset = (size as f64 / 8.0).round() as f32;
-                let inner = (sz - 2.0 * inset).max(1.0);
-                draw_bitmap_hq(&rt, &src_bmp, inset, inset, inner, inner);
-            } else {
-                draw_bitmap_hq(&rt, &src_bmp, 0.0, 0.0, sz, sz);
+        if let Some(src_bmp) = env.decode_bitmap_from_bytes(rt, src_bytes) {
+            if let Some(bg_bmp) = env.decode_bitmap_from_bytes(rt, TRAY_BACKGROUND_PNG) {
+                draw_bitmap_hq(rt, &bg_bmp, 0.0, 0.0, sz, sz);
+            }
+            let inset = (size as f64 / 8.0).round() as f32;
+            let inner = (sz - 2.0 * inset).max(1.0);
+            draw_bitmap_hq(rt, &src_bmp, inset, inset, inner, inner);
+            if state == TrayReceiveState::Sending {
+                // Recolour the badge of tray-receiving.png: centre (100,103), radius 17 of 128.
+                let at = |v: f32| inset + inner * v / 128.0;
+                rt.FillEllipse(
+                    &D2D1_ELLIPSE {
+                        point: D2D_POINT_2F {
+                            x: at(100.0),
+                            y: at(103.0),
+                        },
+                        radiusX: inner * 17.0 / 128.0,
+                        radiusY: inner * 17.0 / 128.0,
+                    },
+                    brush,
+                );
             }
         }
-        rt.EndDraw(None, None)?;
-    }
-
-    let mut px = copy_wic_bgra(&env, &bmp, size)?;
-    if state == TrayReceiveState::Sending {
-        // Mirror only the arrow within the cat, not its ears or the tray plate.
-        // The normalized arrow box in tray-receiving.png is (28,33)..(99,119)/126.
-        let n = size as usize;
-        let inset = if monochrome.is_some() {
-            0
-        } else {
-            (size as f64 / 8.).round() as usize
-        };
-        let edge = |v: usize| inset + ((n - 2 * inset) * v + 63) / 126;
-        let (top, end) = (edge(32), edge(120));
-        for y in top..(top + end) / 2 {
-            for x in edge(27)..edge(100) {
-                for channel in 0..4 {
-                    px.swap(
-                        4 * (y * n + x) + channel,
-                        4 * ((end - 1 - (y - top)) * n + x) + channel,
-                    );
-                }
-            }
-        }
-    }
-    if let Some(fg) = monochrome {
-        for i in (0..px.len()).step_by(4) {
-            let b = px[i] as f32 / 255.0;
-            let g = px[i + 1] as f32 / 255.0;
-            let r = px[i + 2] as f32 / 255.0;
-            let a = px[i + 3] as f32;
-            let max = r.max(g).max(b);
-            let min = r.min(g).min(b);
-            let brightness = (max + min) * 0.5;
-            let coverage = ((brightness - 0.18) / 0.25).clamp(0.0, 1.0);
-            px[i] = fg.b;
-            px[i + 1] = fg.g;
-            px[i + 2] = fg.r;
-            px[i + 3] = (a * coverage).round().clamp(0.0, 255.0) as u8;
-        }
-    }
-    Ok(px)
+        Ok(())
+    })
 }
 
 unsafe fn draw_bitmap_hq(
-    rt: &windows::Win32::Graphics::Direct2D::ID2D1RenderTarget,
+    rt: &ID2D1RenderTarget,
     bmp: &ID2D1Bitmap,
     x: f32,
     y: f32,
@@ -726,6 +741,25 @@ mod transfer_icon_tests {
     }
 
     #[test]
+    fn mono_glyphs_show_the_droplet_on_a_transparent_background() {
+        let white = RgbaColor::rgb(255, 255, 255);
+        let alpha = |px: &[u8], x: usize, y: usize| px[4 * (y * 32 + x) + 3];
+        let idle = draw_glyph_bgra(32, white).unwrap();
+        // The droplet's tip is at the top centre, where the old cat had a gap between its ears.
+        assert!(alpha(&idle, 16, 4) > 200);
+        assert_eq!(alpha(&idle, 6, 5), 0);
+        // The wind swirl is cut out of it.
+        assert!(alpha(&idle, 14, 22) < 60);
+        use TrayReceiveState::*;
+        for state in [Waiting, Receiving, Sending] {
+            let px = draw_receive_state_bgra(32, state, Some(white)).unwrap();
+            for (x, y) in [(0, 0), (31, 0), (0, 31)] {
+                assert_eq!(alpha(&px, x, y), 0, "{state:?} has an opaque background");
+            }
+        }
+    }
+
+    #[test]
     fn native_transfer_glyphs() {
         use TrayReceiveState::*;
         for size in [16u32, 20, 24, 32, 48, 64] {
@@ -735,7 +769,10 @@ mod transfer_icon_tests {
                 Some(RgbaColor::rgb(0, 0, 0)),
             ] {
                 let mut images = Vec::new();
-                for state in [Waiting, Receiving, Sending] {
+                for state in [Idle, Waiting, Receiving, Sending] {
+                    if state == Idle && fg.is_none() {
+                        continue; // Colour idle is windrop.ico itself.
+                    }
                     let bytes = draw_receive_state_bgra(size, state, fg).unwrap();
                     assert_eq!(bytes.len(), (4 * size * size) as usize);
                     assert!(bytes.chunks_exact(4).any(|p| p[3] > 200));
@@ -754,15 +791,15 @@ mod transfer_icon_tests {
                     }
                     images.push(bytes);
                 }
-                assert_ne!(images[0], images[1]);
-                assert_ne!(images[1], images[2]);
-                assert_ne!(images[0], images[2]);
+                for (i, a) in images.iter().enumerate() {
+                    assert!(images[i + 1..].iter().all(|b| a != b));
+                }
             }
         }
         assert!(tray_refresh_due(true, true, 12, 1));
         assert!(!tray_refresh_due(false, true, 999, 0));
         assert!(tray_refresh_due(false, true, 1000, 0));
-        println!("54 native transfer glyphs: 16/20/24/32/48/64 px x colour/light/dark x waiting/receiving/sending; HICON create/destroy OK");
+        println!("66 native tray glyphs: 16/20/24/32/48/64 px x colour/light/dark x idle (mono)/waiting/receiving/sending; HICON create/destroy OK");
     }
     #[test]
     #[ignore = "interactive Windows shell; uses a private short-lived notification icon"]
