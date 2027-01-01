@@ -583,7 +583,7 @@ fn cmd_export_locale_source(path: &Path) -> std::process::ExitCode {
 
 fn cmd_selftest() -> std::process::ExitCode {
     windrop_transfer::time::register_exif_time_reader(windrop_media::exif::read_shooting_time);
-    if windrop_core::APP_VERSION != "2.0.0" {
+    if windrop_core::APP_VERSION != "2.0.1" {
         eprintln!("windrop-cli selftest failed: APP_VERSION");
         return std::process::ExitCode::FAILURE;
     }

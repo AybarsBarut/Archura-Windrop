@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.1
+
+- New droplet logo in the system tray, the drag-and-drop window and the radar view.
+- One-colour tray icon no longer turns into a solid square during transfers.
+
 ## v2.0.0 (Stable)
 
 ### Major upgrade — Multi-protocol sharing engine

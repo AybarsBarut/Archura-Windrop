@@ -30,7 +30,7 @@ With a [supported Wi-Fi card](#supported-wi-fi-cards), your PC shows up in the n
 
 Get the installer from [GitHub Releases](https://github.com/AybarsBarut/Archura-Windrop/releases/latest):
 
-**`Archura-Windrop-Setup-v2.0.0-win-x64.exe`**
+**`Archura-Windrop-Setup-v2.0.1-win-x64.exe`**
 
 **Requirements**
 
@@ -172,7 +172,7 @@ More help: [Troubleshooting](docs/wiki/FAQ-and-Troubleshooting-en.md) · [Suppor
 
 ### Windows'ta AirDrop nasıl kullanılır?
 
-1. [GitHub Releases](https://github.com/AybarsBarut/Archura-Windrop/releases/latest) sayfasından `Archura-Windrop-Setup-v2.0.0-win-x64.exe` dosyasını indirin ve `SHA256SUMS.txt` ile doğrulayın.
+1. [GitHub Releases](https://github.com/AybarsBarut/Archura-Windrop/releases/latest) sayfasından `Archura-Windrop-Setup-v2.0.1-win-x64.exe` dosyasını indirin ve `SHA256SUMS.txt` ile doğrulayın.
 2. Kurulumu yönetici olarak çalıştırın. `v1.0.1` sürümünden yükseltiyorsanız eski AirPrint dosyaları ve güvenlik duvarı kuralları otomatik temizlenir.
 3. Uygulamayı açın ve **Ayarlar → Genel → Dil** bölümünden **Türkçe** seçin.
 4. Bluetooth'u açın. iPhone'da **Paylaş → AirDrop** menüsünden bilgisayarınızı seçin.
