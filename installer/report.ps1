@@ -21,6 +21,11 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 Set-StrictMode -Off
+# Run-Netsh decodes with the user's OEM code page: read it before the change below.
+$OemCodePage = [Globalization.CultureInfo]::CurrentCulture.TextInfo.OEMCodePage
+# -match, -like and ToUpper() follow the current culture. In Turkish, "i" and "I"
+# are not the same letter, so "pci\ven_..." would not match "PCI\VEN_...".
+[Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
 
 # ------------------------------------------------ Wi-Fi card classification
 # What a wireless card is and why windrop does or does not run on it, from its
@@ -904,7 +909,7 @@ function Run-Netsh([string[]]$netshArgs) {
     $p = Start-Process netsh.exe -ArgumentList $netshArgs -NoNewWindow -Wait -PassThru -RedirectStandardOutput $tmp
     $bytes = [IO.File]::ReadAllBytes($tmp)
     try { $text = (New-Object System.Text.UTF8Encoding($false, $true)).GetString($bytes) }
-    catch { $text = [Text.Encoding]::GetEncoding([Globalization.CultureInfo]::CurrentCulture.TextInfo.OEMCodePage).GetString($bytes) }
+    catch { $text = [Text.Encoding]::GetEncoding($OemCodePage).GetString($bytes) }
     return @($text -split "`r?`n")
   } catch { return @() } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
 }

@@ -383,6 +383,7 @@ async fn loopback() -> Result<()> {
 async fn single_lane_phone() -> Result<()> {
     transfer_on(1).await
 }
+#[cfg(test)]
 async fn transfer_on(lanes: u32) -> Result<()> {
     let ip = Ipv4Addr::LOCALHOST;
     let socket = UdpSocket::bind((ip, 0)).await?;

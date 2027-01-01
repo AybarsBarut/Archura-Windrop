@@ -27,6 +27,9 @@
 # turns modules on and off without downloading anything.
 param([switch]$DryRun, [string]$Target = "$env:ProgramFiles\Archura Windrop", [switch]$SelfTest, [string]$Modules = '*')
 $ErrorActionPreference = 'Stop'
+# -match, -like and ToUpper() follow the current culture. In Turkish, "i" and "I"
+# are not the same letter, so "pci\ven_..." would not match "PCI\VEN_...".
+[Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
 $explicitPlusTrust = ($Modules -split ',' | ForEach-Object { $_.Trim() }) -contains 'appleidplus'
 
 # Started from PowerShell 7, Windows PowerShell inherits PS7's PSModulePath:

@@ -15,6 +15,9 @@
 # #Requires -RunAsAdministrator, so -SelfTest can run without elevation.
 param([string]$Target = "$env:ProgramFiles\Archura Windrop", [switch]$Inno, [switch]$SelfTest)
 $ErrorActionPreference = 'Continue'
+# -match, -like and ToUpper() follow the current culture. In Turkish, "i" and "I"
+# are not the same letter, so "pci\ven_..." would not match "PCI\VEN_...".
+[Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
 
 # Started from PowerShell 7, Windows PowerShell inherits PS7's PSModulePath:
 # Microsoft.PowerShell.Security then loads a second time ("AuditToString is

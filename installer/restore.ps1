@@ -20,6 +20,9 @@
 # Log: %ProgramData%\windrop\restore.log
 param([switch]$Uninstall, [switch]$SelfTest)
 $ErrorActionPreference = 'Continue'
+# -match, -like and ToUpper() follow the current culture. In Turkish, "i" and "I"
+# are not the same letter, so "pci\ven_..." would not match "PCI\VEN_...".
+[Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
 
 # ------------------------------------------------ standalone vendor rollback data
 # Self-contained (never reads %ProgramFiles%\windrop). Keep $SupportedIntelIds

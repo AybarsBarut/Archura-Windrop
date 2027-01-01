@@ -70,29 +70,6 @@ fn option_required_module(index: usize) -> Option<&'static str> {
     }
 }
 
-/// Wrapped-text height estimate for the GPUI `Div` rows: CJK glyphs are about
-/// one em wide, Latin about 0.55 em. Used to grow fixed description boxes when
-/// another locale's text needs more lines than the Chinese original.
-pub(super) fn text_height(t: &str, w: f32, size: f32, line: f32) -> f32 {
-    let mut lines = 1u32;
-    let mut x = 0.0f32;
-    for ch in t.chars() {
-        if ch == '\n' {
-            lines += 1;
-            x = 0.;
-            continue;
-        }
-        let cw = if ch.is_ascii() { size * 0.55 } else { size };
-        if x + cw > w && x > 0. {
-            lines += 1;
-            x = cw;
-        } else {
-            x += cw;
-        }
-    }
-    lines as f32 * line
-}
-
 impl Ui {
     pub fn save(&mut self, w: &mut Window, cx: &mut Context<Self>) {
         // Saving commits the recorded draft, so leave the recorder idle even

@@ -1922,7 +1922,6 @@ async fn run(
                         }
                         if v["protocol"] == "airdrop" && v["data"]["event"] == "looking" {
                             beacon_room.event(&v["data"], std::time::Instant::now());
-                            dirty = true;
                         }
                         if race.active() {
                             if let Err(e)=race.observe(&d,&mut s,&tr,&v,&race_tx){race.fail(&d,&mut s,e);}
