@@ -65,7 +65,11 @@ function Initialize-Toolchain {
   $msvcBin = "$($msvc.FullName)\bin\Hostx64\x64"
   $llvm = "$vsRoot\VC\Tools\Llvm\x64\bin"
   $cmakeDir = "$vsRoot\Common7\IDE\CommonExtensions\Microsoft\CMake"
-  $env:PATH = "$msvcBin;$llvm;$cmakeDir\CMake\bin;$cmakeDir\Ninja;$kit\bin\$kitVersion\x64;$env:PATH"
+  # A full build calls this a dozen times in one process. Move the folders to the
+  # front instead of adding them again: cmd.exe cannot search a PATH over 8191
+  # characters, and npm then fails with "node is not recognized".
+  $toolPath = @($msvcBin, $llvm, "$cmakeDir\CMake\bin", "$cmakeDir\Ninja", "$kit\bin\$kitVersion\x64")
+  $env:PATH = ($toolPath + @($env:PATH -split ';' | Where-Object { $_ -and $toolPath -notcontains $_ })) -join ';'
 
   $toolsDir = Get-ChildItem "$wdk\Tools" -Directory -ErrorAction SilentlyContinue |
               Where-Object { Test-Path "$($_.FullName)\x64\devcon.exe" } |
