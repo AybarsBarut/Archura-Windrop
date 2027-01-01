@@ -25,7 +25,7 @@ Ask your assistant to list nearby phones and protocols, send the clipboard to a 
 - With the race plugin installed, use `race_status`, `race_protocol` and `race_action` to prepare a run. `race_result` submits a score by run ID. Profile sharing is a separate choice in the plugin.
 - Use `history_query` for anonymous diagnostics. For names and paths use `history_list`, then `history_item` to locate, copy or remove a record. Removing a record keeps the files.
 - `preferences_get` lists supported settings and defaults. Change one with `preference_set` or `preference_reset`. Read `adapter_options` before tuning; radio changes also require tuning permission.
-- `store_list` and `plugins_list` show the catalog and installed plugins. Read the mounted page revision with `plugin_page` before using `plugin_control`. Refresh it after a page change.
+- `plugins_list` shows the installed plugins. Read the mounted page revision with `plugin_page` before using `plugin_control`. Refresh it after a page change.
 - `account_login` starts local sign-in. Enter passwords and codes only in the local UI. Check releases with `update_status`.
 
 From 3.8.2, MCP uses the switches without prompting on every call. In read-only mode, `overview` reports the device count. During an active **Allow changes** grant, local AI clients can read device names, clipboard text and history paths, transfer files and change settings. Revoking the grant or letting it expire restores read-only access. A `requested` result is not a receipt: check device progress and history after sending.
@@ -76,7 +76,7 @@ Save `profile_export`. Measure three or more baseline runs. Hold direction, devi
 
 Use `buffer_status` with a running protocol (airdrop, localsend, quickshare, mta, xiaomi, xiaomi-lyra or huaweishare) for current values, units, defaults and limits. Lyra sendLanes (1–32) and receiveLanes (1–8) are counts. Pass a 1 KiB precision patch to `buffer_trial`, for example `{"protocol":"airdrop","values":{"fileRead":384}}`. Start a new transfer and check the socket readback. The assistant page exports, imports and restores tuning profiles. Import checks the nekotune/1 format, SHA-256, hardware ID, supported options and bounds.
 
-Install adapter experiments from the store or open a local `.nekoexp` file. Matching switches appear under Card & advanced → Experimental. Toggle a feature, review the linked settings and save. [Package structure](Experiments).
+Install adapter experiments by opening a local `.nekoexp` file. Matching switches appear under Card & advanced → Experimental. Toggle a feature, review the linked settings and save. [Package structure](Experiments).
 
 ## Troubleshooting and reports
 

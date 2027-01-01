@@ -195,7 +195,7 @@ You need Windows 10 2004 (build 19041) or later ([#154](https://github.com/Aybar
 
 ### I can't find OPPO Share, themes, the floating window or the list view
 
-A new install turns on only AirDrop and the radar view; add the rest in **Settings → Plugins**. For OPPO Share, LocalSend and other protocols, also turn on the switch in **Settings → Sharing & relay**. See [Plugins, store and themes](Plugins-Store-and-Themes-en).
+A new install turns on only AirDrop and the radar view; add the rest in **Settings → Plugins**. For OPPO Share, LocalSend and other protocols, also turn on the switch in **Settings → Sharing & relay**. See [Plugins and themes](Plugins-Store-and-Themes-en).
 
 ### Updates download slowly
 
@@ -239,7 +239,7 @@ Start menu → **windrop** opens it again. Settings → General has "Start when 
 
 ### Why did my legacy `.windroptheme` XAML styles stop working after `v3.3.4`?
 
-`v3.3.4` Stable moved the desktop client from C# WPF to native **Rust + GPUI**. GPUI still reuses **colors, Fluent materials, and corner radii** from existing `.windroptheme` packs (v1 / v2 / v3), but no longer executes legacy WPF `styles.xaml` (see [Plugins, store and themes](Plugins-Store-and-Themes-en)). If you depend on XAML-based themes, the legacy `v3.2.0` WPF release remains available on GitHub Releases.
+`v3.3.4` Stable moved the desktop client from C# WPF to native **Rust + GPUI**. GPUI still reuses **colors, Fluent materials, and corner radii** from existing `.windroptheme` packs (v1 / v2 / v3), but no longer executes legacy WPF `styles.xaml` (see [Plugins and themes](Plugins-Store-and-Themes-en)). If you depend on XAML-based themes, the legacy `v3.2.0` WPF release remains available on GitHub Releases.
 
 ### Hovering or UI crashes on Windows with a custom system font
 
@@ -261,7 +261,7 @@ One of them is the "receiving" entry: when a device sends to you, macOS lists th
 
 ### Does windrop upload my data?
 
-No. windrop has no telemetry and no server of its own. It connects only when you use the matching feature: nearby devices (AirDrop / sharing), GitHub (update checks and the plugin store, or a download mirror when GitHub can't be reached), Apple (only when you sign in with an Apple ID), Xiaomi (only when you sign in with a Xiaomi account), and a link's website when you receive one (for the preview). Third-party modules you install may contact other addresses; the permissions they ask for are listed before you install. Diagnostic reports are made on your PC and you decide whether to share them. Full list: [Privacy](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PRIVACY.md).
+No. windrop has no telemetry and no server of its own. It connects only when you use the matching feature: nearby devices (AirDrop / sharing), GitHub (update checks, or a download mirror when GitHub can't be reached), Apple (only when you sign in with an Apple ID), Xiaomi (only when you sign in with a Xiaomi account), and a link's website when you receive one (for the preview). Third-party modules you install may contact other addresses; the permissions they ask for are listed before you install. Diagnostic reports are made on your PC and you decide whether to share them. Full list: [Privacy](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PRIVACY.md).
 
 ---
 

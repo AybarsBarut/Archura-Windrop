@@ -992,7 +992,7 @@
   "perm.open-url": "打開網頁連結（每次都會問你）",
   "perm.clipboard": "往剪貼簿寫入文字",
   "perm.ancs": "讀取 iPhone 通知（ANCS）",
-  "store.ancsAsk": "允許 {0} v{1} 透過藍牙存取 iPhone 通知？通知可能包含私訊和驗證碼。請只授權信任的外掛。可在商店撤銷，更新後須重新授權。",
+  "store.ancsAsk": "允許 {0} v{1} 透過藍牙存取 iPhone 通知？通知可能包含私訊和驗證碼。請只授權信任的外掛。可在「外掛」撤銷，更新後須重新授權。",
   "store.ancsAllow": "允許存取",
   "perm.bluetooth": "使用藍牙：尋找附近的裝置並與它們連線",
   "perm.wifi": "查看和切換 Wi-Fi 網路",

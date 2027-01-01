@@ -128,13 +128,13 @@ impl Ui {
         }
         if status.write {
             let y = access.row(cx, L::t("mcp.grant"), String::new(), 338., false);
-            let mut bar = panel(182., y - 15., 338., 30., 8., skin::DIALOG);
+            let mut bar = track(182., y - 15., 338., 30.);
             for (i, title) in L::t("mcp.duration").split('|').enumerate() {
                 let chosen = i == status.duration;
                 let item = at(2. + 83. * i as f32, 2., 83., 24.)
                     .shape(Part::Chip, 6.)
                     .when(chosen, |v| {
-                        v.bg(rgb(TINT)).font_weight(FontWeight::SEMIBOLD)
+                        raised(v).font_weight(FontWeight::SEMIBOLD)
                     })
                     .child(center(
                         41.5,
@@ -142,7 +142,7 @@ impl Ui {
                         83.,
                         title.to_owned(),
                         12.,
-                        if chosen { TEAL } else { SUB },
+                        if chosen { skin::PICKED } else { SUB },
                     ));
                 bar = bar.child(click(item, 91212 + i, cx, move |s, _, cx| {
                     if s.demo {

@@ -39,7 +39,7 @@
   <rect x="36" y="98" width="1128" height="86" rx="16" fill="#252445" stroke="#655ba3"/>
   <g transform="translate(64 122)" stroke="#c2b8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="0" y="0" width="44" height="30" rx="4"/><path d="M22 31V39M11 39H33M6 8H38"/></g>
   <text x="131" y="150" class="title" text-anchor="start">Windows client</text>
-  <text x="387" y="149" class="body" text-anchor="start">Radar   /   Approvals   /   Relay rules   /   Plugin store</text>
+  <text x="387" y="149" class="body" text-anchor="start">Radar   /   Approvals   /   Relay rules   /   Plugins</text>
   <text x="1134" y="149" class="ctrl" text-anchor="end">Rust  ·  GPUI</text>
   <path class="ctl" marker-start="url(#control)" d="M364 189V231"/><text x="385" y="217" class="ctrl" text-anchor="start">Requests and events</text>
   <path class="ctl" marker-start="url(#control)" d="M937 189V231"/><text x="957" y="217" class="ctrl" text-anchor="start">Named pipe</text>

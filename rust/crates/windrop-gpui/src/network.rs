@@ -90,14 +90,14 @@ fn segment(
     group: usize,
     cx: &mut Context<Ui>,
 ) -> Div {
-    let mut bar = panel(x, y, widths.iter().sum::<f32>() + 6., 30., 8., skin::DIALOG);
+    let mut bar = track(x, y, widths.iter().sum::<f32>() + 6., 30.);
     let mut left = 2.;
     for (i, (title, size)) in items.iter().zip(widths).enumerate() {
         let selected = chosen == i;
         let row = at(left, 2., *size, 24.)
             .shape(Part::Chip, 6.)
             .when(selected, |v| {
-                v.bg(rgb(TINT)).font_weight(FontWeight::SEMIBOLD)
+                raised(v).font_weight(FontWeight::SEMIBOLD)
             })
             .child(center(
                 *size / 2.,
@@ -105,7 +105,7 @@ fn segment(
                 *size,
                 title.clone(),
                 12.,
-                if selected { TEAL } else { SUB },
+                if selected { skin::PICKED } else { SUB },
             ));
         bar = bar.child(click(row, 83000 + group * 10 + i, cx, move |s, _, _| {
             let n = &mut s.prefs.network;

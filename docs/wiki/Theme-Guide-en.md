@@ -10,7 +10,7 @@ A theme changes looks, never behaviour. **Every field is optional.** Anything le
 2. **With an AI assistant**: connect it as described in [AI assistant · MCP](MCP-en), turn on **Allow changes**, and ask for the style you want.
 3. **By hand**: write one JSON file, name it `.windroptheme`, and drop it into **Settings → General**.
 
-Pictures are copied into the theme, so the originals can be deleted. **Export theme…** gives you one `.windroptheme` file to share or to [send to the store](Plugins-Store-and-Themes-en). The place and time stored in photos are removed on import.
+Pictures are copied into the theme, so the originals can be deleted. **Export theme…** gives you one `.windroptheme` file to share. The place and time stored in photos are removed on import.
 
 ## For an AI assistant
 
@@ -52,7 +52,7 @@ Without write permission, give the user the JSON to save as a `.windroptheme` fi
 
 An `id` and one `accent` already make a theme. To change an existing theme, start from its `theme.json`.
 
-For a finished example, open [Pixel Pop](https://github.com/AybarsBarut/Archura-Windrop/tree/main/themes/pixel-pop) in the store: separate art for light and dark, 55 icons and a cat with four expressions, all in one JSON file.
+For a finished example, open [Pixel Pop](https://github.com/AybarsBarut/Archura-Windrop/tree/main/themes/pixel-pop): separate art for light and dark, 55 icons and a cat with four expressions, all in one JSON file.
 
 ## Colours
 
@@ -151,11 +151,7 @@ windrop.exe --validate-theme my-pixel.windroptheme
 windrop.exe --demo --theme=my-pixel.windroptheme
 ```
 
-The first lists what would be skipped. The second opens demo data and leaves a running windrop alone. It also takes `--dark`, `--empty` (no devices), `--receiving`, `--list` / `--grid`, `--settings`, `--history`, `--wifi`, `--modules` and `--store`.
-
-## Put it in the store
-
-Send a pull request to [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) that adds `themes/<id>/` with `<id>.windroptheme` and a `preview.png`. `theme.json` needs an `author` and a `version`. The store's README has the full requirements.
+The first lists what would be skipped. The second opens demo data and leaves a running windrop alone. It also takes `--dark`, `--empty` (no devices), `--receiving`, `--list` / `--grid`, `--settings`, `--history`, `--wifi` and `--modules`.
 
 ## What tends to work
 

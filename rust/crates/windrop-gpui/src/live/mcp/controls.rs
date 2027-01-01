@@ -277,19 +277,6 @@ impl Access {
                 let (tx, rx) = tokio::sync::oneshot::channel::<crate::live::Reply>();
                 tokio::spawn(async move {
                     let value = match rx.await {
-                        Ok(Ok(v)) if name == "fetch_store_catalog" => {
-                            let plugins = v["plugins"]
-                                .as_array()
-                                .into_iter()
-                                .flatten()
-                                .filter(|p| p["reviewed"] == true)
-                                .take(80)
-                                .map(|p| {
-                                    selected(p, &["id", "name", "version", "sha256", "permissions"])
-                                })
-                                .collect::<Vec<_>>();
-                            json!({"plugins":plugins})
-                        }
                         Ok(Ok(_)) => json!({"status":"completed"}),
                         _ => json!({"error":"action_failed"}),
                     };
@@ -725,21 +712,6 @@ fn plan(name: &str, a: &Value, s: &mut Snapshot, d: &Desktop, busy: bool) -> Res
                 })
                 .collect::<Vec<_>>();
             json!({"plugins":plugins,"modules":s.available.as_ref(),"pages":s.apps.items().map(|(_,p)|json!({"id":p.owner,"name":p.name})).collect::<Vec<_>>()})
-        }
-        "store_list" => {
-            return Ok(Request(
-                "fetch_store_catalog",
-                json!({"sources":d.core.settings().map_err(|_|STALE)?.store_sources}),
-            ));
-        }
-        "plugin_install" => {
-            let entry = d
-                .catalog
-                .lock()
-                .map_err(|_| STALE)?
-                .reviewed_entry(id, a["sha256"].as_str().ok_or(BAD)?)
-                .ok_or(STALE)?;
-            return Ok(Request("install_store_plugin", json!({"entry":entry})));
         }
         "plugin_remove" | "plugin_enable" | "plugin_setting" => {
             let installed = d.installed().map_err(|_| STALE)?;

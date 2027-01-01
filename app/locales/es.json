@@ -992,7 +992,7 @@
   "perm.open-url": "abrir enlaces web (te pregunta cada vez)",
   "perm.clipboard": "poner texto en el portapapeles",
   "perm.ancs": "Leer notificaciones del iPhone (ANCS)",
-  "store.ancsAsk": "¿Permitir a {0} v{1} leer las notificaciones del iPhone por Bluetooth? Pueden incluir mensajes privados y códigos de verificación. Autoriza solo complementos de confianza. Puedes revocar el acceso en la tienda. Se requiere permiso tras cada actualización.",
+  "store.ancsAsk": "¿Permitir a {0} v{1} leer las notificaciones del iPhone por Bluetooth? Pueden incluir mensajes privados y códigos de verificación. Autoriza solo complementos de confianza. Puedes revocar el acceso en Complementos. Se requiere permiso tras cada actualización.",
   "store.ancsAllow": "Permitir",
   "perm.bluetooth": "usar Bluetooth: buscar dispositivos cercanos y conectarse a ellos",
   "perm.wifi": "ver las redes Wi-Fi y cambiar de red",

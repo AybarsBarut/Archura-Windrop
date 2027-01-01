@@ -36,12 +36,6 @@ pub(super) fn plugin_cli(args: &[String]) -> Result<i32, String> {
 }
 mod catalog {
     include!("../../windrop-desktop/src/desktop/store_shared.rs");
-    impl Catalog {
-        pub(super) fn reviewed_entry(&self, id:&str, digest:&str) -> Option<Value> {
-            let entry=self.packages.iter().find(|e| e.reviewed && e.manifest.id==id && e.sha256==digest)?;
-            Some(json!({"id":id,"sha256":digest,"version":entry.manifest.version,"source":entry.source}))
-        }
-    }
 }
 use windrop_core::modules::{Modules, load_enabled_modules};
 use windrop_core::updater;
@@ -163,11 +157,10 @@ impl Desktop {
             "theme_file"
             | "import_theme_dialog"
             | "remove_custom_theme"
-            | "install_store_theme"
             | "theme_asset"
             | "theme_export"
             | "open_themes" => self.theme_action(name, args).await,
-            "experiment_file"|"experiment_install"|"experiment_remove"=>self.experiment_action(name,args).await,
+            "experiment_file"|"experiment_remove"=>self.experiment_action(name,args).await,
             "installed" => {
                 let root = self
                     .core
@@ -176,9 +169,8 @@ impl Desktop {
                     .parent()
                     .ok_or("missing app folder")?;
                 let modules = load_enabled_modules(&root.join("modules.json"));
-                let settings = self.core.settings().map_err(err)?;
                 Ok(
-                    json!({"experiments":self.experiments(),"plugins":self.installed_with_options()?,"sources":settings.store_sources,
+                    json!({"experiments":self.experiments(),"plugins":self.installed_with_options()?,
                     "modules":Modules::ALL.iter().filter(|m|modules.listed(m)).collect::<Vec<_>>()}),
                 )
             }
@@ -1487,7 +1479,7 @@ async fn run(
                         requests.spawn(async move {
                             tokio::select! {
                                 biased;
-                                _=tx.closed(), if !matches!(name, "remove_plugin" | "install_plugin_file" | "install_store_plugin" | "update_all_plugins" | "set_builtin_modules" | "appleid_enable_tpm")=>{},
+                                _=tx.closed(), if !matches!(name, "remove_plugin" | "install_plugin_file" | "set_builtin_modules" | "appleid_enable_tpm")=>{},
                                 result=desktop.call(name,&args)=>{
                                     if let Ok(value)=&result {
                                         if matches!(name,"appleid_enable_tpm"|"appleid_refresh"|"appleid_sign_in"|"appleid_submit_2fa"|"mac_import_apply"|"appleid_import_contacts_vcf"|"appleid_sign_out")

@@ -18,16 +18,10 @@ flowchart TB
         LocalSend["Cross-Platform Peers<br/>LocalSend v2 (mTLS LAN)"]
     end
 
-    subgraph Store["Plugin Store (GitHub)"]
-        direction LR
-        Official["windrop-store (official)<br/>Listed after review · index.json signed (ECDSA P-256)"]
-        Sources["Sources you add<br/>Any module or catalog repository (not reviewed)"]
-    end
-
     subgraph Client["User Session · windrop.exe (Rust · GPUI)"]
         direction TB
         UI["User Interface<br/>Radar / List / Grid · Tray · Explorer Menu · Finder Window · Toasts"]
-        Modules["Module Layer (one plugin.json format)<br/>Settings → Plugins: windrop's own modules on/off (modules.json)<br/>Settings → Store: install · update · from file · submit"]
+        Modules["Module Layer (one plugin.json format)<br/>Settings → Plugins: windrop's own modules on/off (modules.json)<br/>Third-party modules: installed from a file"]
         Relay["Rule-Based Cross-Ecosystem Relay<br/>One-way / two-way per-device rules"]
         subgraph Engines["Rust Protocol Engines · One process each, started on demand"]
             direction LR
@@ -90,7 +84,6 @@ flowchart TB
     Svc -->|"Card Ownership & Supervision"| Radio
 
     style Peers fill:transparent,stroke:#8b5cf6,stroke-width:1.5px
-    style Store fill:transparent,stroke:#ec4899,stroke-width:1.5px
     style Client fill:transparent,stroke:#3b82f6,stroke-width:1.5px
     style Engines fill:transparent,stroke:#60a5fa,stroke-dasharray: 4 3
     style Host fill:transparent,stroke:#94a3b8,stroke-dasharray: 2 2

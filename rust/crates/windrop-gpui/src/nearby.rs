@@ -377,7 +377,7 @@ impl Ui {
                     (0., i as f32 * list_stride, w, list_h)
                 };
                 let mut row = panel(x, y + 4.*(1.-enter), width, height, 8., if waiting { TINT } else { CARD })
-                    .border_color(rgb(if waiting { TEAL } else { EDGE }))
+                    .border_color(if waiting { rgb(TEAL) } else { skin::hairline() })
                     .restyle(Part::Card)
                     .opacity(if unsupported && !incoming && !busy { 0.75 * enter } else { enter });
                 if hover>0. && !waiting && !unsupported {
@@ -403,7 +403,7 @@ impl Ui {
                     let pinned=p["isDefault"]==true;
                     let title_y = (height * 0.5 - 22.).max(4.);
                     let status_y = height * 0.5 + 9.;
-                    let mut title=at(60.,title_y,width-184.,22.).flex().items_center().gap(px(5.)).overflow_hidden();
+                    let mut title=at(60.,title_y,width-if waiting {212.} else {184.},22.).flex().items_center().gap(px(5.)).overflow_hidden();
                     if pinned {title=title.child(div().font_family(icon_face()).child(label("\u{e735}",11.,TEAL)));}
                     title=title.child(label(name,13.,INK).font_weight(FontWeight::SEMIBOLD).truncate());
                     if pinned {title=title.child(div().flex_none().px(px(5.)).shape(Part::Chip, 4.).bg(rgb(TINT)).child(label(windrop_core::l10n::L::t("def.badge"),10.,TEAL)));}
@@ -426,17 +426,17 @@ impl Ui {
                 if waiting {
                     if grid {
                         let gap = 6.;
-                        let aw = ((width - 14. - gap) * 0.5).clamp(38., 48.);
-                        let dw = ((width - 14. - gap) * 0.5).clamp(38., 50.);
+                        let aw = ((width - 14. - gap) * 0.5).clamp(38., 64.);
+                        let dw = ((width - 14. - gap) * 0.5).clamp(38., 64.);
                         let ax = (width - aw - gap - dw) * 0.5;
                         row = row
                             .child(self.answer(i, rid, true, ax, by, aw, 1., cx))
                             .child(self.answer(i, rid, false, ax + aw + gap, by, dw, 1., cx))
                     } else {
-                        let action_x = width - 118.;
+                        let action_x = width - 146.;
                         row = row
-                            .child(self.answer(i, rid, true, action_x, by, 48., 1., cx))
-                            .child(self.answer(i, rid, false, action_x + 56., by, 50., 1., cx))
+                            .child(self.answer(i, rid, true, action_x, by, 64., 1., cx))
+                            .child(self.answer(i, rid, false, action_x + 70., by, 64., 1., cx))
                     }
                 } else if receiving || busy {
                     let bar_w = if grid { (width - 20.).clamp(60., 96.) } else { 96. };

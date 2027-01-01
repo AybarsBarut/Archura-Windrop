@@ -1,6 +1,6 @@
 # windrop modules: reference
 
-This is the reference for the module format, the bridge protocol and the store.
+This is the reference for the module format and the bridge protocol.
 For a step-by-step guide (中文 / English) start with [MODULE-GUIDE.md](MODULE-GUIDE.md).
 
 中文概要：AirDrop 及其附属组件是核心，其余都是模块。windrop 自带的模块和第三方模块用**同一个 `plugin.json` 格式**。第三方模块打包成 `.windropplugin`（zip + `plugin.json`），以独立进程运行，用下面的 JSON 行协议和 windrop 通信；它能做什么由 `permissions` 决定，windrop 会强制执行。手把手的教程见 [MODULE-GUIDE.md](MODULE-GUIDE.md)。
@@ -10,7 +10,7 @@ For a step-by-step guide (中文 / English) start with [MODULE-GUIDE.md](MODULE-
 | | Where it comes from | How it runs |
 |---|---|---|
 | windrop's own (Quick Share, Huawei Share, Xiaomi Share, LocalSend, OPPO Share, relay, Clash, Apple ID Plus, themes, device views, drag float window, Finder-style window) | Built into windrop, one `plugin.json` each in [`app/client/modules`](../app/client/modules) with `"builtin": true`. The setup installs all their files; **Settings → Plugins** turns them on or off. A new install has only AirDrop; an update keeps what was on. | In `windrop-engine.exe`, `windrop.exe`, or as windrop's own workers |
-| Third-party | A `.windropplugin`: from **Settings → Store** (the reviewed official store, or a source the user added), from a file, or by double-clicking it | Its own process, on the bridge protocol below, limited to its permissions |
+| Third-party | A `.windropplugin`: from **Settings → Plugins → Install from file…**, or by double-clicking it | Its own process, on the bridge protocol below, limited to its permissions |
 
 Categories: `ui` Interface, `protocol` Protocols, `account` Accounts,
 `integration` Integrations, `tool` Tools. A third-party `protocol` module shows
@@ -28,8 +28,7 @@ folder-drop.exe  the native executable
 ...              anything else the module needs
 ```
 
-`scripts\pack-plugin.ps1 <folder>` makes one; so does the store's **Submit**
-button. The sample in [`docs/plugins/folder-drop`](plugins/folder-drop) is a
+`scripts\pack-plugin.ps1 <folder>` makes one. The sample in [`docs/plugins/folder-drop`](plugins/folder-drop) is a
 complete module that needs no network: start from it.
 
 ## plugin.json
@@ -57,7 +56,7 @@ complete module that needs no network: start from it.
 
 | Field | Rules |
 |---|---|
-| `api` | `2` or `3` for this format (`3` requires `"minWindrop": "3.0.0"` or later and adds `"kind": "integration"`, `capabilities`, and `service-state` / `send-urls` / `network-events`). Left out means `1`, the format of 2.7.5-beta-1: such a module may still send and receive files but has no calls and no permission checks beyond that. The store accepts only api 2 or 3. |
+| `api` | `2` or `3` for this format (`3` requires `"minWindrop": "3.0.0"` or later and adds `"kind": "integration"`, `capabilities`, and `service-state` / `send-urls` / `network-events`). Left out means `1`, the format of 2.7.5-beta-1: such a module may still send and receive files but has no calls and no permission checks beyond that. |
 | `id` | 3–64 characters of `a-z 0-9 . -`, reverse-DNS style. The install folder is named after it. `org.windrop.` is reserved for windrop's own modules (`org.windrop.sample.` excepted). |
 | `name`, `description` | A string, or texts by language (`en`, `zh`, `zh-Hant`, `ja`, `ko`, `fr`, `es`). English is the fallback. |
 | `version`, `minWindrop` | `1.2` to `1.2.3.4`. A module is not loaded by an older windrop. |
@@ -66,7 +65,7 @@ complete module that needs no network: start from it.
 | `entry.type` | Only `exe` is accepted. Set `entry.program` to an executable inside the package. There is no interpreter fallback. |
 | `entry.args` | Extra arguments, placed before windrop's own. |
 | `permissions` | What the module may do through windrop (below). Shown to the user, in plain words, before installing. Unknown names are refused. |
-| `firewall` | Up to 8 `tcp:` / `udp:` ports or ranges, 1024–65535; needs `lan`. For an `.exe` module the store adds inbound rules for that program, local subnet only, and removes them on uninstall. |
+| `firewall` | Up to 8 `tcp:` / `udp:` ports or ranges, 1024–65535; needs `lan`. For an `.exe` module windrop adds inbound rules for that program, local subnet only, and removes them on uninstall. |
 | `settings` | Up to 20 options windrop shows in Settings (below). |
 | `requires` | Ids of modules it needs (reserved). |
 
@@ -372,10 +371,7 @@ What windrop does to keep modules apart:
 * The same id installed again is compared by version (`1.0` and `1.0.0` are the
   same): windrop asks to update, to install the same version again, or to
   replace a newer version with an older one. Newly asked permissions are listed.
-* **Settings → Plugins** shows newer versions from the store and updates one or
-  all modules with one question and one UAC prompt. An update is offered only
-  from the official store or the source the module was installed from (any
-  source, for a module installed from a file). Settings and `--data` are kept;
+* To update a module, install its newer file. Settings and `--data` are kept;
   if an update fails, the old version stays.
 * The module is stopped before its files are replaced or removed (`quit`, then
   ended after a second).
@@ -384,87 +380,12 @@ What windrop does to keep modules apart:
   Turning a module off only stops it, without administrator rights.
 * windrop restarts after an install, update or uninstall. It keeps the radio.
 
-## The online store
+## Sharing a module
 
-**Settings → Store** lists:
-
-1. **The official store**: the [`windrop-store`](https://github.com/AybarsBarut/Archura-Windrop)
-   repository. A module gets there only through a pull request the maintainer
-   reviews and merges; CI then builds the package, pins its SHA-256 and signs
-   `index.json`. windrop checks that signature (ECDSA P-256; two keys are
-   built into windrop, the one CI signs with and an offline backup, so the
-   signing key can be replaced without stranding older clients), so a mirror can
-   serve the bytes but cannot change the list.
-   Entries are marked **reviewed**.
-2. **Sources the user added**: any GitHub repository. With `plugin.json` at its
-   root it is one module (the `.windropplugin` of its latest release, checked
-   against GitHub's SHA-256 digest of that asset); with `index.json` at its root
-   it is a catalog. Marked **not reviewed**.
-
-### index.json
-
-```json
-{
-  "format": 1,
-  "plugins": [
-    {
-      "manifest": { "…": "the module's plugin.json" },
-      "download": "https://github.com/…/org.example.myshare-1.0.0.windropplugin",
-      "sha256": "…64 hex…",
-      "size": 123456,
-      "repo": "owner/name"
-    }
-  ],
-  "themes": [
-    {
-      "type": "theme",
-      "id": "sakura",
-      "name": "Sakura",
-      "author": "someone",
-      "version": "1.0",
-      "preview": "https://raw.githubusercontent.com/…/themes/sakura/preview.png",
-      "download": "https://raw.githubusercontent.com/…/themes/sakura/sakura.windroptheme",
-      "sha256": "…64 hex…",
-      "size": 12345
-    }
-  ]
-}
-```
-
-windrop downloads the package (GitHub first, then the updater's mirrors),
-checks size and SHA-256, and installs it only if the `plugin.json` inside has
-the listed id and version.
-
-`themes` lists `.windroptheme` packages ([THEMES.md](THEMES.md)); they appear
-under **Themes** in the store, with the preview image, and install per user
-without administrator rights after the same size and SHA-256 check (the theme
-id inside must match). An entry in `plugins` with a `type` other than
-`"plugin"`, or in `themes` with a `type` other than `"theme"`, is skipped, so a
-later kind of entry does not break older versions.
-
-### Getting a module into the official store
-
-1. **A pull request with the source**: add `plugins/<id>/` (the module folder)
-   to `windrop-store`.
-2. **A pull request with a mapping**: keep the module in your own repository
-   and add `mappings/<id>.json` (`{"repo": "owner/name", "tag": "v1.0.0",
-   "asset": "<file>.windropplugin", "sha256": "…"}`). Each new version is a new
-   pull request, so every version is reviewed.
-3. **From the app**: Settings → Store → **Submit to the store…** checks and
-   packs the module, opens the store's submission form with its id, version and
-   SHA-256 filled in, and shows the file to drop into it. The store's CI turns
-   the submission into a pull request.
-
-In every case the maintainer reviews and merges; nothing is listed before that.
-
-### Getting a theme into the official store
-
-A pull request adding `themes/<id>/` to `windrop-store`: `<id>.windroptheme`
-(the id from its `theme.json`, which also needs `author`) and a
-`preview.png` / `.jpg` / `.webp` of at most 2 MB. Run
-`windrop.exe --validate-theme <id>.windroptheme` first. A theme may contain only
-`theme.json`, `styles.xaml`, images in `assets/` and fonts in `fonts/`; the
-store's CI refuses anything else.
+windrop has no online store since v2.1.0. Publish the `.windropplugin` wherever
+you like, for example in a GitHub release; people open it, or choose it under
+**Settings → Plugins → Install from file…**. windrop shows the permissions it
+asks for before anything is installed.
 
 ### Accessible pages / 无障碍页面
 

@@ -1,4 +1,4 @@
-# Plugins, store and themes
+# Plugins and themes
 
 [简体中文](Plugins-Store-and-Themes) · English
 
@@ -32,21 +32,15 @@ Built-in modules come with the installer, so there's nothing extra to download.
 
 Settings for modules you haven't added don't appear. For the protocols, see [Android and LocalSend](Android-and-LocalSend-en); for the floating and Finder-style windows, see [Sending and receiving](Sending-and-Receiving-en).
 
-## The store: modules and themes by other people
+## Modules by other people
 
-**Settings → Store** installs modules and themes made by others. The official store is just getting started; submissions are welcome.
+Double-click a `.windropplugin` file, or click **Install from file…** in **Settings → Plugins**. There is no online store since v2.1.0.
 
-| Source | Reviewed? | How to install |
-|---|---|---|
-| The official store, [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) | Reviewed by the maintainer; catalog signed with **ECDSA P-256** and verified by SHA-256 | Install it right in the store |
-| Someone's GitHub repository | **Not reviewed** | Enter `owner/repo` under **Module sources** |
-| A `.windropplugin` file | **Not reviewed** | Click **Install from file…** |
-
-Install unreviewed modules only from people you trust.
+Install modules only from people you trust.
 
 ### Updating and uninstalling third-party modules
 
-- **Update**: in **Settings → Plugins**, a module with a newer version shows **Update to …**. **Update all** does them together with one administrator prompt. Settings and data are kept. Updates come only from the official store or the module's original source; a module installed from a file can also be updated from a source you added.
+- **Update**: install the newer `.windropplugin` file. Settings and data are kept.
 - **Installing twice**: if a module is already installed, windrop tells you whether the file is an update, the same version or an older one, and you decide.
 - **Uninstall & clean shutdown**: before updating or uninstalling a running plugin, windrop stops it cleanly first (preventing "another program is using this file"), and asks for confirmation before uninstalling. Removing deletes the module's files, settings, data and firewall rules together; files you received stay.
 
@@ -75,7 +69,7 @@ Add **Theme manager**, then pick from the nine built-in themes in **Settings →
 
 - drop it into **Settings → General**, which installs and applies it right away;
 - drop it on the main panel or the Finder-style window, which asks first;
-- click **Import theme…** in **Settings → General**, or install directly from **Settings → Store**.
+- click **Import theme…** in **Settings → General**.
 
 > **Legacy theme compatibility**: existing `.windroptheme` packs (v1 / v2 / v3) continue to work on GPUI for **colors, Fluent materials, and geometry (such as corner radii)**, **but legacy WPF `styles.xaml` is no longer supported on GPUI**. If you require XAML-based themes, the legacy `v3.2.0` WPF release remains available on GitHub Releases.
 
@@ -84,6 +78,5 @@ Click **Remove theme** to get rid of one. Themes are kept in `%LocalAppData%\win
 ## Making your own
 
 - Modules: the [module guide](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/MODULE-GUIDE.md) starts from a sample; the full reference is [PLUGINS.md](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PLUGINS.md).
-- **Store module requirements**: the official store accepts manifest `"api": 2` or `"api": 3` (`api 3` requires `"minWindrop": "3.0.0"` or later and adds `integration` kind, `capabilities`, and `service-state` / `send-urls` / `network-events` / `ui-bar` / `ui-menu` permissions). windrop no longer ships a Python runtime, so a module's entrypoint **must be a standalone `.exe` binary**; older Python-script modules do not load and are no longer accepted by the store ([#460](https://github.com/AybarsBarut/Archura-Windrop/issues/460)).
+- **Module requirements**: use manifest `"api": 2` or `"api": 3` (`api 3` requires `"minWindrop": "3.0.0"` or later and adds `integration` kind, `capabilities`, and `service-state` / `send-urls` / `network-events` / `ui-bar` / `ui-menu` permissions). windrop no longer ships a Python runtime, so a module's entrypoint **must be a standalone `.exe` binary**; older Python-script modules do not load and are no longer accepted by the store ([#460](https://github.com/AybarsBarut/Archura-Windrop/issues/460)).
 - Themes: [Theme guide](Theme-Guide-en). Colours, shapes, icons, backgrounds, radar, font and motion can all change: click in Settings, ask an AI assistant, or write one yourself.
-- Submitting to the store: click **Submit to the store…** in Settings → Store to open the GitHub submission form, or send a PR to [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) (for compiled `.exe` modules, `mappings/<id>.json` pointing to a GitHub Release asset is recommended; include a link to the source code for review). The module is listed once the maintainer has reviewed it.

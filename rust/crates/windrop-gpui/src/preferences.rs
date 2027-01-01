@@ -410,7 +410,6 @@ impl Ui {
                 list = list.h(px(top + 10.));
             }
             4 => return self.modules(cx),
-            5 => return self.store(cx),
             6 => return self.hardware_page(cx),
             8 => return self.mcp_page(cx),
             i if i >= apps::FIRST => return self.app_page(cx),

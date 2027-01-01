@@ -74,6 +74,12 @@ fn at(x: f32, y: f32, w: f32, h: f32) -> Div {
     from_start(div().absolute(), x).top(px(y)).w(px(w)).h(px(h))
 }
 fn panel(x: f32, y: f32, w: f32, h: f32, r: f32, c: u32) -> Div {
+    if skin::soft() && w>=200. && h>=40. && r>=6. && matches!(c,CARD|PANEL|TINT) {
+        let d=at(x,y,w,h).border_1().border_color(skin::hairline())
+            .bg(if c==TINT { solid_background(rgb(c)) } else { material::surface(c) })
+            .rounded(px(skin::card_radius(r.max(skin::default_radius()))));
+        return if parts::get(Part::Card).is_some() { d.shape(Part::Card, skin::default_radius()) } else { d };
+    }
     let surface=w>=200. && h>=40. && r>=8. && matches!(c,CARD|PANEL);
     let d=slab(x, y, w, h, c)
         // Hard copies sit under a pixel corner; a see-through fill would show them.
@@ -82,6 +88,25 @@ fn panel(x: f32, y: f32, w: f32, h: f32, r: f32, c: u32) -> Div {
     let d=d.rounded(px(skin::card_radius(r)));
     let d=if c==CARD && r==8. { skin::card(d) } else { d };
     if parts::get(Part::Card).is_some() { d.shape(Part::Card, skin::card_radius(r)) } else { d }
+}
+/// Track of a segmented control. Its chosen segment is a `raised` block.
+fn track(x: f32, y: f32, w: f32, h: f32) -> Div {
+    slab(x, y, w, h, skin::FILL)
+        .when(skin::soft(), |d| d.border_color(rgb(skin::FILL)))
+        .shape(Part::Input, 9.)
+}
+fn raised(d: Div) -> Div {
+    let d = d.shape(Part::Chip, 7.).bg(rgb(skin::THUMB));
+    if skin::soft() { d.shadow(lift()) } else { d }
+}
+fn lift() -> Vec<BoxShadow> {
+    vec![BoxShadow {
+        inset: false,
+        color: hsla(0., 0., 0., 0.14),
+        offset: point(px(0.), px(1.)),
+        blur_radius: px(3.),
+        spread_radius: px(0.),
+    }]
 }
 fn slab(x: f32, y: f32, w: f32, h: f32, c: u32) -> Div {
     at(x, y, w, h)
@@ -158,8 +183,8 @@ fn strong(d: Div) -> Div {
     d.font_weight(FontWeight::SEMIBOLD)
 }
 fn button(x: f32, y: f32, w: f32, h: f32, t: impl Into<SharedString>, primary: bool) -> Div {
-    slab(x, y, w, h, if primary { TEAL } else { skin::DIALOG })
-        .border_color(rgb(if primary { TEAL } else { 0xd6d6d6 }))
+    slab(x, y, w, h, if primary { TEAL } else { skin::FILL })
+        .border_color(rgb(if primary { TEAL } else if skin::soft() { skin::FILL } else { 0xd6d6d6 }))
         .shape(Part::Button, skin::button_radius().min(h/2.))
         .flex()
         .items_center()
@@ -215,7 +240,8 @@ fn click<T: 'static>(
     // Keep the label opaque; give filled controls a quiet edge on hover.
     let mut d=d;
     let filled=d.style().background.is_some();
-    let hover=if filled { d.hover(|s|s.border_color(rgb(SUB)).opacity(0.96)) }
+    let hover=if filled && skin::soft() { d.hover(|s|s.opacity(0.86)) }
+        else if filled { d.hover(|s|s.border_color(rgb(SUB)).opacity(0.96)) }
         else {d.hover(|s|s.opacity(0.8))};
     press(hover,id,cx,f)
 }
@@ -315,8 +341,6 @@ impl Ui {
         let has = |s: &str| args.iter().any(|v| v == s);
         let demo = has("--demo") || has("--snapshot") || has("--measure");
         // --store opens the store page, --store=theme one of its categories.
-        let store = args.iter().filter(|_| demo)
-            .find_map(|v| if v == "--store" { Some("") } else { v.strip_prefix("--store=") });
         let mut ui = Self {
             keyboard: Default::default(),
             edit: Default::default(),
@@ -333,7 +357,7 @@ impl Ui {
             options: if demo { vec![true; 14] } else { vec![] },
             page: if has("--history") {
                 History
-            } else if has("--settings") || (demo && (has("--modules") || store.is_some())) {
+            } else if has("--settings") || (demo && has("--modules")) {
                 Settings
             } else if has("--wifi") {
                 Wifi
@@ -351,7 +375,7 @@ impl Ui {
             } else {
                 0
             },
-            tab: if store.is_some() { 5 } else if demo && has("--modules") { 4 } else { 0 },
+            tab: if demo && has("--modules") { 4 } else { 0 },
             star: star::Prompt::new(demo && has("--star-prompt")),
             banner: has("--snapshot") || (demo && has("--update-banner")),
             folder: String::new(),
@@ -385,9 +409,6 @@ impl Ui {
             sort_language: "auto".into(),
             language_open: None,
         };
-        if let Some(aisle) = store {
-            ui.prefs.shop.select_aisle(aisle);
-        }
         if demo {
             if let Some(code)=args.iter().find_map(|arg| arg.strip_prefix("--locale=")){L::use_lang(code);}
             ui.state.themes = std::sync::Arc::new(skin::builtins());
@@ -617,8 +638,7 @@ impl Ui {
                         }
                     }
                     child.edit.init(cx,String::new());
-                    let prefs = std::mem::take(&mut child.prefs);
-                    child.prefs.shop.same_aisle(&prefs.shop);
+                    child.prefs = Default::default();
                     if let Some(i)=settings{
                         if i==navigation::WIFI{child.begin_wireless(cx)}else if i==navigation::HISTORY{child.begin_history(cx)}else{child.begin_editor(i,cx)}
                     }

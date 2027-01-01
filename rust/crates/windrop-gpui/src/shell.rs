@@ -280,7 +280,7 @@ async fn drive(
                     "wifi" => open=Some(Wifi),
                     "history" => open=Some(History),
                     page => {
-                        tab=["general","network","account","sharing","plugins","store","adapter","updates","assistant"]
+                        tab=["general","network","account","sharing","plugins","","adapter","updates","assistant"]
                             .iter().position(|&p|p==page);
                         if tab.is_some() { open=Some(Page::Settings); }
                     }
@@ -293,7 +293,7 @@ async fn drive(
  E::TrayQuit=>{host.stop();let _=cx.update(|cx|cx.quit());return}
  E::TrayLeftClick=>toggle=true,
  E::TrayOpenMain=>open=Some(Main),
- E::TrayOpenWifi=>open=Some(Wifi),E::TrayOpenSettings(target)=>{open=Some(Page::Settings);tab=Some(match target.as_str(){"network"=>1,"appleid"=>2,"share"|"mta"=>3,"plugins"=>4,"store"=>5,"advanced"|"hardware"=>6,"about"|"updates"=>7,_=>0})},
+ E::TrayOpenWifi=>open=Some(Wifi),E::TrayOpenSettings(target)=>{open=Some(Page::Settings);tab=Some(match target.as_str(){"network"=>1,"appleid"=>2,"share"|"mta"=>3,"plugins"|"store"=>4,"advanced"|"hardware"=>6,"about"|"updates"=>7,_=>0})},
  E::TrayPluginAction{plugin_id,action_id}=>l.send(Action::PluginAction(json!({"source":"tray","pluginId":plugin_id,"actionId":action_id}))),
  E::TrayRunReport=>l.send(Action::Report),
  E::TrayToggleDiscoverable(on)=>l.send(Action::Settings(json!({"Discoverable":on}))),

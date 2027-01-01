@@ -10,7 +10,7 @@
 2. **让 AI 做**：按 [AI 助手 · MCP](MCP) 连接，打开 **允许写入**，然后说“帮我做一个像素风主题”。AI 会直接应用给你看，不满意可以换回原来的。
 3. **自己写**：一个 JSON 文件，改名为 `.windroptheme` 就能拖进 **设置 → 常规**。
 
-图片会复制进主题包，删掉原图不影响主题。点 **导出主题包…** 得到一个 `.windroptheme` 文件，可以发给别人，也可以[投稿到商店](Plugins-Store-and-Themes)。照片里的拍摄地点和时间在导入时会去掉。
+图片会复制进主题包，删掉原图不影响主题。点 **导出主题包…** 得到一个 `.windroptheme` 文件，可以发给别人。照片里的拍摄地点和时间在导入时会去掉。
 
 ## 从一个完整例子开始
 
@@ -41,7 +41,7 @@
 
 只写 `id` 和一个 `accent` 也是一个主题。想在原有主题上改，就从它的 `theme.json` 开始。
 
-想看一个做完整的例子，可以打开商店里的[像素多巴胺](https://github.com/AybarsBarut/Archura-Windrop/tree/main/themes/pixel-pop)：深浅两套画面、55 个图标、四种表情的小猫，全部写在一个 JSON 里。
+想看一个做完整的例子，可以看看[像素多巴胺](https://github.com/AybarsBarut/Archura-Windrop/tree/main/themes/pixel-pop)：深浅两套画面、55 个图标、四种表情的小猫，全部写在一个 JSON 里。
 
 ## 颜色
 
@@ -140,11 +140,7 @@ windrop.exe --validate-theme my-pixel.windroptheme
 windrop.exe --demo --theme=my-pixel.windroptheme
 ```
 
-第一条列出会被跳过的内容，第二条用演示数据打开，不影响正在运行的 windrop。第二条后面还可以加：`--dark` 深色、`--empty` 没有设备、`--receiving` 接收中、`--list` / `--grid` 列表和网格、`--settings`、`--history`、`--wifi`、`--modules` 插件页、`--store` 商店页。
-
-## 上架到商店
-
-在 [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) 提 PR，新增 `themes/<id>/`，里面放 `<id>.windroptheme` 和一张 `preview.png`。`theme.json` 要写 `author` 和 `version`。完整要求见商店的 README。
+第一条列出会被跳过的内容，第二条用演示数据打开，不影响正在运行的 windrop。第二条后面还可以加：`--dark` 深色、`--empty` 没有设备、`--receiving` 接收中、`--list` / `--grid` 列表和网格、`--settings`、`--history`、`--wifi`、`--modules` 插件页。
 
 ## 几条经验
 

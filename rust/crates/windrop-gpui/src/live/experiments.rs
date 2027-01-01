@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //! Per-user declarations. Only the hardware form translates bindings to commands.
 use super::*;
-use windrop_core::store::StoreCatalog;
 use std::{
     collections::HashSet,
     io::{Read, Write},
@@ -101,23 +100,6 @@ impl Desktop {
     pub(super) async fn experiment_action(&self, name: &str, a: &Value) -> Reply {
         let invalid = || L::t("mcp.invalid");
         let new = match name {
-            "experiment_install" => {
-                let entry = a.clone();
-                if !self.catalog.lock().unwrap().experiments.contains(&entry) {
-                    return Err(invalid());
-                }
-                let bytes = StoreCatalog::download_experiment(&entry)
-                    .await
-                    .ok_or_else(invalid)?;
-                let v: Value = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
-                if ["id", "version", "author", "name", "hardware"]
-                    .iter()
-                    .any(|k| entry[*k] != v[*k])
-                {
-                    return Err(invalid());
-                }
-                Some(v)
-            }
             "experiment_file" => {
                 let mut bytes = Vec::new();
                 let path = a["path"].as_str().ok_or_else(invalid)?;
@@ -182,15 +164,15 @@ fn package_contract() {
     entry["download"] = json!("https://example.invalid/test-only.nekoexp");
     entry["sha256"] = json!(windrop_contracts::service_protocol::sha256_hex(&data));
     let mut entries = Vec::new();
-    StoreCatalog::experiment_entries(
+    windrop_core::store::StoreCatalog::experiment_entries(
         &json!({"experiments": [entry]}).to_string(),
         "test",
         &mut entries,
     );
     assert_eq!(entries.len(), 1);
     let hash = entries[0]["sha256"].as_str().unwrap();
-    assert!(StoreCatalog::verify_bytes_sha256(&data, hash));
-    assert!(!StoreCatalog::verify_bytes_sha256(b"modified", hash));
+    assert!(windrop_core::store::StoreCatalog::verify_bytes_sha256(&data, hash));
+    assert!(!windrop_core::store::StoreCatalog::verify_bytes_sha256(b"modified", hash));
     for (path, v) in [
         ("/hardware/0", json!("*")),
         ("/features/0/on", json!({"run":"cmd"})),

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 use super::*;
 use crate::commands::packs;
-use windrop_core::store::StoreCatalog;
 use std::{fs, io::Write, path::PathBuf};
 
 fn package(path: &Path) -> bool {
@@ -250,28 +249,6 @@ impl Desktop {
                 } else {
                     current
                 }
-            }
-            "install_store_theme" => {
-                let v = &args["entry"];
-                let entry = self
-                    .catalog
-                    .lock()
-                    .unwrap()
-                    .themes
-                    .iter()
-                    .find(|e| {
-                        packs::allowed(&e.id)
-                            && v["id"] == e.id
-                            && v["sha256"] == e.sha256
-                            && v["version"] == e.version
-                    })
-                    .cloned()
-                    .ok_or_else(|| L::t("theme.err.refreshStore"))?;
-                let tmp = tempfile::tempdir().map_err(err)?;
-                let path = StoreCatalog::download_theme(&entry, tmp.path(), None)
-                    .await
-                    .ok_or_else(|| L::t("theme.err.downloadFailed"))?;
-                install(&folder, &path, Some((&entry.id, &entry.version)))?
             }
             "import_theme_dialog" => {
                 let Some(f) = rfd::AsyncFileDialog::new()

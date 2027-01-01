@@ -45,7 +45,7 @@ Not sure which mode fits best? See [Modes](Modes-Concurrent-vs-On-Demand-en).
 
 ## Why some features aren't visible at first
 
-**A fresh install enables only AirDrop and the radar view.** Everything else is an optional module: OPPO Share, Xiaomi Share, LocalSend, Quick Share, Huawei Share, relay, the floating drop window, list / grid / Finder views, Apple ID Plus, and more. Turn them on in **Settings → Plugins** (nothing extra to download; turning a module off frees its memory right away). Upgrading over an existing install keeps your settings, accounts, history, and enabled modules. See [Plugins, store and themes](Plugins-Store-and-Themes-en).
+**A fresh install enables only AirDrop and the radar view.** Everything else is an optional module: OPPO Share, Xiaomi Share, LocalSend, Quick Share, Huawei Share, relay, the floating drop window, list / grid / Finder views, Apple ID Plus, and more. Turn them on in **Settings → Plugins** (nothing extra to download; turning a module off frees its memory right away). Upgrading over an existing install keeps your settings, accounts, history, and enabled modules. See [Plugins and themes](Plugins-Store-and-Themes-en).
 
 ## Language
 

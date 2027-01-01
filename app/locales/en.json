@@ -927,7 +927,7 @@
   "perm.open-url": "open web links (asks you each time)",
   "perm.clipboard": "put text on the clipboard",
   "perm.ancs": "Read iPhone notifications (ANCS)",
-  "store.ancsAsk": "Allow {0} v{1} to access iPhone notifications over Bluetooth? Notifications may contain private messages and verification codes. Only allow trusted plugins. Revoke in Store. Updates require new consent.",
+  "store.ancsAsk": "Allow {0} v{1} to access iPhone notifications over Bluetooth? Notifications may contain private messages and verification codes. Only allow trusted plugins. Revoke in Plugins. Updates require new consent.",
   "store.ancsAllow": "Allow access",
   "perm.bluetooth": "use Bluetooth: find nearby devices and connect to them",
   "perm.wifi": "see and switch Wi-Fi networks",

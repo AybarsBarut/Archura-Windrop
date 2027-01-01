@@ -321,9 +321,10 @@ impl Ui {
                 .child(
                     radar::disc(10. + length, 16., 9., CARD)
                         .border_1()
-                        .border_color(rgb(EDGE)),
+                        .border_color(rgb(EDGE))
+                        .when(skin::soft(), |d| d.bg(gpui::white()).shadow(lift())),
                 )
-                .child(radar::disc(10. + length, 16., 5., TEAL))
+                .when(!skin::soft(), |d| d.child(radar::disc(10. + length, 16., 5., TEAL)))
                 .on_mouse_down(
                     MouseButton::Left,
                     cx.listener(move |s, e: &MouseDownEvent, _, cx| {
@@ -382,13 +383,13 @@ impl Ui {
             let width = widths.iter().sum::<f32>() + 8.;
             let mid = look.row(cx, L::t(title), hint, width, false);
             let mut start = END - width + 4.;
-            look.child(panel(END - width, mid - 16., width, 32., 8., skin::DIALOG));
+            look.child(track(END - width, mid - 16., width, 32.));
             for (i, (value, width)) in values.into_iter().zip(widths).enumerate() {
                 let active = i == chosen;
-                let c = if active { TEAL } else { SUB };
+                let c = if active { skin::PICKED } else { SUB };
                 let item = at(start, mid - 12., width, 24.)
                     .shape(Part::Chip, 5.)
-                    .when(active, |d| strong(d.bg(rgb(TINT))))
+                    .when(active, |d| strong(raised(d)))
                     .child(if group == 0 && i > 0 {
                         div()
                             .child(icon(
@@ -432,20 +433,20 @@ impl Ui {
                     232.,
                     true,
                 );
-                float.child(panel(288., mid - 16., 232., 32., 8., skin::DIALOG));
+                float.child(track(288., mid - 16., 232., 32.));
                 for (i, side) in ["right", "left", "top", "bottom"].into_iter().enumerate() {
                     let active = edge == side || (edge.is_empty() && i == 0);
                     float.child(click(
                         at(292. + i as f32 * 56., mid - 12., 56., 24.)
                             .shape(Part::Chip, 5.)
-                            .when(active, |s| strong(s.bg(rgb(TINT))))
+                            .when(active, |s| strong(raised(s)))
                             .child(center(
                                 28.,
                                 12.,
                                 56.,
                                 L::t(&format!("set.dragFloatDock.{side}")),
                                 12.,
-                                if active { TEAL } else { SUB },
+                                if active { skin::PICKED } else { SUB },
                             )),
                         86500 + i,
                         cx,

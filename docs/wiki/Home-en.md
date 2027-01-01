@@ -23,7 +23,7 @@ This wiki explains, in plain language, what windrop does, how to install it, why
 | Learn how it actually works | [How it works](How-It-Works-en) |
 | Be visible to iPhones set to Contacts Only | [Apple ID and Contacts Only](Apple-ID-Contacts-Only-en) |
 | Share with Android phones or LocalSend | [Android and LocalSend](Android-and-LocalSend-en) |
-| Add OPPO Share, the floating drop window, themes and other extras | [Plugins, store and themes](Plugins-Store-and-Themes-en) |
+| Add OPPO Share, the floating drop window, themes and other extras | [Plugins and themes](Plugins-Store-and-Themes-en) |
 | Fix a problem | [FAQ and troubleshooting](FAQ-and-Troubleshooting-en) |
 | Report a bug to the developers | [Diagnostics and feedback](Diagnostics-and-Feedback-en) |
 | Give the card back to Windows / uninstall | [Uninstall and restore Windows Wi-Fi](Uninstall-and-Restore-Wi-Fi-en) |
@@ -35,7 +35,7 @@ This wiki explains, in plain language, what windrop does, how to install it, why
 - **So windrop temporarily takes over your Wi-Fi card.** It swaps the vendor's driver for a tiny proxy driver (or WinUSB on supported USB cards), then drives the card from its own user-mode programs so it can speak AWDL and (on supported cards) stay connected to your router at the same time.
 - **While windrop holds the card, Windows can't see a Wi-Fi card any more.** That's why the taskbar Wi-Fi icon disappears and the mobile hotspot won't start. This is expected — manage Wi-Fi from the **Wi-Fi** panel at the bottom of windrop's sidebar; see [Modes](Modes-Concurrent-vs-On-Demand-en).
 - **Bluetooth has to work.** iPhones use Bluetooth to notice nearby AirDrop devices, and the PC uses Bluetooth to wake the iPhone.
-- **A new install starts with the essentials:** AirDrop and the radar view. Turn on OPPO Share, Xiaomi Share, Quick Share, LocalSend, the floating drop window, Apple ID Plus, and more in **Settings → Plugins** (disabled modules free memory immediately); see [Plugins, store and themes](Plugins-Store-and-Themes-en).
+- **A new install starts with the essentials:** AirDrop and the radar view. Turn on OPPO Share, Xiaomi Share, Quick Share, LocalSend, the floating drop window, Apple ID Plus, and more in **Settings → Plugins** (disabled modules free memory immediately); see [Plugins and themes](Plugins-Store-and-Themes-en).
 - **You can always undo it in one click:** Start menu → **windrop - restore Windows Wi-Fi** hands the card straight back to the vendor's Windows driver.
 
 ## Requirements

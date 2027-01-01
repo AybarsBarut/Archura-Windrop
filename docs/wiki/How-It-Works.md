@@ -121,7 +121,7 @@ AirDrop 在 Wi-Fi 传输之前先用**低功耗蓝牙（BLE）**：
 
 ## 可选模块和沙盒
 
-OPPO 互传、小米互传、主题、悬浮窗等功能都做成了可以加装、卸掉的模块。windrop 自带的模块随安装包一起提供；别人写的第三方插件由 `windrop-plugin-host.exe` 在 Windows 沙盒（AppContainer）里单独运行，只能使用安装时列出的权限。详见 [插件、商店与主题](Plugins-Store-and-Themes)。
+OPPO 互传、小米互传、主题、悬浮窗等功能都做成了可以加装、卸掉的模块。windrop 自带的模块随安装包一起提供；别人写的第三方插件由 `windrop-plugin-host.exe` 在 Windows 沙盒（AppContainer）里单独运行，只能使用安装时列出的权限。详见 [插件与主题](Plugins-Store-and-Themes)。
 
 ## 归还网卡
 

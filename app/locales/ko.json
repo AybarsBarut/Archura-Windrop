@@ -992,7 +992,7 @@
   "perm.open-url": "웹 링크 열기(매번 확인)",
   "perm.clipboard": "클립보드에 텍스트 넣기",
   "perm.ancs": "iPhone 알림 읽기(ANCS)",
-  "store.ancsAsk": "{0} v{1}에 Bluetooth로 iPhone 알림을 읽을 권한을 허용할까요? 개인 메시지와 인증 코드가 포함될 수 있습니다. 신뢰하는 플러그인에만 허용하세요. 스토어에서 취소할 수 있으며 업데이트 후 다시 허용해야 합니다.",
+  "store.ancsAsk": "{0} v{1}에 Bluetooth로 iPhone 알림을 읽을 권한을 허용할까요? 개인 메시지와 인증 코드가 포함될 수 있습니다. 신뢰하는 플러그인에만 허용하세요. 플러그인에서 취소할 수 있으며 업데이트 후 다시 허용해야 합니다.",
   "store.ancsAllow": "허용",
   "perm.bluetooth": "Bluetooth 사용: 주변 기기를 찾아 연결",
   "perm.wifi": "Wi-Fi 네트워크 보기 및 전환",

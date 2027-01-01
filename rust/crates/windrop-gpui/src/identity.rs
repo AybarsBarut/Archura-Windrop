@@ -34,17 +34,11 @@ impl Ui {
     pub fn profile_init(&mut self, cx: &mut Context<Self>) {
         if self.demo {
             self.prefs.installed = json!({"modules":["themes","dragfloat","finder","radar","list","grid","quickshare","huaweishare","xiaomi","localsend","mta","mtav1","relay"],"plugins":[],"sources":[]});
-            // What the store page shows in demos and screenshots.
-            self.prefs.shop.receive(json!({"errors":{},"plugins":[
-                {"id":"demo.taildrop","name":"Taildrop","version":"1.2.0","author":"windrop","source":"official","reviewed":true,"category":"integration","description":"Tailscale Taildrop","permissions":[]},
-                {"id":"demo.race","name":"Race","version":"1.0.1","author":"windrop","source":"official","reviewed":true,"category":"tool","description":L::t("set.tab.race"),"permissions":[]}],
-                "themes":[{"id":"pixel-pop","name":"Pixel Pop","version":"3.0.0","author":"zheznanohana","source":"official"}]}));
         }
         self.prefs.general.focus = Some(cx.focus_handle().tab_stop(true));
         if self.tab == 6 {
             self.fetch_cards()
         }
-        self.prefs.shop.source = Some(Edit::named(cx, String::new(), false, L::t("store.source.title")));
         self.prefs.headers = Some([
             Edit::named(cx, self.state.client_info.clone(), false, "Client Info (X-MMe-Client-Info)".into()),
             Edit::named(cx, self.state.user_agent.clone(), false, "User Agent".into()),
@@ -65,9 +59,6 @@ impl Ui {
                                 "xiaomi_lyra_status" => ui.prefs.xiaomi = value,
                                 _ => {
                                     ui.install_fields(value, cx);
-                                    if ui.tab == 5 && ui.prefs.shop.catalog.is_null() {
-                                        ui.fetch(cx)
-                                    }
                                 }
                             },
                             Err(e) => ui.prefs.message = e,
@@ -98,16 +89,6 @@ impl Ui {
                 match result {
                     Ok(v) => {
                         ui.prefs.message = match name {
-                            "fetch_store_catalog" => {
-                                let error = v["errors"]
-                                    .as_object()
-                                    .and_then(|m| m.values().next())
-                                    .and_then(Value::as_str)
-                                    .unwrap_or("")
-                                    .to_string();
-                                ui.prefs.shop.receive(v);
-                                error
-                            }
                             "open_themes" | "theme_export" => String::new(),
                             "theme_asset" => {
                                 if let Some(id) = v["accent"].as_str() {
@@ -117,11 +98,9 @@ impl Ui {
                             }
                             "theme_file"
                             | "import_theme_dialog"
-                            | "install_store_theme"
                             | "remove_custom_theme" => {
                                 if let Some(id) = v["accent"].as_str() {
                                     ui.accent = id.to_string();
-                                    ui.prefs.shop.catalog = Value::Null;
                                     if name == "remove_custom_theme" {
                                         L::f("set.themeRemoved", &[&id])
                                     } else {
@@ -183,19 +162,7 @@ impl Ui {
                                 .map(str::to_owned)
                                 .unwrap_or_else(|| L::t("prefs.done")),
                         };
-                        if name != "fetch_store_catalog" {
-                            if matches!(
-                                name,
-                                "save"
-                                    | "install_store_plugin"
-                                    | "remove_plugin"
-                                    | "install_plugin_file"
-                                    | "update_all_plugins"
-                            ) {
-                                ui.prefs.shop.catalog = Value::Null;
-                            }
-                            ui.read_existing(cx)
-                        }
+                        ui.read_existing(cx);
                     }
                     Err(e) => ui.prefs.message = e,
                 }
@@ -636,19 +603,7 @@ impl Login {
                             } else {
                                 String::new()
                             };
-                            if name != "fetch_store_catalog" {
-                                if matches!(
-                                    name,
-                                    "save"
-                                        | "install_store_plugin"
-                                        | "remove_plugin"
-                                        | "install_plugin_file"
-                                        | "update_all_plugins"
-                                ) {
-                                    ui.prefs.shop.catalog = Value::Null;
-                                }
-                                ui.read_existing(cx)
-                            };
+                            ui.read_existing(cx);
                             cx.notify();
                         });
                         w.remove_window()

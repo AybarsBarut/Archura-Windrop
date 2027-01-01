@@ -63,7 +63,7 @@ pub(super) fn activate(s: &mut Ui, w: &mut Window, cx: &mut Context<Ui>, b: &Val
         "store" => {
             if let Some(parent) = s.nav.parent.clone() {
                 w.defer(cx, move |w, cx| {
-                    let _ = parent.update(cx, |ui, cx| ui.navigate(Some(5), w, cx));
+                    let _ = parent.update(cx, |ui, cx| ui.navigate(Some(4), w, cx));
                 });
             }
         }

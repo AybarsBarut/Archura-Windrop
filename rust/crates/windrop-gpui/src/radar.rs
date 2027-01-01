@@ -1287,8 +1287,8 @@ impl Ui {
         if views.len() > 1 {
             let slot=views.iter().position(|&v|v==self.mode).unwrap_or(0);
             let x=motion::slide(win,cx,"view-selection",slot_w*slot as f32,self.still);
-            nearby_block=nearby_block.child(panel(strip_x,stage_top/2.-15.,strip_width,30.,8.,CARD))
-                .child(at(strip_x+4.+x,stage_top/2.-12.,slot_w,24.).shape(Part::Chip, 6.).bg(rgb(TINT)));
+            nearby_block=nearby_block.child(track(strip_x,stage_top/2.-15.,strip_width,30.))
+                .child(raised(at(strip_x+4.+x,stage_top/2.-12.,slot_w,24.)));
         }
         for (i, (glyph, title)) in [
             ("\u{eb44}", titles[0].clone()),
@@ -1300,7 +1300,7 @@ impl Ui {
         {
             let Some(slot) = views.iter().position(|&v| v == i) else { continue };
             if views.len() < 2 { continue; }
-            let c = if i == self.mode { TEAL } else { SUB };
+            let c = if i == self.mode { skin::PICKED } else { SUB };
             nearby_block = nearby_block.child(click(
                 at(strip_x + 4. + slot_w * slot as f32, stage_top/2.-12., slot_w, 24.)
                     .shape(Part::Chip, 6.)
@@ -1437,7 +1437,7 @@ impl Ui {
                     SUB,
                 ))
             })
-            .child(panel(side, recent_top, 8.+tab_w*2., 32., 8., CARD))
+            .child(track(side, recent_top, 8.+tab_w*2., 32.))
             .child(click(
                 txt(width-140.,recent_top+16.,128.,L::t("main.allHistory"),12.,TEAL).justify_end(),
                 16,
@@ -1445,7 +1445,7 @@ impl Ui {
                 |s, w, cx| s.navigate(Some(navigation::HISTORY), w, cx),
             ));
         let x=motion::slide(win,cx,"recent-selection",tab_w*self.tab as f32,self.still);
-        body=body.child(at(16.+x,recent_top+4.,tab_w,24.).shape(Part::Chip, 6.).bg(rgb(TINT)));
+        body=body.child(raised(at(16.+x,recent_top+4.,tab_w,24.)));
         for (i, t) in tabs.into_iter().enumerate() {
             body = body.child(click(
                 at(16. + i as f32 * tab_w, recent_top+4., tab_w, 24.)
@@ -1459,7 +1459,7 @@ impl Ui {
                         tab_w,
                         t,
                         12.,
-                        if self.tab == i { TEAL } else { SUB },
+                        if self.tab == i { skin::PICKED } else { SUB },
                     )),
                 20 + i,
                 cx,

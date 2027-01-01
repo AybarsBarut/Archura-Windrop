@@ -12,6 +12,10 @@ pub const ASKING: u32 = 0x1000004;
 pub const SENDING: u32 = 0x1000005;
 pub const ON_ACCENT: u32 = 0x1000000;
 pub const FRAME: u32 = 0x1000006;
+pub const FILL: u32 = 0x1000007;
+pub const THUMB: u32 = 0x1000008;
+pub const PICKED: u32 = 0x1000009;
+pub const OFF: u32 = 0x100000a;
 /// Palette names a theme may write as `@Name`.
 pub fn token(name: &str) -> Option<u32> {
     Some(match name {
@@ -290,6 +294,12 @@ struct Palette {
     bubble: u32,
     highlight: u32,
     dialog: u32,
+    /// Borderless cards, grey controls and raised segments. Themes that draw
+    /// their own frames or control surfaces keep their outlines.
+    soft: bool,
+    fill: u32,
+    thumb: u32,
+    off: u32,
 }
 impl Palette {
     fn new(t: &Value, system: (bool,u32)) -> Self {
@@ -309,7 +319,7 @@ impl Palette {
                 .unwrap_or(&Value::Null)
         };
         let choose = |light, night| if dark { night } else { light };
-        let bg = hex(raw("MicaSolid"), 0).unwrap_or(choose(BG, 0x202226));
+        let bg = hex(raw("MicaSolid"), 0).unwrap_or(choose(0xf5f5f7, 0x1c1c1e));
         let a = &t["accent"];
         let light = hex(&a["light"], bg)
             .or_else(|| hex(&a["dark"], bg))
@@ -320,7 +330,7 @@ impl Palette {
             light
         };
         let accent = hex(raw("Accent"), bg).unwrap_or(orig);
-        let ink = hex(raw("Text"), bg).unwrap_or(choose(INK, 0xffffff));
+        let ink = hex(raw("Text"), bg).unwrap_or(choose(0x1d1d1f, 0xf5f5f7));
         // Eyes glow in the bright form of the accent, which light themes keep
         // for their dark half.
         let iris = if dark { accent } else {
@@ -357,10 +367,10 @@ impl Palette {
                 mix(if a["system"] == true { system } else { accent }, 0, 0.75),
             )
         });
-        let card = color("Card", mix(bg, 0xffffff, if dark { 0.065 } else { 0.8 }));
+        let card = color("Card", mix(bg, 0xffffff, if dark { 0.07 } else { 1. }));
         let colourful = t["colourful"] == true;
-        let text3 = color("Text3", choose(0x6e6e6e, 0x9e9e9e));
-        let error = color("Error", choose(RED, 0xff99a4));
+        let text3 = color("Text3", choose(0x6e6e73, 0x98989d));
+        let error = color("Error", choose(0xd70015, 0xff7a72));
         let framed = t["framedCards"].as_bool().unwrap_or(t["base"] == "framed");
         let mut line = [1.; 4];
         if let Some(v) = t["metrics"]["skinCardBorder"].as_str() {
@@ -381,15 +391,26 @@ impl Palette {
                 .unwrap_or(default)
                 .clamp(0., 48.) as f32
         };
+        let mac = t["chrome"]["titleBar"] == "macos";
+        let soft = !framed && (mac || !raw("DialogSurface").is_string());
+        let dialog = color("DialogSurface", choose(0xffffff, 0x2c2c2e));
+        let subtle = color(
+            "AccentSubtle",
+            mix(card, accent, if dark { 0.16 } else { 0.11 }),
+        );
         Self {
+            soft,
+            fill: if soft { mix(card, ink, if dark { 0.12 } else { 0.1 }) } else { dialog },
+            thumb: if !soft { subtle } else if dark { mix(card, ink, 0.28) } else { 0xffffff },
+            off: if soft { mix(card, ink, 0.24) } else { card },
             style: material::Style::resolve(t, dark, enabled),
             layout: Layout::resolve(t),
-            mac: t["chrome"]["titleBar"] == "macos",
+            mac,
             framed,
             line,
             frame: color("Frame", color("BorderStrong", ink)),
-            radius: radius("cardRadius", 11.),
-            button_radius: radius("buttonRadius", 7.),
+            radius: radius("cardRadius", 14.),
+            button_radius: radius("buttonRadius", 9.),
             popup_radius: radius("popupRadius", 12.),
             failed: color("Failed", if colourful { error } else { text3 }),
             declined: color(
@@ -413,18 +434,15 @@ impl Palette {
                 "CardHover",
                 mix(bg, 0xffffff, if dark { 0.11 } else { 0.96 }),
             ),
-            dialog: color("DialogSurface", choose(0xffffff, 0x2b2d31)),
-            subtle: color(
-                "AccentSubtle",
-                mix(card, accent, if dark { 0.16 } else { 0.11 }),
-            ),
-            sub: color("Text2", choose(SUB, 0xc8c8c8)),
+            dialog,
+            subtle,
+            sub: color("Text2", choose(0x636366, 0xaeaeb2)),
             edge: color(
                 "Border",
-                mix(bg, choose(0, 0xffffff), if dark { 0.09 } else { 0.08 }),
+                mix(bg, choose(0, 0xffffff), if dark { 0.16 } else { 0.09 }),
             ),
-            strong: color("BorderStrong", choose(0xd1d1d1, 0x525458)),
-            success: color("Success", choose(0x0f7b0f, 0x6ccb5f)),
+            strong: color("BorderStrong", choose(0xc7c7cc, 0x545458)),
+            success: color("Success", choose(0x1f7f36, 0x30d158)),
             error,
             success_bg: color("SuccessBg", choose(0xdff6dd, 0x0f3214)),
             bubble: color("BubbleFrame", mix(bg, accent, 0.76)),
@@ -448,6 +466,10 @@ impl Palette {
             0x45958f => self.bubble,
             0xffffff => self.hover,
             DIALOG => self.dialog,
+            FILL => self.fill,
+            THUMB => self.thumb,
+            OFF => self.off,
+            PICKED => if self.soft { self.ink } else { self.accent },
             FRAME => self.frame,
             FAILED => self.failed,
             DECLINED => self.declined,
@@ -583,7 +605,9 @@ pub fn raw(key: u32) -> u32 {
         || match key {
             FAILED | DECLINED => SUB,
             ASKING | SENDING => TEAL,
-            FRAME => INK,
+            FRAME | PICKED => INK,
+            FILL | OFF => EDGE,
+            THUMB | DIALOG => CARD,
             _ => key,
         },
         |p| p.map(key),
@@ -639,6 +663,15 @@ fn eyes_stay_readable_in_every_colour() {
     assert_eq!(glow(0x2dd4bf, 0x0b0a12), 0x2dd4bf);
     assert_eq!(glow(0x111111, 0x0b0a12), 0xffffff);
 }
+pub fn soft() -> bool {
+    CURRENT.get().is_none_or(|p| p.soft)
+}
+/// Outline of a list card: none where the surface itself is enough.
+pub fn hairline() -> Rgba {
+    let mut c = rgb(EDGE);
+    if soft() { c.a = 0.; }
+    c
+}
 pub fn mac() -> bool {
     CURRENT.get().is_some_and(|p| p.mac)
 }
@@ -649,7 +682,7 @@ pub fn popup_radius() -> f32 {
     CURRENT.get().map_or(12., |p| p.popup_radius)
 }
 pub fn button_radius() -> f32 {
-    CURRENT.get().map_or(6., |p| p.button_radius)
+    CURRENT.get().map_or(9., |p| p.button_radius)
 }
 // Scope a draft to one render. Other windows keep the saved radius.
 thread_local! { static RADIUS:Cell<Option<u8>>=const{Cell::new(None)}; }
@@ -659,7 +692,7 @@ impl Drop for RadiusScope {
 }
 pub fn radius_scope(value:Option<u8>)->RadiusScope{RadiusScope(RADIUS.replace(value))}
 pub fn user_radius()->Option<f32>{RADIUS.get().map(|v|f32::from(v.min(20)))}
-pub fn default_radius()->f32{CURRENT.get().map_or(11.,|p|p.radius)}
+pub fn default_radius()->f32{CURRENT.get().map_or(14.,|p|p.radius)}
 pub fn card_radius(default:f32)->f32{RADIUS.get().map_or(default,|v|f32::from(v.min(20)))}
 pub fn card(d: Div) -> Div {
     let Some(p) = CURRENT.get() else { return d };
@@ -1042,7 +1075,7 @@ mod tests {
             "dark":{"colors":{"Accent":"#123ABC","Border":"@Text:0.18"}}});
         let p = Palette::new(&overrides, light);
         assert_eq!(p.map(TEAL), 0x123abc);
-        assert_eq!(p.map(EDGE), mix(0x202226, 0xffffff, 0.18));
+        assert_eq!(p.map(EDGE), mix(0x1c1c1e, 0xffffff, 0.18));
         assert_eq!(
             builtins().iter().map(id).collect::<Vec<_>>(),
             [

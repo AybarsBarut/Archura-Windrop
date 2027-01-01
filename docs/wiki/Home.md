@@ -23,7 +23,7 @@ windrop 是一个开源的 Windows 软件：**用笔记本（或台式机）自�
 | 了解它到底是怎么工作的 | [工作原理](How-It-Works) |
 | 让开了「仅限联系人」的 iPhone 也能看到电脑 | [Apple ID 与仅限联系人](Apple-ID-Contacts-Only) |
 | 和安卓手机或 LocalSend 互传 | [安卓互传与 LocalSend](Android-and-LocalSend) |
-| 加装 OPPO 互传、悬浮窗、主题等可选功能 | [插件、商店与主题](Plugins-Store-and-Themes) |
+| 加装 OPPO 互传、悬浮窗、主题等可选功能 | [插件与主题](Plugins-Store-and-Themes) |
 | 遇到问题 | [常见问题与排查](FAQ-and-Troubleshooting) |
 | 给开发者提 issue | [反馈问题与诊断报告](Diagnostics-and-Feedback) |
 | 把网卡还给 Windows / 卸载 | [卸载与恢复 Windows Wi-Fi](Uninstall-and-Restore-Wi-Fi) |
@@ -35,7 +35,7 @@ windrop 是一个开源的 Windows 软件：**用笔记本（或台式机）自�
 - **所以 windrop 会临时“接管”你的无线网卡**：把厂商驱动换成一个很小的代理驱动（受支持的 USB 网卡走 WinUSB），再由 windrop 自己的用户态程序直接驱动网卡，让它既能说 AWDL，又能（在支持的网卡上）继续连你的路由器上网。
 - **接管期间，Windows 自己看不到无线网卡了**。这就是为什么任务栏的 Wi-Fi 图标会消失、热点开不了。这是正常现象，直接在 windrop 左侧栏底部的 **Wi-Fi** 面板管理网络即可，详见 [两种模式](Modes-Concurrent-vs-On-Demand)。
 - **蓝牙必须能用**。iPhone 靠蓝牙信号知道附近有设备在用 AirDrop，电脑也靠蓝牙“叫醒”iPhone。
-- **新安装只带核心功能**：AirDrop 和雷达视图。OPPO 互传、小米互传、Quick Share、LocalSend、拖拽悬浮窗、Apple ID Plus 等在 **设置 → 插件** 里按需开启，关掉即释放内存，见 [插件、商店与主题](Plugins-Store-and-Themes)。
+- **新安装只带核心功能**：AirDrop 和雷达视图。OPPO 互传、小米互传、Quick Share、LocalSend、拖拽悬浮窗、Apple ID Plus 等在 **设置 → 插件** 里按需开启，关掉即释放内存，见 [插件与主题](Plugins-Store-and-Themes)。
 - **随时可以一键还原**：开始菜单 → **windrop - restore Windows Wi-Fi**，网卡立刻交还给 Windows 原厂驱动。
 
 ## 最低要求

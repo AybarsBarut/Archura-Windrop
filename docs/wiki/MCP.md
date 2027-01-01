@@ -35,7 +35,7 @@ args = ["--stdio"]
 - 安装竞速插件后，`race_status` 查看可用协议，`race_protocol` 选择协议，`race_action` 生成文件或选择方向。`race_result` 按本轮 ID 提交成绩，配置分享在插件里单独选择。
 - `history_query` 用于匿名排查。需要名称和路径时改用 `history_list`，然后用 `history_item` 定位、复制或移除一条记录。移除记录不会删除文件。
 - `preferences_get` 列出可调项目、当前值和默认值，`preference_set`、`preference_reset` 逐项修改。网卡选项先用 `adapter_options` 查询，修改另需开启性能调优。
-- `store_list` 和 `plugins_list` 查看商店和本机插件。使用 `plugin_page` 读取当前页版本，再用 `plugin_control` 执行该页操作。刷新后重新读取。
+- `plugins_list` 查看本机插件。使用 `plugin_page` 读取当前页版本，再用 `plugin_control` 执行该页操作。刷新后重新读取。
 - `account_login` 打开本机登录流程。密码和验证码只在 windrop 界面填写。使用 `update_status` 核对更新版本。
 
 从 3.8.2 起，MCP 按开关直接执行，不再逐次弹窗。只读时可用 `overview` 查看设备数量。打开「允许写入」后，本机 AI 客户端可读取设备名称、剪贴板和历史路径，收发文件并修改设置。授权到期或关闭后恢复只读。性能调优仍需单独开启。返回 `requested` 代表已提交操作，发送后请查询设备进度和历史记录确认结果。

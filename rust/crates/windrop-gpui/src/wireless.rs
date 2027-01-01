@@ -485,9 +485,9 @@ impl Ui {
                     520.,
                     card,
                     8.,
-                    if connected { 0xdbe7e8 } else { CARD },
+                    if connected && !skin::soft() { 0xdbe7e8 } else { CARD },
                 )
-                .border_color(rgb(if connected { TEAL } else { EDGE })),
+                .border_color(if connected && !skin::soft() { rgb(TEAL) } else { skin::hairline() }),
             )
             .child(icon(
                 40.,
@@ -515,7 +515,7 @@ impl Ui {
         if connected {
             let (ip, gw) = &self.state.address;
             d = d
-                .child(at(31., 135., 490., 1.).bg(rgb(0xccdadb)))
+                .child(at(31., 135., 490., 1.).bg(rgb(EDGE)))
                 .child(txt(31., 153., 165., format!("IP: {ip}"), 11., SUB))
                 .child(
                     txt(
@@ -747,6 +747,8 @@ fn localize_wifi_error(raw: &str) -> String {
             );
             y += 104.;
         }
+        // One grouped surface per list; framed themes keep a card per row.
+        let (slot, first) = (rows.len(), y);
         for (i, n) in wifi["networks"]
             .as_array()
             .into_iter()
@@ -787,13 +789,11 @@ fn localize_wifi_error(raw: &str) -> String {
                 summary.push_str(&format!(" · {}", L::t("wifi.savedTag")));
             }
             summary.push_str(&format!(" · {}", security(sec)));
-            let mut row = panel(
-                16.,
+            let mut row = list_row(
                 y,
-                520.,
                 if expanded { 136. } else { 58. },
-                6.,
-                if n["connected"] == true { TINT } else { CARD },
+                n["connected"] == true,
+                y > first,
             )
             .child(icon(20., 28., bars, 15., SUB))
             .child(
@@ -890,7 +890,11 @@ fn localize_wifi_error(raw: &str) -> String {
                 }
             }
             rows.push(row);
-            y += if expanded { 148. } else { 70. };
+            y += if expanded { 136. } else { 58. } + row_gap();
+        }
+        if skin::soft() && y > first {
+            rows.insert(slot, forms::surface(first, y - first));
+            y += 12.;
         }
         if let Some(known) = wifi["known"].as_array() {
             rows.push(strong(txt(
@@ -902,6 +906,7 @@ fn localize_wifi_error(raw: &str) -> String {
                 SUB,
             )));
             y += 37.;
+            let (slot, first) = (rows.len(), y);
             for (i, n) in known.iter().enumerate() {
                 let name = n["ssid"].as_str().unwrap_or_default().to_owned();
                 let auto = n["auto"] != false;
@@ -910,29 +915,18 @@ fn localize_wifi_error(raw: &str) -> String {
                 let current = connected && ssid == name;
                 let forget_label = network_action(&name, "wifi.forget");
                 rows.push(
-                    panel(
-                        16.,
-                        y,
-                        520.,
-                        44.,
-                        6.,
-                        if connected && name == ssid {
-                            TINT
-                        } else {
-                            CARD
-                        },
-                    )
+                    list_row(y, 44., connected && name == ssid, y > first)
                     .child(strong(txt(
                         12.,
                         22.,
-                        236.,
-                        fit(w, &name, 235., 12., FontWeight::SEMIBOLD),
+                        226.,
+                        fit(w, &name, 225., 12., FontWeight::SEMIBOLD),
                         12.,
                         INK,
                     )))
-                    .child(txt(252., 22., 127., L::t("wifi.autoConnect"), 11., SUB))
+                    .child(txt(242., 22., 127., L::t("wifi.autoConnect"), 11., SUB))
                     .child(accessibility::toggle(click(
-                        pages::toggle(383., 11., auto,self.still),
+                        pages::toggle(373., 11., auto,self.still),
                         12000 + i,
                         cx,
                         move |s, _, _| {
@@ -969,11 +963,24 @@ fn localize_wifi_error(raw: &str) -> String {
                         },
                     ).aria_label(forget_label)),
                 );
-                y += 56.;
+                y += 44. + row_gap();
+            }
+            if skin::soft() && y > first {
+                rows.insert(slot, forms::surface(first, y - first));
+                y += 12.;
             }
         }
         pane(d.child(at(0.,top,forms::WIDTH,y).children(rows)),top+y)
     }
+}
+
+fn row_gap() -> f32 { if skin::soft() { 0. } else { 12. } }
+/// A network in a list: part of the group behind it, or its own framed card.
+fn list_row(y: f32, h: f32, current: bool, rule: bool) -> Div {
+    if !skin::soft() {
+        return panel(16., y, 520., h, 6., if current { TINT } else { CARD });
+    }
+    at(16., y, 520., h).when(rule, |d| d.child(at(16., 0., 488., 1.).bg(rgb(EDGE)).opacity(0.72)))
 }
 
 #[cfg(test)]

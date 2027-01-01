@@ -957,7 +957,7 @@ pub static STRINGS: &[(&str, &str, &str)] = &[
     ("perm.open-url", "打开网页链接（每次都会问你）", "open web links (asks you each time)"),
     ("perm.clipboard", "往剪贴板写文字", "put text on the clipboard"),
     ("perm.ancs", "读取 iPhone 通知（ANCS）", "Read iPhone notifications (ANCS)"),
-    ("store.ancsAsk", "允许 {0} v{1} 通过蓝牙访问 iPhone 通知？通知可能包含私信和验证码。请仅授权可信插件。可在商店撤销，更新插件后须重新授权。", "Allow {0} v{1} to access iPhone notifications over Bluetooth? Notifications may contain private messages and verification codes. Only allow trusted plugins. Revoke in Store. Updates require new consent."),
+    ("store.ancsAsk", "允许 {0} v{1} 通过蓝牙访问 iPhone 通知？通知可能包含私信和验证码。请仅授权可信插件。可在「插件」撤销，更新插件后须重新授权。", "Allow {0} v{1} to access iPhone notifications over Bluetooth? Notifications may contain private messages and verification codes. Only allow trusted plugins. Revoke in Plugins. Updates require new consent."),
     ("store.ancsAllow", "允许通知访问", "Allow access"),
     ("perm.bluetooth", "使用蓝牙：查找附近的设备并与它们连接", "use Bluetooth: find nearby devices and connect to them"),
     ("perm.wifi", "查看和切换 Wi-Fi 网络", "see and switch Wi-Fi networks"),

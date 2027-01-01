@@ -195,7 +195,7 @@ v2.7.11 修复了这个问题（[#334](https://github.com/AybarsBarut/Archura-Wi
 
 ### 装好后找不到 OPPO 互传、主题、悬浮窗或列表视图
 
-新安装默认只打开 AirDrop 和雷达视图，其他功能在 **设置 → 插件** 里加装。OPPO 互传、LocalSend 等协议加装后，还要到 **设置 → 互传与中继** 打开开关。见 [插件、商店与主题](Plugins-Store-and-Themes)。
+新安装默认只打开 AirDrop 和雷达视图，其他功能在 **设置 → 插件** 里加装。OPPO 互传、LocalSend 等协议加装后，还要到 **设置 → 互传与中继** 打开开关。见 [插件与主题](Plugins-Store-and-Themes)。
 
 ### 更新下载很慢
 
@@ -239,7 +239,7 @@ netsh int ipv6 show excludedportrange protocol=tcp
 
 ### 升级到 `v3.3.4` 后，旧版 `.windroptheme` 的 XAML 样式失效了？
 
-`v3.3.4` 稳定版将客户端从 C# WPF 切换为原生 **Rust + GPUI**。GPUI 会继续复用现有 `.windroptheme`（v1 / v2 / v3）中的**配色、Fluent 材质与圆角**，但不再执行旧版 WPF 的 `styles.xaml`（详见 [插件、商店与主题](Plugins-Store-and-Themes)）。如果你必须使用依赖 XAML 的旧主题，GitHub Releases 上仍保留 `v3.2.0`（WPF）作为旧版回退。
+`v3.3.4` 稳定版将客户端从 C# WPF 切换为原生 **Rust + GPUI**。GPUI 会继续复用现有 `.windroptheme`（v1 / v2 / v3）中的**配色、Fluent 材质与圆角**，但不再执行旧版 WPF 的 `styles.xaml`（详见 [插件与主题](Plugins-Store-and-Themes)）。如果你必须使用依赖 XAML 的旧主题，GitHub Releases 上仍保留 `v3.2.0`（WPF）作为旧版回退。
 
 ### 在使用自定义 Windows 系统字体的电脑上，悬停控件或界面闪退？
 
@@ -261,7 +261,7 @@ netsh int ipv6 show excludedportrange protocol=tcp
 
 ### windrop 会上传我的数据吗？
 
-不会。windrop 没有遥测，也没有自己的服务器。它只会在你使用对应功能时连接：附近的设备（AirDrop / 互传）、GitHub（检查更新、打开插件商店；连不上时可能走下载镜像）、Apple（只在你登录 Apple ID 时）、小米（只在你登录小米账号时）、收到链接时的网站（获取预览）。你自己安装的第三方模块可能连接其他地址，安装前会列出它申请的权限。诊断报告只在本机生成，是否发出由你决定。完整列表见 [隐私说明](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PRIVACY.md)。
+不会。windrop 没有遥测，也没有自己的服务器。它只会在你使用对应功能时连接：附近的设备（AirDrop / 互传）、GitHub（检查更新；连不上时可能走下载镜像）、Apple（只在你登录 Apple ID 时）、小米（只在你登录小米账号时）、收到链接时的网站（获取预览）。你自己安装的第三方模块可能连接其他地址，安装前会列出它申请的权限。诊断报告只在本机生成，是否发出由你决定。完整列表见 [隐私说明](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PRIVACY.md)。
 
 ---
 

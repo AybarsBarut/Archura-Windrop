@@ -18,16 +18,10 @@ flowchart TB
         LocalSend["全平台设备<br/>LocalSend v2（mTLS 局域网）"]
     end
 
-    subgraph Store["插件商店（GitHub）"]
-        direction LR
-        Official["windrop-store 官方商店<br/>PR 审核后上架 · index.json 签名（ECDSA P-256）"]
-        Sources["用户添加的来源<br/>任意模块仓库 / 目录仓库（未审核）"]
-    end
-
     subgraph Client["用户会话 · windrop.exe（Rust · GPUI）"]
         direction TB
         UI["交互入口<br/>雷达 / 列表 / 网格 · 托盘 · 右键菜单 · 访达窗口 · 通知"]
-        Modules["模块层（统一 plugin.json 格式）<br/>设置 → 插件：开关自带模块（modules.json）<br/>设置 → 商店：安装 · 更新 · 从文件安装 · 上传到商店"]
+        Modules["模块层（统一 plugin.json 格式）<br/>设置 → 插件：开关自带模块（modules.json）<br/>第三方模块：从文件安装"]
         Relay["跨生态规则中继<br/>按设备规则单向 / 双向转发"]
         subgraph Engines["Rust 协议引擎 · 各自独立进程，按需启动"]
             direction LR
@@ -90,7 +84,6 @@ flowchart TB
     Svc -->|"接管 / 还卡 / 监管"| Radio
 
     style Peers fill:transparent,stroke:#8b5cf6,stroke-width:1.5px
-    style Store fill:transparent,stroke:#ec4899,stroke-width:1.5px
     style Client fill:transparent,stroke:#3b82f6,stroke-width:1.5px
     style Engines fill:transparent,stroke:#60a5fa,stroke-dasharray: 4 3
     style Host fill:transparent,stroke:#94a3b8,stroke-dasharray: 2 2
@@ -116,7 +109,7 @@ AirDrop、LocalSend、Quick Share、OPPO 互传、小米互传和系统服务共
 
 ## 插件如何接入？
 
-自带模块与第三方插件共用 `plugin.json`。第三方插件由 `windrop-plugin-host.exe` 在独立进程中启动，通过 JSON Lines 交换消息，权限受清单限制。客户端验证[官方商店](https://github.com/AybarsBarut/Archura-Windrop)的目录签名，并标明未经审核的第三方来源。详见[模块制作指南](MODULE-GUIDE.md)和[模块规范](PLUGINS.md)。
+自带模块与第三方插件共用 `plugin.json`。第三方插件由 `windrop-plugin-host.exe` 在独立进程中启动，通过 JSON Lines 交换消息，权限受清单限制。详见[模块制作指南](MODULE-GUIDE.md)和[模块规范](PLUGINS.md)。
 
 ## 实现与验证
 

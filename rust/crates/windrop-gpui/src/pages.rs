@@ -562,8 +562,8 @@ impl Ui {
             ))
             .child(at(48., top_inset + 12., 460., 32.).flex().when(rtl(), |d| d.flex_row_reverse()).items_center()
                 .child(strong(label(L::t("hist.heading"), 20., INK))));
-        d=d.child(panel(16.,bar,total,32.,8.,CARD))
-            .child(at(x,bar+4.,width,24.).shape(Part::Chip, 6.).bg(rgb(TINT)))
+        d=d.child(track(16.,bar,total,32.))
+            .child(raised(at(x,bar+4.,width,24.)))
             .child(self.field(28.+total,bar,forms::WIDTH-44.-total,32.,field_hint("hist.search"),cx));
         let mut filter_x=20.;
         for (i,t) in labels.into_iter().enumerate(){
@@ -580,7 +580,7 @@ impl Ui {
                         w,
                         t,
                         12.,
-                        if i == self.tab { TEAL } else { SUB },
+                        if i == self.tab { skin::PICKED } else { SUB },
                     )),
                 30 + i,
                 cx,
@@ -683,7 +683,6 @@ impl Ui {
         if i==6 {self.fetch_cards()}
         if self.tab==8 || i==8 {self.prefs.message.clear();}
         self.tab=i;
-        if i==5 && self.prefs.shop.stale(){self.fetch(cx)}
         self.scroll=ScrollHandle::new();
         self.glide=Default::default();
         self.thumb_drag=None;
@@ -920,13 +919,18 @@ struct Thumb { on:bool, still:bool }
 impl RenderOnce for Thumb {
     fn render(self,w:&mut Window,cx:&mut App)->impl IntoElement{
         let t=motion::slide(w,cx,"switch-position",if self.on{1.}else{0.},self.still);
+        // The switch keeps its travel time; only the knob is larger.
+        if skin::soft() && parts::get(Part::Thumb).is_none() {
+            return at(1.+18.*t,1.,16.,16.).rounded_full().bg(gpui::white()).shadow(lift());
+        }
         at(3.+17.*t,3.,12.,12.).shape(Part::Thumb,parts::ROUND)
             .bg(rgb(if self.on{ON_ACCENT}else{SUB}))
     }
 }
 pub(super) fn toggle(x:f32,y:f32,on:bool,still:bool)->Div{
-    slab(x,y,38.,20.,if on{TEAL}else{CARD})
-        .border_color(rgb(if on{TEAL}else{EDGE}))
+    let edge=if skin::soft() {skin::OFF} else {EDGE};
+    slab(x,y,38.,20.,if on{TEAL}else{skin::OFF})
+        .border_color(rgb(if on{TEAL}else{edge}))
         .shape(Part::Toggle,10.)
         .child(Thumb{on,still})
 }

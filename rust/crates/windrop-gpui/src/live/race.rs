@@ -341,8 +341,8 @@ impl Bridge {
             return Ok(());
         }
         let legacy = json!({"schema":"windroppage/1","route":"upgrade","icon":"speed","sections":[
-          {"rows":[{"title":"更新竞速插件","hint":"从商店安装新版即可使用插件页面，已有成绩会保留。",
-            "buttons":[{"id":"store","native":"store","label":"打开商店"}]}]}]});
+          {"rows":[{"title":"更新竞速插件","hint":"从文件安装新版即可使用插件页面，已有成绩会保留。",
+            "buttons":[{"id":"store","native":"store","label":"打开插件"}]}]}]});
         s.apps.mount(
             WORKER,
             &L::t("set.tab.race"),

@@ -9,7 +9,7 @@ Besides AirDrop, windrop can share with Android phones and with devices running 
 1. **Add the module**: in Settings → **Plugins**, click **Add** on the protocols you want, then **Apply changes**. Windows asks for administrator rights and windrop restarts itself.
 2. **Turn on the switch**: in Settings → **Sharing & relay**, turn on that protocol.
 
-Until a module is added, its switch doesn't appear in Sharing & relay. Upgrading from an older version keeps whatever you had on. More about modules: [Plugins, store and themes](Plugins-Store-and-Themes-en).
+Until a module is added, its switch doesn't appear in Sharing & relay. Upgrading from an older version keeps whatever you had on. More about modules: [Plugins and themes](Plugins-Store-and-Themes-en).
 
 ## The big difference from AirDrop: same local network
 

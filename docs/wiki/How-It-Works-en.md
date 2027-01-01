@@ -121,7 +121,7 @@ A card can be on only one channel at a time. If your router is on 5 GHz channel 
 
 ## Optional modules and the sandbox
 
-Android sharing, themes, the floating drop window and other extras are modules you can add or remove. windrop's own modules come with the installer; third-party plugins run in a separate process (`windrop-plugin-host.exe`) inside a Windows AppContainer sandbox and can use only the permissions listed when you install them. See [Plugins, store and themes](Plugins-Store-and-Themes-en).
+Android sharing, themes, the floating drop window and other extras are modules you can add or remove. windrop's own modules come with the installer; third-party plugins run in a separate process (`windrop-plugin-host.exe`) inside a Windows AppContainer sandbox and can use only the permissions listed when you install them. See [Plugins and themes](Plugins-Store-and-Themes-en).
 
 ## Giving the card back
 

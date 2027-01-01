@@ -1,8 +1,8 @@
 # Theme packs on the Rust + GPUI desktop (`.windroptheme`)
 
-**v3.3.4+ (Rust + GPUI Stable):** local and store `.windroptheme` packs use the same validator. GPUI natively reads supported palette tokens (light/dark accents, surfaces, borders, text), window backdrop materials (`mica`, `tabbed` / Mica Alt, `acrylic`, `solid`), geometry tokens (such as card corner radius, also adjustable live in **Settings → General**, along with the built-in **UI font selector**), and declarative window layout options (`layout`) from v1/v2/v3 manifests.
+**v3.3.4+ (Rust + GPUI Stable):** `.windroptheme` packs use the same validator. GPUI natively reads supported palette tokens (light/dark accents, surfaces, borders, text), window backdrop materials (`mica`, `tabbed` / Mica Alt, `acrylic`, `solid`), geometry tokens (such as card corner radius, also adjustable live in **Settings → General**, along with the built-in **UI font selector**), and declarative window layout options (`layout`) from v1/v2/v3 manifests.
 
-**Start with the theme guide: [中文](wiki/Theme-Guide.md) · [English](wiki/Theme-Guide-en.md).** It covers shapes, pictures, icons, radar, font, motion, importing art in Settings and making themes with an AI assistant. This page keeps the `layout` reference, store rules and notes on older builds.
+**Start with the theme guide: [中文](wiki/Theme-Guide.md) · [English](wiki/Theme-Guide-en.md).** It covers shapes, pictures, icons, radar, font, motion, importing art in Settings and making themes with an AI assistant. This page keeps the `layout` reference and notes on older builds.
 
 GPUI does **not** execute legacy WPF `styles.xaml` or experimental WebView2 `styles.css`. Keep colors, materials, geometry, and `layout` in `theme.json` for portable, zero-code themes that work cleanly across releases without requiring executable permissions. The CSS and WPF notes below are kept for reference with legacy `v3.2.x` builds.
 
@@ -56,8 +56,7 @@ Every theme in windrop — **all 9 built-in themes** (`system`, `colourful`, `bl
 1. **Drag and drop**:
    - Drag any `.windroptheme` file (single JSON or ZIP theme pack) into **Settings → General** — windrop validates, installs, and applies it immediately.
    - Or drag it onto the **main panel** or **Finder window** background — windrop prompts to confirm before installing. (Dropping onto a peer device still sends the file normally.)
-2. **From the store**: **Settings → Store → Themes** lists the themes of the official store with a preview; **Install** downloads the `.windroptheme`, checks its SHA-256 against the signed list and installs it for the current user (no administrator rights); installed themes show **Use**.
-3. **Import & manage**:
+2. **Import & manage**:
    - Use **Import theme…** and **Themes folder** (`%LocalAppData%\windrop\themes\`) in **Settings → General**, or right-click / click **Remove theme** on any custom swatch.
 
 ## What a `.windroptheme` pack can customize
@@ -76,12 +75,6 @@ my-theme.windroptheme (ZIP)
 - **Parametric geometry (`geometry`)**: corner radii (`cardRadius`, `buttonRadius`, `dialogRadius`, `popupRadius`, `inputRadius`, `segmentRadius`, `menuItemRadius`) and paddings/borders.
 - **Custom art slots (`art`) & image brushes**: replace the brand mark, radar hub icon, per-device icons (`phone`, `tablet`, `laptop`, `desktop`, `default`), window background, and radar artwork via `asset://...`.
 - **Sandboxed `styles.xaml`**: override any control or menu style (`WinCard`, `WinButton`, `WinPrimary`, `WinToggle`, `Pivot`, `Segment`, `SegmentBox`, `ModeCard`, `WinTextBox`, `WinCombo`, `WinContextMenu`, `WinMenuItem`, `TrayMenuPanel`, `TrayMenuItem`, `AskBubble`, `ScrollBar`, `MacTrafficDot`). A strict XML AST whitelist blocks XAML RCE gadgets, external URIs, DTDs, and arbitrary CLR namespaces.
-
-## Sharing a theme in the store
-
-Send a pull request to [`windrop-store`](https://github.com/AybarsBarut/Archura-Windrop) that adds `themes/<id>/` with `<id>.windroptheme` and `preview.png` (or `.jpg` / `.webp`, at most 2 MB). The id must match `theme.json` and not be a built-in one; `author` is required, and `version` too for `schemaVersion` 3. Pictures may be 4 MB, fonts 12 MB and the pack 16 MB, with no scripts or programs. After the maintainer merges it, the store lists it in the signed `index.json`. The store's README has the full requirements, and [`themes/pixel-pop`](https://github.com/AybarsBarut/Archura-Windrop/tree/main/themes/pixel-pop) is a complete example in one JSON file.
-
-在 [`windrop-store`](https://github.com/AybarsBarut/Archura-Windrop) 提 PR，新增 `themes/<id>/`，放入 `<id>.windroptheme` 和 `preview.png`（或 `.jpg` / `.webp`，不超过 2 MB）。id 与 `theme.json` 一致，不能和内置主题重名；必须写 `author`，`schemaVersion` 为 3 时还要写 `version`。单张图 4 MB、单个字体 12 MB、整包 16 MB 以内，不能带脚本或程序。维护者合并后会出现在「设置 → 商店」。完整要求见商店的 README，[`themes/pixel-pop`](https://github.com/AybarsBarut/Archura-Windrop/tree/main/themes/pixel-pop) 是只用一个 JSON 的完整例子。
 
 ## Authoring with AI or CLI
 

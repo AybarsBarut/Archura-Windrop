@@ -51,12 +51,12 @@ fn rail_key(i: usize, apps: &apps::Registry) -> Option<String> {
 }
 
 fn rail_indices(apps: &apps::Registry, show_mcp: bool, saved: &mut Vec<String>) -> Vec<usize> {
-    let mut ids = (1..8).chain([9]).chain(apps.items().map(|(slot,_)|slot+1))
+    let mut ids = TABS.into_iter().chain([9]).chain(apps.items().map(|(slot,_)|slot+1))
         .chain([8, WIFI+1]).collect::<Vec<_>>();
     // Migrate a 3.5.9 list of plugin IDs without moving them above built-ins.
     if !saved.iter().any(|key| key.starts_with("builtin:")) {
         let mut old = std::mem::take(saved);
-        saved.extend((1..8).chain([9]).filter_map(|i|rail_key(i,apps)));
+        saved.extend(TABS.into_iter().chain([9]).filter_map(|i|rail_key(i,apps)));
         saved.append(&mut old);
     }
     for i in &ids {
@@ -129,13 +129,13 @@ fn long_press_does_not_arm_a_swipe() {
 
 #[cfg(test)]
 #[::core::prelude::v1::test]
-fn builtin_plugin_and_store_are_reorderable() {
+fn builtin_pages_are_reorderable() {
     let apps = apps::Registry::default();
     let mut saved = Vec::new();
     let initial = rail_indices(&apps,true,&mut saved);
-    assert_eq!(&initial[..7], &[0,1,2,3,4,5,6]);
-    assert!(move_owner(&mut saved, "builtin:set.tab.plugins", "builtin:set.tab.store"));
-    assert_eq!(&rail_indices(&apps,false,&mut saved)[..7], &[0,1,2,3,4,6,5]);
+    assert_eq!(&initial[..7], &[0,1,2,3,4,5,7]);
+    assert!(move_owner(&mut saved, "builtin:set.tab.plugins", "builtin:set.tab.hardware"));
+    assert_eq!(&rail_indices(&apps,false,&mut saved)[..7], &[0,1,2,3,4,7,5]);
     assert!(rail_key(0,&apps).is_none());
 }
 
@@ -155,6 +155,8 @@ fn drag_preserves_identity_and_order() {
     assert_eq!(back, ["a", "b", "c"]);
 }
 
+/// Strip slots of the settings pages above the separator.
+const TABS: [usize; 6] = [1, 2, 3, 4, 5, 7];
 pub const WIFI: usize = 10;
 /// Transfer history, opened from the radar. It has no icon of its own in the
 /// strip: Home stays highlighted and leads back.
@@ -171,7 +173,8 @@ const ITEMS: [(&str, &str); 10] = [
     ("set.tab.appleid", "\u{e77b}"),
     ("set.tab.mta", "\u{e8ab}"),
     ("set.tab.plugins", "\u{e74c}"),
-    ("set.tab.store", "\u{e719}"),
+    // Slot of the removed plugin store. Tab numbers are stored in links and tests.
+    ("", ""),
     ("set.tab.hardware", "\u{e7f4}"),
     ("set.tab.updates", "\u{e946}"),
     ("set.tab.mcp", "\u{e945}"),
@@ -479,7 +482,6 @@ impl Ui {
         editor.glide = Default::default();
         editor.thumb_drag = None;
         editor.prefs = Default::default();
-        editor.prefs.shop.same_aisle(&self.prefs.shop);
         editor.edit.init(cx, editor.name.clone());
         editor.start = Instant::now();
         self.nav.editor = Some(cx.new(move |cx| {
@@ -919,7 +921,7 @@ impl Ui {
             let text = ((rail - 80.) / 96.).clamp(0., 1.)
                 * if self.nav.pages.is_some() { 1. } else { reveal };
             let (rail_y, rail_span_h) = layout.side_rail_band(height);
-            let rows = 10. + (show_mcp as u8 as f32) + app_tabs.len() as f32;
+            let rows = 9. + (show_mcp as u8 as f32) + app_tabs.len() as f32;
             let rail_height = (rail_span_h + 40.).max(88. + 19. * rows);
             let step = ((rail_span_h - 48.) / rows).clamp(19., 43.);
             let h = (step - 4.).clamp(18., 38.);

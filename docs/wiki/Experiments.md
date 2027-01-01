@@ -4,7 +4,7 @@
 
 ## 使用
 
-在 **商店 → 网卡实验包** 选择安装，或用商店顶部的文件按钮打开本地 `.nekoexp`。到 **网卡与高级 → 实验性功能**，匹配当前网卡的功能会出现在固定信道上方。切换时先预览联动的开关，保存后生效。若要撤销，先关闭对应功能并保存；在商店卸载可移除控件。每个用户最多安装 32 个包，同 ID 更新时先卸载旧包。
+在 **设置 → 插件** 点「从文件安装…」打开本地 `.nekoexp`。到 **网卡与高级 → 实验性功能**，匹配当前网卡的功能会出现在固定信道上方。切换时先预览联动的开关，保存后生效。若要撤销，先关闭对应功能并保存；在插件页卸载可移除控件。每个用户最多安装 32 个包，同 ID 更新时先卸载旧包。
 
 - `.nekoexp` 定义“这张网卡多出哪些控件”。安装只登记控件，保留当前设置。
 - [`.nekotune`](MCP) 保存“这次选了什么值”，包含网卡选项、信道和各协议缓冲区。
@@ -37,9 +37,7 @@
 
 ## 发布
 
-**官方商店**：把文件放在 [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) 的 `experiments/<id>/<id>.nekoexp`，提交 PR。合并后自动生成带 SHA-256 的签名目录。
-
-**自己的商店源**：把文件上传到自己的 GitHub Release。在仓库根目录的 `index.json` 添加 `experiments` 数组，每项复制包的 id、name、author、version、hardware，再写入 HTTPS download 和原始文件的 sha256。用 `(Get-FileHash .\<id>.nekoexp -Algorithm SHA256).Hash.ToLowerInvariant()` 获取校验值。用户在商店添加你的 `owner/repo`，刷新后即可安装。官方目录经过现有签名校验，下载后校验文件散列和包信息。
+把 `.nekoexp` 文件放到自己的 GitHub Release 等位置，用户在「设置 → 插件 → 从文件安装…」里选择它即可安装。
 
 ## 增加底层能力
 

@@ -1,4 +1,4 @@
-# 插件、商店与主题
+# 插件与主题
 
 简体中文 · [English](Plugins-Store-and-Themes-en)
 
@@ -32,21 +32,15 @@
 
 没有加装的模块，相关设置不会显示。各协议的用法见 [安卓互传与 LocalSend](Android-and-LocalSend)，悬浮窗和访达风格窗口见 [收发文件](Sending-and-Receiving)。
 
-## 商店：别人做的模块和主题
+## 别人做的模块
 
-**设置 → 商店** 用来安装别人做的模块和主题。官方商店刚起步，欢迎投稿。
+双击 `.windropplugin` 文件，或在 **设置 → 插件** 点「从文件安装…」。从 v2.1.0 起没有在线商店。
 
-| 来源 | 有没有审核 | 怎么装 |
-|---|---|---|
-| 官方商店 [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) | 维护者审核，目录使用 **ECDSA P-256** 签名并核对 SHA-256 | 在商店里直接安装 |
-| 别人的 GitHub 仓库 | **未审核** | 在「模块来源」里填 `owner/repo` |
-| `.windropplugin` 文件 | **未审核** | 点「从文件安装…」 |
-
-未审核的模块只装信得过的。
+模块只装信得过的。
 
 ### 更新和卸载第三方模块
 
-- **更新**：打开 **设置 → 插件**，有新版本的模块会显示「更新到 …」，也可以点 **全部更新** 一次更新完，只弹一次管理员提示。设置和数据会保留。更新只来自官方商店或模块原来的来源；从文件安装的模块，也可以由你添加的来源更新。
+- **更新**：安装新版的 `.windropplugin` 文件，设置和数据会保留。
 - **重复安装**：已经装过的模块再装一次，windrop 会告诉你是更新、同一版本还是旧版本，由你决定。
 - **卸载与运行中清理**：更新或卸载正在运行的插件前，windrop 会先正常停止插件进程再操作（不再报「另一个程序正在使用此文件」），卸载前会弹窗确认；模块的文件、设置、数据和防火墙规则会一起删除，收到的文件会保留。
 
@@ -75,7 +69,7 @@
 
 - 拖进 **设置 → 常规**，会立即安装并应用；
 - 拖进主面板或访达风格窗口，会先确认再安装；
-- 在 **设置 → 常规** 点 **导入主题…**，或在 **设置 → 商店** 一键安装。
+- 在 **设置 → 常规** 点 **导入主题…**。
 
 > **关于旧版主题包兼容性**：现有 `.windroptheme`（v1 / v2 / v3）中的**配色、Fluent 材质与几何圆角设置**在 GPUI 上继续生效；但 GPUI **不再支持旧版 WPF 的 `styles.xaml`**。如果你需要依赖 XAML 样式的旧主题，仍可在 Releases 中使用旧版 `v3.2.0`（WPF）客户端。
 
@@ -84,6 +78,5 @@
 ## 自己做一个
 
 - 做模块：[模块制作指南](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/MODULE-GUIDE.md)（中英双语，从示例开始），完整规范见 [PLUGINS.md](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PLUGINS.md)。
-- **商店模块格式要求**：官方商店接受 `"api": 2` 或 `"api": 3` 清单（`api 3` 需 `"minWindrop": "3.0.0"` 及以上，额外支持 `integration` 类型、`capabilities` 以及 `service-state` / `send-urls` / `network-events` / `ui-bar` / `ui-menu` 权限）。windrop 不再自带 Python 运行环境，模块入口**必须是独立的 `.exe` 可执行文件**；旧版基于 Python 脚本的第三方模块不会加载，商店也不再接受（[#460](https://github.com/AybarsBarut/Archura-Windrop/issues/460)）。
+- **模块格式要求**：使用 `"api": 2` 或 `"api": 3` 清单（`api 3` 需 `"minWindrop": "3.0.0"` 及以上，额外支持 `integration` 类型、`capabilities` 以及 `service-state` / `send-urls` / `network-events` / `ui-bar` / `ui-menu` 权限）。windrop 不再自带 Python 运行环境，模块入口**必须是独立的 `.exe` 可执行文件**；旧版基于 Python 脚本的第三方模块不会加载，商店也不再接受（[#460](https://github.com/AybarsBarut/Archura-Windrop/issues/460)）。
 - 做主题：[主题制作指南](Theme-Guide)。颜色、形状、图标、背景、雷达、字体和动画都能换，可以在设置里点、让 AI 做，或自己写。
-- 投稿到商店：在 设置 → 商店 点 **上传到商店…** 打开 GitHub 提交页面，或直接向 [windrop-store](https://github.com/AybarsBarut/Archura-Windrop) 提 PR（编译好的 `.exe` 模块推荐用 `mappings/<id>.json` 映射到自己仓库的 Release，并附上源码地址以便审核）；维护者审核通过后上架。

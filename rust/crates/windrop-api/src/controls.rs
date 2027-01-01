@@ -99,13 +99,6 @@ pub static TOOLS: &[Tool] = &[
         "查看已安装插件",
         "List installed plugins, modules and mounted app pages."
     ),
-    tool!(
-        "store_list",
-        Private,
-        "刷新插件商店",
-        "Fetch plugins from configured store sources for installation."
-    ),
-    tool!("plugin_install",Write,"安装商店插件","Install the exact reviewed entry returned by store_list.","id":"id","sha256":"id"),
     tool!("plugin_remove",Write,"移除插件","Uninstall one installed plugin.","id":"id"),
     tool!("plugin_enable",Write,"切换插件","Enable or disable an installed plugin.","id":"id","enabled":"boolean"),
     tool!("plugin_setting",Write,"更改插件选项","Set a non-secret setting exposed by the installed plugin.","id":"id","key":"id","value":"query"),
@@ -167,7 +160,7 @@ fn field(kind: &str) -> Value {
         "result" => json!({"type":"string","enum":["submit","withdraw","remove"]}),
         "account" => json!({"type":"string","enum":["apple","xiaomi"]}),
         "page" => {
-            json!({"type":"string","enum":["home","general","network","account","sharing","plugins","store","adapter","updates","assistant","wifi","history","send"]})
+            json!({"type":"string","enum":["home","general","network","account","sharing","plugins","adapter","updates","assistant","wifi","history","send"]})
         }
         "boolean" => json!({"type":"boolean"}),
         "integer" => json!({"type":"integer","minimum":0}),

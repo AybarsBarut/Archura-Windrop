@@ -992,7 +992,7 @@
   "perm.open-url": "ouvrir des liens web (vous demande à chaque fois)",
   "perm.clipboard": "mettre du texte dans le presse-papiers",
   "perm.ancs": "Lire les notifications iPhone (ANCS)",
-  "store.ancsAsk": "Autoriser {0} v{1} à lire les notifications iPhone par Bluetooth ? Elles peuvent contenir des messages privés et des codes de vérification. Réservez cet accès aux extensions fiables. Révocable dans la boutique et à renouveler après mise à jour.",
+  "store.ancsAsk": "Autoriser {0} v{1} à lire les notifications iPhone par Bluetooth ? Elles peuvent contenir des messages privés et des codes de vérification. Réservez cet accès aux extensions fiables. Révocable dans Plugins et à renouveler après mise à jour.",
   "store.ancsAllow": "Autoriser",
   "perm.bluetooth": "utiliser le Bluetooth : trouver les appareils à proximité et s'y connecter",
   "perm.wifi": "voir les réseaux Wi-Fi et en changer",

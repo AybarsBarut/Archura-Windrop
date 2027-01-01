@@ -139,29 +139,13 @@ windrop 发给模块（stdin）：`config`、`look`、`send`、`answer`、`cance
    powershell -File scripts\pack-plugin.ps1 你的模块文件夹 -Out build\plugins
    ```
 
-2. 安装：双击生成的 `.windropplugin`，或「设置 → 商店 → 从文件安装…」。本地安装**不需要审核**，格式正确就能装，会标「未审核」。
+2. 安装：双击生成的 `.windropplugin`，或「设置 → 插件 → 从文件安装…」。本地安装**不需要审核**，格式正确就能装，会标「未审核」。
 3. 看日志：`%LocalAppData%\windrop\engine.log`，搜你的模块 id。被拒绝的调用会在 `reply` 里带原因（例如 `permission: notify`）。通知弹不出来时搜 `notification:`，后面写着原因；`notify` 的 `reply` 也会带 `not shown: …`。
 4. 改了代码就重新打包、再装一次（会覆盖旧版本）。
 
-### 7. 上架到商店
+### 7. 分享
 
-官方商店是 [`windrop-store`](https://github.com/AybarsBarut/Archura-Windrop) 仓库，**维护者审核通过才会上架**，上架的模块显示「已审核」。三种提交方式：
-
-1. **直接提交源码**：在 `windrop-store` 里新建 `plugins/<id>/` 放模块文件夹，提 PR。
-2. **映射你自己的仓库**：模块放在你自己的仓库（根目录 `plugin.json`，Release 里放 `.windropplugin`），在 `windrop-store` 里加 `mappings/<id>.json`：
-
-   ```json
-   { "repo": "yourname/myshare", "tag": "v1.0.0", "asset": "com.yourname.myshare-1.0.0.windropplugin", "sha256": "…" }
-   ```
-
-   每个新版本再提一次 PR，所以每个版本都经过审核。
-3. **从 App 上传**：「设置 → 商店 → 上传到商店…」，选模块的 `plugin.json` 或 `.windropplugin`。App 会检查、打包，打开商店的提交页面并填好 id、版本和 SHA-256，你把文件拖进去提交。商店的 CI 会把它变成 PR。
-
-**主题**也上架到同一个商店：在 `windrop-store` 里新建 `themes/<id>/`，放 `<id>.windroptheme` 和一张 `preview.png`（不超过 2 MB），提 PR；提交前先用 `windrop.exe --validate-theme` 检查。详见 [THEMES.md](THEMES.md#sharing-a-theme-in-the-store)。
-
-### 8. 不上架也能分享
-
-你的模块仓库本身就能用：别人在「设置 → 商店 → 模块来源」里填 `yourname/myshare` 就能看到并安装（显示「来源：yourname/myshare · 未审核」）。仓库根目录放 `index.json` 的话，一个仓库可以提供多个模块，格式见 [PLUGINS.md](PLUGINS.md#indexjson)。
+从 v2.1.0 起没有在线商店。把 `.windropplugin` 放到任意位置（例如 GitHub Release），别人双击它，或在「设置 → 插件 → 从文件安装…」里选择它即可安装。
 
 ### 9. 给 windrop 新增自带模块（维护者）
 
@@ -218,22 +202,12 @@ Two things that are easy to get wrong:
 
 ### 6. Debugging on your PC
 
-Pack with `powershell -File scripts\pack-plugin.ps1 <folder> -Out build\plugins`, then double-click the `.windropplugin` or use **Settings → Store → Install from file…**. Local installs need **no review**: any valid module installs, marked "not reviewed". Read `%LocalAppData%\windrop\engine.log`; a refused call's `reply` says why (for example `permission: notify`). Reinstalling replaces the old version.
+Pack with `powershell -File scripts\pack-plugin.ps1 <folder> -Out build\plugins`, then double-click the `.windropplugin` or use **Settings → Plugins → Install from file…**. Local installs need **no review**: any valid module installs, marked "not reviewed". Read `%LocalAppData%\windrop\engine.log`; a refused call's `reply` says why (for example `permission: notify`). Reinstalling replaces the old version.
 
-### 7. Getting into the store
+### 7. Sharing
 
-The official store is the [`windrop-store`](https://github.com/AybarsBarut/Archura-Windrop) repository; **nothing is listed until the maintainer reviews it**, and listed modules show "reviewed". Three ways in:
+There is no online store since v2.1.0. Publish the `.windropplugin` anywhere, for example in a GitHub release. People double-click it or choose it under **Settings → Plugins → Install from file…**.
 
-1. **Source**: a pull request adding `plugins/<id>/` with your module folder.
-2. **Mapping**: keep the module in your own repository (`plugin.json` at its root, the `.windropplugin` in a release) and send a pull request adding `mappings/<id>.json` with `repo`, `tag`, `asset` and `sha256`. Every new version is another pull request, so every version is reviewed.
-3. **From the app**: **Settings → Store → Submit to the store…** checks and packs your module, opens the store's submission form with id, version and SHA-256 filled in, and shows you the file to drop into it. The store's CI turns it into a pull request.
-
-**Themes** go into the same store: a pull request adding `themes/<id>/` with `<id>.windroptheme` and a `preview.png` (at most 2 MB); check it with `windrop.exe --validate-theme` first. See [THEMES.md](THEMES.md#sharing-a-theme-in-the-store).
-
-### 8. Sharing without the store
-
-Your module's repository works on its own: anyone can add `yourname/myshare` under **Settings → Store → Module sources** (shown as "from yourname/myshare · not reviewed"). With an `index.json` at its root, one repository can offer several modules ([format](PLUGINS.md#indexjson)).
-
-### 9. A new built-in module (maintainers)
+### 8. A new built-in module (maintainers)
 
 Add `app/client/modules/<name>/plugin.json` with `"builtin": true`, `"module"` and `"files"` (`"@store.item.xxx"` texts may name UI strings), add the name to `Modules.All` in `Modules.cs` and to `$NekoModules` in `installer/install.ps1`. `windrop.exe --plugin-selftest` checks that every module has a manifest and that the file lists agree.
