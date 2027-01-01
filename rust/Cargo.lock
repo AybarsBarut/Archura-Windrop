@@ -9708,7 +9708,7 @@ dependencies = [
 
 [[package]]
 name = "windrop-mcp"
-version = "2.0.1"
+version = "2.1.0"
 dependencies = [
  "serde_json",
  "windows-sys 0.59.0",

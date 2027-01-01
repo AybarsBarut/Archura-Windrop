@@ -9,7 +9,7 @@ use std::path::Path;
 
 /// Canonical product version matching `installer/windrop.iss` `#define AppVersion`.
 /// Never use crate Cargo `0.1.0` for `Updater` comparisons.
-pub const APP_VERSION: &str = "2.0.1";
+pub const APP_VERSION: &str = "2.1.0";
 
 /// Upstream Windrop engine compatibility version for plugin `minWindrop` checks.
 pub const WINDROP_COMPAT_VERSION: &str = "3.9.4";

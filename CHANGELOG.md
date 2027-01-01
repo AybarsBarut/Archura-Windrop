@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.1.0
+
+- New look: borderless grouped cards, rounder corners, grey secondary buttons, larger switches and raised segmented controls, in light and dark. Animations are unchanged.
+- Accept and Decline labels are no longer cut off in list and grid view.
+- The online plugin store is gone, along with its MCP tools `store_list` and `plugin_install`. Built-in modules, installed plugins and **Install from file** stay under Settings > Plugins.
+
 ## v2.0.1
 
 - New droplet logo in the system tray, the drag-and-drop window and the radar view.

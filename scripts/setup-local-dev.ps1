@@ -10,7 +10,7 @@ param(
   [switch]$SkipPrereqs,
   [switch]$Build,
   [switch]$Publish,
-  [string]$Tag = 'v2.0.1',
+  [string]$Tag = 'v2.1.0',
   [string]$Repo = 'AybarsBarut/Archura-Windrop'
 )
 $ErrorActionPreference = 'Stop'
