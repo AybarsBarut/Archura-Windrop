@@ -1,31 +1,50 @@
 <p align="center">
-  <img src="app/assets/windrop.png" width="128" alt="Archura Windrop icon">
+  <img src="app/assets/windrop.png" width="128" alt="Archura Windrop: AirDrop for Windows app icon">
 </p>
 
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="app/assets/wordmark-dark.svg">
-    <img src="app/assets/wordmark.svg" width="320" alt="Archura Windrop">
-  </picture>
-</h1>
+<h1 align="center">Archura Windrop: AirDrop for Windows</h1>
 
 <p align="center">
-  <b>Native AirDrop on Windows using your built-in Wi-Fi card while staying online —<br>plus OPPO Share, Xiaomi Share, Google Quick Share, Huawei Share, LocalSend, and rule-based cross-ecosystem relay.</b><br>
-  Independent GPL-2.0-only derivative of <a href="https://github.com/AybarsBarut/Archura-Windrop"><code>AybarsBarut/Archura-Windrop</code></a> (<code>v3.9.4</code>) with Archura Windrop branding, original artwork, and full Turkish (<code>tr</code>) localization.
+  <b>Send and receive files between your Windows PC and iPhone, iPad, Mac or Android.</b><br>
+  Open-source AirDrop for Windows 10 and 11 that runs on your PC's own Wi-Fi card, with Quick Share, Xiaomi Share, OPPO Share, Huawei Share and LocalSend in the same app.
 </p>
+
+<p align="center">
+  <a href="https://github.com/AybarsBarut/Archura-Windrop/releases/latest"><img src="https://img.shields.io/github/v/release/AybarsBarut/Archura-Windrop?label=release" alt="Latest release"></a>
+  <a href="https://github.com/AybarsBarut/Archura-Windrop/releases"><img src="https://img.shields.io/github/downloads/AybarsBarut/Archura-Windrop/total" alt="Total downloads"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4" alt="Windows 10 and 11, 64-bit">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--only-blue" alt="GPL-2.0-only license"></a>
+</p>
+
+<p align="center">
+  <a href="#download">Download</a> ·
+  <a href="#supported-wi-fi-cards">Supported Wi-Fi cards</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="docs/USAGE.md">User guide</a> ·
+  <a href="#türkçe">Türkçe</a>
+</p>
+
+With a [supported Wi-Fi card](#supported-wi-fi-cards), your PC shows up in the normal AirDrop sheet on iPhone, iPad and Mac, with nothing to install on the Apple device. Without one, you can still share with Android phones and other computers over your local network.
 
 ## Download
 
-Download the latest Windows x64 installer from [GitHub Releases](https://github.com/AybarsBarut/Archura-Windrop/releases/latest):
+Get the installer from [GitHub Releases](https://github.com/AybarsBarut/Archura-Windrop/releases/latest):
 
 **`Archura-Windrop-Setup-v2.0.0-win-x64.exe`**
 
-Verify the SHA-256 checksum from `SHA256SUMS.txt` attached to the release. Because this release is unsigned, Windows SmartScreen may show an **Unknown publisher** warning. Upgrading from Archura Windrop `v1.0.1` uses the same installer `AppId` and automatically removes legacy AirPrint/IPP executable, shortcuts, autorun value, and firewall rules.
+**Requirements**
+
+- Windows 10 version 2004 (build 19041) or later, or Windows 11, 64-bit
+- A [supported Wi-Fi card](#supported-wi-fi-cards) for AirDrop
+- Bluetooth turned on, so iPhones can find the PC
+- Administrator rights, and internet access on first install to fetch your card's firmware
+
+The installer is unsigned, so Windows SmartScreen may show an **Unknown publisher** warning. Check the file against `SHA256SUMS.txt` in the release before you run it.
 
 > [!NOTE]
-> Starting with `v2.0.0`, Archura Windrop replaces the legacy AirPrint/IPP (`Share → Print`) bridge with the native multi-protocol Rust + GPUI sharing engine. If you need the legacy AirPrint/IPP-only version, it remains available under release tag [`v1.0.1`](https://github.com/AybarsBarut/Archura-Windrop/releases/tag/v1.0.1).
+> Version 2.0.0 replaces the AirPrint/IPP receiver (`Share → Print`) with a native Rust sharing engine. Upgrading from `v1.0.1` removes the old files, shortcuts and firewall rules for you. The AirPrint version is still available as [`v1.0.1`](https://github.com/AybarsBarut/Archura-Windrop/releases/tag/v1.0.1).
 
-## One App, Six Sharing Protocols
+## Share files between Windows, iPhone and Android
 
 | Ecosystem / Protocol | Peer Devices | Zero-App on Peer? | Notes |
 |---|---|---|---|
@@ -37,18 +56,33 @@ Verify the SHA-256 checksum from `SHA256SUMS.txt` attached to the release. Becau
 | **LocalSend** (v2, experimental) | Android · iOS · macOS · Windows · Linux | LocalSend app | Universal LAN fallback with mutual TLS client certificates |
 | **Rule-Based Cross-Ecosystem Relay** | AirDrop ⇄ OPPO Share ⇄ LocalSend | — | Local zero-config per-device relay rules |
 
-## Key Features
+A fresh install turns on AirDrop only. Enable the other protocols under **Settings → Plugins**.
 
-- Native **Rust + GPUI 0.3.0** desktop client with Fluent styling, radar/list/grid/Finder views, drag-float drop window, and tray status indicator
-- **Linked devices** for grouping multiple transport endpoints on a single card
-- **Windows 11 Explorer context menu**, Send To integration, Share Target, and global shortcut
-- **12 languages**: English, **Türkçe**, 简体中文, 繁體中文, Français, Español, 한국어, 日本語, Русский, Українська, ไทย, العربية
-- **HEIC / Live Photo** auto sibling `.jpg` conversion, timestamp preservation, category folder auto-sorting, and optional auto-copy for received text
-- **Sandboxed AppContainer plugin host** & theme/plugin store (compatible with `minWindrop` up to `3.9.4`)
-- **AI Assistant (MCP)** optional server integration
-- In-app SHA-256-verified updater pointing to `AybarsBarut/Archura-Windrop`
+## Features
 
-## Supported Wi-Fi Cards (AWDL AirDrop)
+- **Stay online while you share.** On cards with Concurrent mode, AirDrop and your Wi-Fi connection run at the same time. Other cards switch to AirDrop on demand and then return to Windows.
+- **Share from Explorer.** Use the Windows 11 right-click menu, Send To, the Windows Share sheet, a global shortcut or the floating drop window.
+- **Open iPhone photos on Windows.** Save a `.jpg` copy next to HEIC and Live Photo files, keep their timestamps and sort received files into folders.
+- **Relay between ecosystems.** Forward files between AirDrop, OPPO Share and LocalSend with per-device rules.
+- **Group your devices.** Link one device's different protocols into a single card.
+- **Extend it.** Add themes and sandboxed plugins, or connect an AI assistant through the optional MCP server.
+- **Fast native app.** The desktop client is written in Rust with GPUI, and its updater verifies every download with SHA-256.
+- **12 languages**: English, Türkçe, 简体中文, 繁體中文, Français, Español, 한국어, 日本語, Русский, Українська, ไทย, العربية
+
+## Supported Wi-Fi cards
+
+AirDrop uses Apple's AWDL wireless protocol, so it needs a card that Windrop has a driver for. To find yours, open **Device Manager → Network adapters**.
+
+- **Intel**: AX200, AX201, AX203, AX210, AX211, AX411, BE200, BE201, BE211, AC 9560, AC 9462, AC 9260, AC 8265
+- **MediaTek / AMD**: MT7902, MT7920, MT7921 (RZ608), MT7922 (RZ616), MT7925 (RZ717), MT7927 (RZ738)
+- **Realtek**: RTL8852BE, RTL8852CE, RTL8922AE, RTL8822CE, RTL8821CE, and USB adapters with RTL8832CU, RTL8852CU, RTL8821CU, RTL8811CU or RTL8851BU
+- **Qualcomm**: selected WCN7850 (FastConnect 7800) boards
+- **UGREEN**: AIC8800DC USB
+
+Support varies by exact hardware ID, and some entries are experimental. Check the full list before you install.
+
+<details>
+<summary><b>Full compatibility table: hardware IDs, modes and test results</b></summary>
 
 <!-- cards:begin -->
 | Vendor | Backend | Model / Hardware ID | Mode | Status & evidence |
@@ -99,19 +133,64 @@ Verify the SHA-256 checksum from `SHA256SUMS.txt` attached to the release. Becau
 TX / RX are top per-direction concurrent AirDrop race averages, not peaks. A dash means no result. Grouped models are not split. [Race](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/COMPATIBILITY.md) · [Card Lab](docs/CARD-LAB.md)
 <!-- cards:end -->
 
+</details>
+
 > **RTL8821CU warning:** Disable the card's built-in `MI_00` Bluetooth and use an external BLE adapter supporting the LE peripheral role.
 > Full PCI IDs, firmware, and porting guide: **[Compatibility](docs/COMPATIBILITY.md)** · **[Card Lab](docs/CARD-LAB.md)**.
 
-## Türkçe Hızlı Başlangıç
+## FAQ
+
+### Can I use AirDrop on Windows?
+
+Yes, if your PC has a supported Wi-Fi card and Bluetooth. Windows has no built-in AirDrop, so Windrop adds it by running the AirDrop wireless protocol on your existing card.
+
+### Do I need to install an app on my iPhone?
+
+No. Your PC appears in the AirDrop share sheet like any other nearby device. Only LocalSend needs an app on the other side.
+
+### Will I lose internet while using AirDrop?
+
+Not in Concurrent mode. In On demand mode, Wi-Fi disconnects while AirDrop is using the card and comes back afterwards. See [the two modes compared](docs/wiki/Modes-Concurrent-vs-On-Demand-en.md).
+
+### What if my Wi-Fi card is not supported?
+
+AirDrop will not work with that card, but Quick Share, Xiaomi Share, OPPO Share, Huawei Share and LocalSend work over your local network.
+
+### Why did the Windows Wi-Fi icon disappear?
+
+In Concurrent mode Windrop runs the Wi-Fi card, so Windows shows a wired connection. Change networks from the tray menu under **Wi-Fi…**, or switch to On demand mode to get the icon back.
+
+### Does Windrop upload my files?
+
+No. Files go directly to the device you choose. Windrop goes online for things like update checks, firmware downloads and Apple ID sign-in, all listed in the [privacy notes](docs/PRIVACY.md).
+
+More help: [Troubleshooting](docs/wiki/FAQ-and-Troubleshooting-en.md) · [Support](docs/SUPPORT.md) · [Uninstall and restore Wi-Fi](docs/wiki/Uninstall-and-Restore-Wi-Fi-en.md)
+
+## Türkçe
+
+**Archura Windrop, Windows için açık kaynaklı bir AirDrop uygulamasıdır.** iPhone, iPad, Mac ve Android cihazlarla Windows bilgisayarınız arasında kablosuz dosya, fotoğraf ve video aktarır.
+
+### Windows'ta AirDrop nasıl kullanılır?
 
 1. [GitHub Releases](https://github.com/AybarsBarut/Archura-Windrop/releases/latest) sayfasından `Archura-Windrop-Setup-v2.0.0-win-x64.exe` dosyasını indirin ve `SHA256SUMS.txt` ile doğrulayın.
-2. Kurulumu yönetici olarak çalıştırın. `v1.0.1` sürümünden yükselttiğinizde eski AirPrint/IPP dosyaları ve güvenlik duvarı kuralları otomatik temizlenir.
+2. Kurulumu yönetici olarak çalıştırın. `v1.0.1` sürümünden yükseltiyorsanız eski AirPrint dosyaları ve güvenlik duvarı kuralları otomatik temizlenir.
 3. Uygulamayı açın ve **Ayarlar → Genel → Dil** bölümünden **Türkçe** seçin.
-4. Desteklenen bir Wi-Fi kartınız varsa iPhone/iPad/Mac ile doğrudan AirDrop kullanabilir; kartınız AWDL desteklemiyorsa **OPPO Share**, **Xiaomi Share**, **Quick Share**, **Huawei Share** veya **LocalSend** protokollerini yerel ağda kullanabilirsiniz.
+4. Bluetooth'u açın. iPhone'da **Paylaş → AirDrop** menüsünden bilgisayarınızı seçin.
+
+AirDrop için [desteklenen bir Wi-Fi kartı](#supported-wi-fi-cards) gerekir. Kartınız desteklenmiyorsa Quick Share, Xiaomi Share, OPPO Share, Huawei Share ve LocalSend yerel ağınızda çalışmaya devam eder.
+
+## Documentation
+
+- [User guide](docs/USAGE.md) and [installation](docs/wiki/Installation-en.md)
+- [How it works](docs/HOW-IT-WORKS.md), [architecture](docs/ARCHITECTURE.md) and [building from source](docs/HOW-IT-WORKS.md#building-from-source)
+- [Plugins](docs/PLUGINS.md), [themes](docs/THEMES.md) and the [MCP server](docs/wiki/MCP-en.md)
+- [Changelog](CHANGELOG.md)
+
+Found a bug? [Open an issue](https://github.com/AybarsBarut/Archura-Windrop/issues/new) and attach the diagnostic report from the tray menu.
 
 ## License
 
-**GNU General Public License v2.0 only (`GPL-2.0-only`)** — see [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), and the [GPUI 0.3.0 Apache-2.0 linking exception](docs/GPUI.md).
+**GNU General Public License v2.0 only (`GPL-2.0-only`)**. See [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [credits](docs/CREDITS.md) and the [GPUI 0.3.0 Apache-2.0 linking exception](docs/GPUI.md).
 
 ### Disclaimer
 
