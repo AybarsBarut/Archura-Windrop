@@ -1,0 +1,12 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.grid",
+  "module": "grid",
+  "name": "@store.item.view.grid",
+  "description": "@store.item.view.grid.hint",
+  "version": "1.0.0",
+  "kind": "ui",
+  "category": "ui",
+  "publisher": "windrop project"
+}

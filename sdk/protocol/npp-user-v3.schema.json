@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://windrop.org/schemas/npp-user-v3.schema.json",
+  "title": "Windrop User Plugin Manifest (NPP-User v3)",
+  "description": "Schema for plugin.json inside a .windropplugin package (api 1-3).",
+  "type": "object",
+  "required": ["id", "name", "version", "kind"],
+  "properties": {
+    "api": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 3,
+      "description": "Manifest API version. 1: legacy beta, 2: permission-enforced transport, 3: integration kind, capabilities, service-state, send-urls, dynamic-network."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$",
+      "description": "Unique reverse-DNS plugin identifier (org.windrop.* is reserved for built-in modules)."
+    },
+    "name": {
+      "$ref": "#/$defs/localizedText",
+      "description": "Display name shown in Settings and the Module Store."
+    },
+    "description": {
+      "$ref": "#/$defs/localizedText",
+      "description": "Short summary shown in Settings and the Module Store."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{1,4}(\\.\\d{1,4}){1,3}$",
+      "description": "Numeric semantic version (e.g. 1.0.0)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["transport", "integration", "ui", "account"],
+      "description": "Third-party api 1-2 plugins must be 'transport'; api 3+ may be 'transport' or 'integration'. 'ui' and 'account' are built-in only."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["ui", "protocol", "account", "integration", "tool"],
+      "default": "protocol"
+    },
+    "minWindrop": {
+      "type": "string",
+      "pattern": "^\\d{1,4}(\\.\\d{1,4}){1,3}$",
+      "description": "Minimum windrop client version required."
+    },
+    "builtin": {
+      "type": "boolean",
+      "const": false,
+      "description": "Reserved for built-in modules embedded in windrop."
+    },
+    "entry": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["python", "exe"]
+        },
+        "script": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.\\-/\\\\]{1,120}\\.py$",
+          "description": "Relative path to the entry Python script when entry.type is 'python'."
+        },
+        "program": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.\\-/\\\\]{1,120}\\.exe$",
+          "description": "Relative path to the entry executable when entry.type is 'exe'."
+        },
+        "args": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "python" } } },
+          "then": { "required": ["script"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "exe" } } },
+          "then": { "required": ["program"] }
+        }
+      ]
+    },
+    "firewall": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^(tcp|udp):\\d{1,5}(-\\d{1,5})?$"
+      },
+      "description": "Inbound local-subnet firewall rules (ports 1024-65535). Requires the 'lan' permission on api >= 2."
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "lan",
+          "send-files",
+          "receive-files",
+          "notify",
+          "open-url",
+          "clipboard",
+          "internet",
+          "bluetooth",
+          "ancs",
+          "wifi",
+          "local-apps",
+          "clipboard-read",
+          "dialog",
+          "service-state",
+          "send-urls",
+          "network-events"
+        ]
+      },
+      "description": "Declared host permissions. 'service-state', 'send-urls', and 'network-events' require api >= 3."
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "send-urls",
+          "dynamic-network",
+          "radio-yield",
+          "qr-pairing",
+          "relay-eligible"
+        ]
+      },
+      "description": "Optional NPP-User v3 runtime capabilities declared by the plugin (requires api >= 3)."
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$"
+      }
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/setting"
+      }
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "oneOf": [
+        { "type": "string", "minLength": 1, "maxLength": 400 },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 400 }
+        }
+      ]
+    },
+    "setting": {
+      "type": "object",
+      "required": ["key", "type", "label"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["switch", "text", "number", "choice", "folder", "secret"]
+        },
+        "label": { "$ref": "#/$defs/localizedText" },
+        "hint": { "$ref": "#/$defs/localizedText" },
+        "default": {},
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "maxLength": { "type": "integer", "minimum": 1, "maximum": 2000 },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "label": { "$ref": "#/$defs/localizedText" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+; SPDX-License-Identifier: MIT
+; User-mode register proxy for the Wi-Fi cards windrop's radios drive:
+; Intel AX201 and 9560-class on Qu/QuZ, AX200, the AX210 family
+; (AX210/AX211/AX411), the Bz AX203 on Arrow Lake, Intel BE200
+; (8086:272B, experimental), Intel BE201 (8086:A840, experimental),
+; Realtek RTL8852CE (10EC:C852) and RTL8922AE (10EC:8922), and MediaTek
+; MT7902 / MT7920 / MT7921 / MT7922 (14C3:7902, 0616, 7922, 7920, 7961, 0608), MT7925
+; (14C3:7925, 0717) and MT7927 (14C3:7927, 6639, 0738, experimental).
+; Adapted from winawdl's RTL8852CE proxy. Intel, Realtek, and MediaTek entries
+; match generic device IDs (no SUBSYS) which rank below vendors' own drivers;
+; Qualcomm WCN7850 entries match verified OEM SUBSYS IDs so unverified boards
+; stay ineligible, and locally signed regproxy packages still rank below WHQL-
+; signed qcwlan64.inf on the same SUBSYS ID. Adding the package takes over
+; nothing: WinDropService (or scripts\take-card.ps1) binds it explicitly.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = WinAwdlRadio
+ClassGuid   = {42c93386-3172-4834-9a73-d5dbe38443f8}
+Provider    = %Provider%
+CatalogFile = winawdl_regproxy.cat
+DriverVer   = 11/16/2026,0.1.0.0
+PnpLockdown = 1
+
+[ClassInstall32]
+AddReg = Class_AddReg
+
+[Class_AddReg]
+HKR,,,,%ClassName%
+HKR,,Icon,,"-5"
+
+[Manufacturer]
+%Provider% = Models, NTamd64.10.0...19041
+
+[Models.NTamd64.10.0...19041]
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_43F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_A0F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_02F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_06F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_34F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_3DF0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_4DF0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_2723
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_2725
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_7A70
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_7AF0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_51F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_51F1
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_54F0
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_7F70
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_7740
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_7E40
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_272B
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_A840
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_E440
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_A370
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_2526
+%DeviceDesc% = RegProxy, PCI\VEN_8086&DEV_24FD
+%DeviceDescRtl% = RegProxy, PCI\VEN_10EC&DEV_C852
+%DeviceDescRtl8822% = RegProxy, PCI\VEN_10EC&DEV_C822
+%DeviceDescRtl8821% = RegProxy, PCI\VEN_10EC&DEV_C821
+%DeviceDescRtl8852be% = RegProxy, PCI\VEN_10EC&DEV_B852
+%DeviceDescRtl8852be% = RegProxy, PCI\VEN_10EC&DEV_B85B
+%DeviceDescRtl8922% = RegProxy, PCI\VEN_10EC&DEV_8922
+%DeviceDescRtl8922% = RegProxy, PCI\VEN_10EC&DEV_892B
+%DeviceDescMtk% = RegProxy, PCI\VEN_14C3&DEV_7902
+%DeviceDescMtk792x% = RegProxy, PCI\VEN_14C3&DEV_0616
+%DeviceDescMtk792x% = RegProxy, PCI\VEN_14C3&DEV_7922
+%DeviceDescMtk792x% = RegProxy, PCI\VEN_0B48&DEV_7922
+%DeviceDescMtk792x% = RegProxy, PCI\VEN_14C3&DEV_7920
+%DeviceDescMtk792x% = RegProxy, PCI\VEN_14C3&DEV_7961
+%DeviceDescMtk792x% = RegProxy, PCI\VEN_14C3&DEV_0608
+%DeviceDescMt7925% = RegProxy, PCI\VEN_14C3&DEV_7925
+%DeviceDescMt7925% = RegProxy, PCI\VEN_14C3&DEV_0717
+%DeviceDescMt7927% = RegProxy, PCI\VEN_14C3&DEV_7927
+%DeviceDescMt7927% = RegProxy, PCI\VEN_14C3&DEV_6639
+%DeviceDescMt7927% = RegProxy, PCI\VEN_14C3&DEV_0738
+%DeviceDescQca% = RegProxy, PCI\VEN_17CB&DEV_1107&SUBSYS_E0F7105B
+%DeviceDescQca% = RegProxy, PCI\VEN_17CB&DEV_1107&SUBSYS_80001EAC
+%DeviceDescQca% = RegProxy, PCI\VEN_17CB&DEV_1107&SUBSYS_E0E617AA
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+winawdl_regproxy.dll = 1
+
+[DestinationDirs]
+RegProxy_Copy = 13
+
+[RegProxy.NT]
+CopyFiles = RegProxy_Copy
+Include   = WUDFRD.inf
+Needs     = WUDFRD.NT
+
+[RegProxy_Copy]
+winawdl_regproxy.dll
+
+[RegProxy.NT.HW]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.HW
+AddReg  = RegProxy_HwAddReg
+
+[RegProxy_HwAddReg]
+; Device object reachable by SYSTEM and Administrators only.
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+; The proxy uses no interrupt, but Windows still assigns the card one. Without
+; this it asks for a line-based (INTx) interrupt, which some boards do not route
+; to the Wi-Fi slot: the card then failed with code 12 (no free resources), and
+; even the vendor driver kept code 12 until a restart (#236, AX200). The vendor
+; drivers and windrop-wlan.inf ask for MSI, which these cards support.
+HKR,"Interrupt Management\MessageSignaledInterruptProperties",MSISupported,0x00010001,1
+
+[RegProxy.NT.Services]
+; The reflector as the function driver, added here (SPSVCINST_ASSOCSERVICE in
+; 0x1fa), as Microsoft documents for Windows 10 and earlier. Include/Needs of
+; WUDFRD.NT.Services left the device without a function driver on Windows 10
+; 22H2: code 31, status 0xC0000494 STATUS_PNP_FUNCTION_DRIVER_REQUIRED (#18, #12).
+AddService = WUDFRd, 0x000001fa, WUDFRD_ServiceInstall
+
+[WUDFRD_ServiceInstall]
+DisplayName   = %WudfRdDisplayName%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[RegProxy.NT.Wdf]
+UmdfService               = winawdl_regproxy, RegProxy_Umdf
+UmdfServiceOrder          = winawdl_regproxy
+UmdfDirectHardwareAccess  = AllowDirectHardwareAccess
+UmdfRegisterAccessMode    = RegisterAccessUsingUserModeMapping
+; A host process of our own. By default UMDF pools drivers in one WUDFHost: when
+; another one there (AppleUsbFilter.dll, #346) crashed, this proxy went with it
+; and could not replay the radio's DMA stop.
+UmdfHostProcessSharing    = ProcessSharingDisabled
+
+[RegProxy_Umdf]
+UmdfLibraryVersion = 2.31.0
+ServiceBinary      = %13%\winawdl_regproxy.dll
+
+[Strings]
+Provider   = "winairdrop project"
+ClassName  = "winawdl user-space radios"
+DeviceDesc = "Intel Wi-Fi user-space register proxy (windrop)"
+DeviceDescRtl = "Realtek RTL8852CE user-space register proxy (windrop)"
+DeviceDescRtl8822 = "Realtek RTL8822CE user-space register proxy (windrop)"
+DeviceDescRtl8821 = "Realtek RTL8821CE user-space register proxy (windrop)"
+DeviceDescRtl8852be = "Realtek RTL8852BE user-space register proxy (windrop)"
+DeviceDescRtl8922 = "Realtek RTL8922AE user-space register proxy (windrop)"
+DeviceDescMtk = "MediaTek MT7902 user-space register proxy (windrop)"
+DeviceDescMtk792x = "MediaTek MT7920/MT7921/MT7922 user-space register proxy (windrop)"
+DeviceDescMt7925 = "MediaTek MT7925 user-space register proxy (windrop)"
+DeviceDescMt7927 = "MediaTek MT7927 user-space register proxy (windrop)"
+DeviceDescQca = "Qualcomm WCN7850 user-space register proxy (windrop)"
+DiskName   = "winawdl register proxy"
+WudfRdDisplayName = "Windows Driver Foundation - User-mode Driver Framework Reflector"

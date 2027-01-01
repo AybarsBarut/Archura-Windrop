@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">windrop · AI 助手（MCP）闭环架构</title>
+  <desc id="desc">本地 MCP 桥接层通过 stdio 与 Windows 命名管道连接 AI 客户端和 windrop，将静态排障文档转化为三阶段闭环工具链：默认只读感知与诊断、授权受控 A/B 调优实验，以及自动回滚与标准化排障报告。</desc>
+  <defs>
+    <linearGradient id="brand" x2="1" y2="1"><stop stop-color="#aaa5ff"/><stop offset="1" stop-color="#6554e9"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#25314d"/></pattern>
+    <marker id="m-teal" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#59decb" stroke-width="1.5"/></marker>
+    <marker id="m-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#b7adff" stroke-width="1.5"/></marker>
+    <marker id="m-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#ffcb89" stroke-width="1.5"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#f4f6ff;font-size:18px;font-weight:500}
+      .brand{font-size:32px;font-weight:700;letter-spacing:-0.8px}
+      .title{font-size:24px;font-weight:650}
+      .card-title{font-size:21px;font-weight:700}
+      .body{font-size:16px;fill:#c4d0e5}
+      .small{font-size:14.5px;fill:#9eb0cf}
+      .mono{font:14.5px Consolas,"Liberation Mono",monospace;fill:#e6eeff;font-weight:600}
+      .pill{font-size:14px;font-weight:650}
+      .teal{fill:#70ebd5}
+      .purple{fill:#c3baff}
+      .amber{fill:#ffcb89}
+      .arrow-t{fill:none;stroke:#59decb;stroke-width:2.4;stroke-linecap:round;marker-end:url(#m-teal)}
+      .arrow-tb{fill:none;stroke:#59decb;stroke-width:2.4;stroke-linecap:round;marker-start:url(#m-teal);marker-end:url(#m-teal)}
+      .arrow-p{fill:none;stroke:#b7adff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 6;marker-end:url(#m-purple)}
+      .arrow-a{fill:none;stroke:#ffcb89;stroke-width:2.4;stroke-linecap:round;marker-end:url(#m-amber)}
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="760" rx="24" fill="#0d1527"/>
+  <rect x="0" y="0" width="1200" height="760" rx="24" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <g transform="translate(36 22)">
+    <rect x="0" y="0" width="48" height="48" rx="14" fill="url(#brand)"/>
+    <path fill="#fff" d="M10 20L11 10Q11 7 14 9L19 15Q24 13 29 15L35 9Q37 8 37 11L38 20C44 33 33 40 24 40S4 33 10 20Z"/>
+    <circle cx="18.5" cy="26.5" r="1.7" fill="#312768"/><circle cx="29.5" cy="26.5" r="1.7" fill="#312768"/>
+  </g>
+  <text x="98" y="56" class="brand">windrop</text>
+  <path stroke="#374763" stroke-width="1.5" d="M258 31V60"/>
+  <text x="278" y="55" class="title">AI 助手 · MCP 闭环架构</text>
+
+  <!-- Legend -->
+  <path class="arrow-t" d="M760 47h34"/><text x="804" y="52" class="small">只读感知</text>
+  <path class="arrow-p" d="M892 47h34"/><text x="936" y="52" class="small">授权调优</text>
+  <path class="arrow-a" d="M1024 47h34"/><text x="1068" y="52" class="small">回滚 / 报告</text>
+
+  <!-- Row 1: Client <-> Local MCP Bridge -->
+  <rect x="36" y="92" width="454" height="92" rx="16" fill="#252445" stroke="#655ba3" stroke-width="1.4"/>
+  <text x="60" y="128" class="card-title">AI 客户端 / 编程 Agent</text>
+  <text x="60" y="156" class="body">Codex · Claude Code · Cursor · Antigravity</text>
+  <text x="60" y="175" class="small">“iPhone 搜不到电脑，帮我查下状态并试调最优信道”</text>
+
+  <path class="arrow-tb" d="M498 138h104"/>
+  <text x="550" y="126" class="mono teal" text-anchor="middle">MCP · stdio</text>
+  <text x="550" y="158" class="small" text-anchor="middle">22 个原子工具</text>
+
+  <rect x="610" y="92" width="554" height="92" rx="16" fill="#162b3d" stroke="#3c7399" stroke-width="1.4"/>
+  <text x="634" y="128" class="card-title">本地 MCP 桥接层</text>
+  <text x="1140" y="126" class="mono teal" text-anchor="end">windrop-mcp.exe</text>
+  <text x="634" y="156" class="body">Windows 命名管道 · 内置离线 Wiki 知识库</text>
+  <text x="634" y="175" class="small">隐私边界：文件名、本地路径、Wi-Fi SSID 与账号密钥均留在本机</text>
+
+  <!-- Access Guardrail Strip -->
+  <rect x="36" y="204" width="1128" height="50" rx="12" fill="#151d33" stroke="#314161" stroke-width="1.2"/>
+  <text x="56" y="235" class="pill" fill="#f4f6ff">权限护栏</text>
+  <rect x="164" y="215" width="170" height="28" rx="8" fill="#122c34" stroke="#33746f"/>
+  <text x="249" y="234" class="pill teal" text-anchor="middle">首次默认仅只读</text>
+  <rect x="350" y="215" width="320" height="28" rx="8" fill="#211f3b" stroke="#655ba3"/>
+  <text x="510" y="234" class="pill purple" text-anchor="middle">允许写入：30 分钟 / 1 小时 / 本次 / 永久</text>
+  <rect x="686" y="215" width="234" height="28" rx="8" fill="#2a2630" stroke="#7b604b"/>
+  <text x="803" y="234" class="pill amber" text-anchor="middle">性能调优：每次单独开关</text>
+  <text x="1144" y="234" class="small" text-anchor="end">保留最近 32 条审计记录</text>
+
+  <!-- Vertical connectors into 3-stage loop -->
+  <path class="arrow-t" d="M212 254v28"/>
+  <path class="arrow-p" d="M600 254v28"/>
+  <path class="arrow-a" d="M988 254v28"/>
+
+  <!-- Stage 1: Observe & Diagnose -->
+  <rect x="36" y="288" width="352" height="292" rx="18" fill="#122c34" stroke="#33746f" stroke-width="1.5"/>
+  <text x="58" y="324" class="card-title teal">01 · 实时感知与诊断</text>
+  <text x="58" y="348" class="small">默认只读 · 零风险 · 消除小白描述偏差</text>
+  <path stroke="#295257" d="M58 362H366"/>
+
+  <text x="58" y="390" class="mono">overview · diagnose</text>
+  <text x="58" y="410" class="small">汇总网卡、驱动、无线电状态与传输卡点阶段</text>
+
+  <text x="58" y="442" class="mono">wiki_search · workflow</text>
+  <text x="58" y="462" class="small">检索离线 Wiki（windrop://wiki/*）与排障技能</text>
+
+  <text x="58" y="494" class="mono">log_query · history_query</text>
+  <text x="58" y="514" class="small">近 60 分钟 8,192 条分类日志与收发历史查询</text>
+
+  <text x="58" y="546" class="mono">buffer_status</text>
+  <text x="58" y="566" class="small">读取各协议实时套接字缓冲区与安全边界</text>
+
+  <!-- Stage 1 -> 2 arrow -->
+  <path class="arrow-p" d="M392 434h26"/>
+
+  <!-- Stage 2: Experiment & Tune -->
+  <rect x="424" y="288" width="352" height="292" rx="18" fill="#211f3b" stroke="#655ba3" stroke-width="1.5"/>
+  <text x="446" y="324" class="card-title purple">02 · 主动实验与调优</text>
+  <text x="446" y="348" class="small">授权写入 · 对照测速 · 数据驱动决策</text>
+  <path stroke="#463e75" d="M446 362H754"/>
+
+  <text x="446" y="390" class="mono">repair_discovery</text>
+  <text x="446" y="410" class="small">触发系统服务级无线电唤醒与发现恢复</text>
+
+  <text x="446" y="442" class="mono">channel_trial · trial_start</text>
+  <text x="446" y="462" class="small">固定信道（0/6/44/149）与网卡特性试调</text>
+
+  <text x="446" y="494" class="mono">buffer_trial</text>
+  <text x="446" y="514" class="small">面向 7 大协议的 1 KiB 级缓冲区与多通道调优</text>
+
+  <text x="446" y="546" class="mono">test_begin · test_results · compare_runs</text>
+  <text x="446" y="566" class="small">基线 vs 试调中位数速率（MiB/s）实测对比</text>
+
+  <!-- Stage 2 -> 3 arrow -->
+  <path class="arrow-a" d="M780 434h26"/>
+
+  <!-- Stage 3: Guardrail & Feedback -->
+  <rect x="812" y="288" width="352" height="292" rx="18" fill="#2a2630" stroke="#7b604b" stroke-width="1.5"/>
+  <text x="834" y="324" class="card-title amber">03 · 安全回滚与工单闭环</text>
+  <text x="834" y="348" class="small">自动兜底 · 可分享配置 · 一键生成报告</text>
+  <path stroke="#57473f" d="M834 362H1142"/>
+
+  <text x="834" y="390" class="mono">undo · trial_stop</text>
+  <text x="834" y="410" class="small">一键撤销 + 120 秒超时自动恢复，不怕调坏断网</text>
+
+  <text x="834" y="442" class="mono">profile_export</text>
+  <text x="834" y="462" class="small">导出 / 导入 SHA-256 校验的 .nekotune 调优包</text>
+
+  <text x="834" y="494" class="mono">prepare_feedback · save_report</text>
+  <text x="834" y="514" class="small">脱敏 Markdown 排障报告（直发 QQ 群 / Issue）</text>
+
+  <text x="834" y="546" class="mono">audit · pr_reference</text>
+  <text x="834" y="566" class="small">查看 AI 修改审计与回归提交 PR 溯源</text>
+
+  <!-- Vertical connectors down to Local Runtime Targets -->
+  <path class="arrow-tb" d="M212 584v34"/>
+  <path class="arrow-p" d="M600 584v34"/>
+  <path class="arrow-a" d="M988 584v34"/>
+
+  <!-- Row 3: Local Runtime Targets -->
+  <rect x="36" y="624" width="1128" height="106" rx="16" fill="#132433" stroke="#374763" stroke-width="1.4"/>
+
+  <text x="64" y="662" class="card-title">GPUI 桌面客户端</text>
+  <text x="64" y="688" class="body">实时运行状态 · 权限开关</text>
+  <text x="64" y="710" class="small">调优配置（.nekotune）· 界面状态同步</text>
+
+  <path stroke="#374763" stroke-width="1.4" d="M406 644V712"/>
+
+  <text x="434" y="662" class="card-title">WinDropService（SYSTEM）</text>
+  <text x="434" y="688" class="body">Intel · MediaTek · Realtek 无线电</text>
+  <text x="434" y="710" class="small">信道试调 · 看门狗 · 120 秒自动还原</text>
+
+  <path stroke="#374763" stroke-width="1.4" d="M794 644V712"/>
+
+  <text x="822" y="662" class="card-title">7 大协议引擎</text>
+  <text x="822" y="688" class="body">AirDrop · Quick Share · LocalSend</text>
+  <text x="822" y="710" class="small">小米 · OPPO · 华为互传 · 套接字缓冲区</text>
+</svg>

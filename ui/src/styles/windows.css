@@ -1,0 +1,1164 @@
+/* SPDX-License-Identifier: GPL-2.0-only
+   Structure for the secondary windows: Settings (SettingsWindow.xaml, 560 px),
+   Wi-Fi (WifiWindow.xaml, 420 x 640), History (HistoryWindow.xaml, 520 x 620)
+   and the seven dialogs (ConfirmWindow, WarningWindow, ModuleDialogWindow,
+   AppleIdWindow, MacImportWindow, XiaomiShareWindow, XiaomiLyraLoginWindow).
+   Same `nd-base` layer as base.css / views.css, so theme packs still win. */
+
+@layer nd-base {
+
+/* ------------------------------------------------------------------ the 40 px title bar */
+
+.nd-win-titlebar {
+  height: 40px;
+  padding: 0 8px 0 16px;
+  gap: 0;
+}
+
+.nd-win-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nd-win-title > .nd-svg {
+  flex: none;
+  color: var(--nd-text);
+}
+
+.nd-win-title-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* macOS: the cluster goes to the middle, the lights take the left. */
+:root[data-titlebar="macos"] .nd-win-titlebar.has-mac-lights .nd-win-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 60%;
+}
+
+.nd-view-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------------ settings */
+
+.nd-view[data-view="settings"] > .nd-pivot-bar {
+  flex: none;
+  gap: 16px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--nd-frame);
+}
+
+.nd-settings-pages {
+  padding: 16px;
+}
+
+.nd-settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: none;
+}
+
+.nd-set-card.nd-card {
+  padding: 14px;
+  margin: 0 0 10px;
+}
+
+.nd-set-card.nd-card + .nd-set-card.nd-card {
+  margin-top: 0;
+}
+
+.nd-set-card.is-drop-hot,
+.nd-set-card[data-drop-hover="true"] {
+  border-color: var(--nd-accent);
+  box-shadow: 0 0 0 1px var(--nd-accent);
+}
+
+.nd-set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nd-set-row > .nd-set-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.nd-set-row > .nd-set-control {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 64%;
+}
+
+.nd-set-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nd-set-label.is-small {
+  font-size: 12px;
+}
+
+.nd-set-rule.nd-rule {
+  margin: 12px 0;
+}
+
+.nd-set-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nd-set-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 400;
+  border-radius: 4px;
+  color: var(--nd-warn);
+  background: var(--nd-warn-bg);
+  border: var(--nd-skin-outline, 0px) solid var(--nd-frame);
+  white-space: nowrap;
+}
+
+.nd-set-badge.is-success {
+  color: var(--nd-success);
+  background: var(--nd-success-bg);
+}
+
+.nd-set-badge.is-round {
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+.nd-set-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.nd-set-buttons > .nd-btn,
+.nd-set-buttons > .nd-btn-primary,
+.nd-set-buttons > .nd-btn-quiet {
+  padding: 6px 12px;
+}
+
+.nd-set-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.nd-set-list-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  min-width: 0;
+}
+
+.nd-set-list-row > .nd-set-list-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-set-warn {
+  color: var(--nd-warn);
+}
+
+.nd-set-error {
+  color: var(--nd-error);
+}
+
+.nd-set-success {
+  color: var(--nd-success);
+}
+
+.nd-set-mono {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 11px;
+}
+
+.nd-set-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nd-set-fill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nd-set-fill > .nd-input,
+.nd-set-fill > .nd-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nd-set-card .nd-select {
+  min-width: 130px;
+}
+
+.nd-set-card .nd-mode-card {
+  margin-top: 8px;
+}
+
+/* Theme & accent: "Same as Windows" and the swatches. */
+.nd-accent-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  row-gap: 4px;
+  max-width: 345px;
+}
+
+.nd-accent-panel > .nd-segment-box {
+  margin-right: 8px;
+}
+
+.nd-accent-panel > .nd-swatch {
+  margin: 2px 6px 2px 0;
+}
+
+.nd-accent-panel > .nd-swatch.is-colourful {
+  margin-right: 10px;
+}
+
+/* Default send devices. */
+.nd-default-card.nd-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  margin: 0 0 6px;
+}
+
+.nd-default-card .nd-default-star {
+  flex: none;
+  color: var(--nd-accent);
+}
+
+.nd-default-card .nd-default-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Relay: the flow picture and its pickers. */
+.nd-relay-flow {
+  position: relative;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1px) solid var(--nd-frame);
+}
+
+.nd-relay-flow > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.nd-relay-flow text {
+  font-family: var(--nd-ui-font);
+}
+
+.nd-relay-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.nd-relay-pickers > .nd-select {
+  min-width: 0;
+  width: 100%;
+}
+
+.nd-relay-arrow {
+  font-size: 14px;
+  color: var(--nd-accent);
+}
+
+/* Store / module cards. */
+.nd-store-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nd-store-card > .nd-store-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nd-store-card > .nd-store-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: none;
+  max-width: 55%;
+}
+
+.nd-store-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nd-store-meta {
+  white-space: pre-line;
+  margin-top: 2px;
+}
+
+.nd-store-preview {
+  flex: none;
+  width: 128px;
+  height: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--nd-card-hover);
+}
+
+.nd-store-preview > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nd-store-cats {
+  align-self: flex-start;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.nd-plugin-setting {
+  margin-top: 10px;
+}
+
+.nd-plugin-setting .nd-input {
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.nd-plugin-setting .nd-input.is-number {
+  min-width: 90px;
+  width: 90px;
+}
+
+/* Updates: what the last check found. */
+.nd-update-box {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--nd-accent-subtle);
+  border: var(--nd-skin-outline, 0px) solid var(--nd-frame);
+}
+
+.nd-update-box.is-warn {
+  background: var(--nd-warn-bg);
+}
+
+.nd-update-box.is-warn .nd-update-status {
+  color: var(--nd-warn);
+}
+
+.nd-update-status {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.nd-update-box .nd-progress {
+  height: 6px;
+  border-radius: 3px;
+  margin-top: 8px;
+}
+
+.nd-update-box .nd-progress-fill {
+  background: var(--nd-accent);
+}
+
+/* The 56 px footer: status on the left, Cancel and Save on the right. */
+.nd-settings-footer.nd-view-footer {
+  min-height: 56px;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--nd-card);
+  border-top: 1px solid var(--nd-frame);
+}
+
+.nd-settings-footer .nd-btn,
+.nd-settings-footer .nd-btn-primary {
+  padding: 8px 16px;
+}
+
+.nd-saved-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--nd-success);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-saved-text.is-warn {
+  color: var(--nd-warn);
+}
+
+.nd-saved-text.is-error {
+  color: var(--nd-error);
+}
+
+.nd-hotkey-button.nd-btn {
+  min-width: 110px;
+  padding: 2px 8px;
+  margin-left: 8px;
+}
+
+.nd-hotkey-button.is-recording {
+  border-color: var(--nd-accent);
+  color: var(--nd-accent);
+}
+
+/* ------------------------------------------------------------------ wifi */
+
+.nd-wifi-body {
+  padding: 16px;
+}
+
+.nd-wifi-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nd-text-2);
+}
+
+.nd-wifi-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+.nd-wifi-head > .nd-wifi-scan {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--nd-text-3);
+}
+
+.nd-wifi-head .nd-btn {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.nd-wifi-card.nd-card {
+  padding: 0;
+  margin: 0 0 16px;
+  overflow: hidden;
+}
+
+.nd-wifi-current.nd-card {
+  padding: 12px 14px;
+  margin: 0 0 16px;
+}
+
+.nd-wifi-current.is-connected {
+  background: var(--nd-accent-subtle);
+  border-color: var(--nd-accent);
+}
+
+:root[data-framed-cards="true"] .nd-wifi-current.is-connected {
+  border-color: var(--nd-frame);
+}
+
+.nd-wifi-current-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nd-wifi-current-line > .nd-wifi-glyph {
+  flex: none;
+  color: var(--nd-text-3);
+}
+
+.nd-wifi-current.is-connected .nd-wifi-glyph {
+  color: var(--nd-accent);
+}
+
+.nd-wifi-state-title {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-wifi-state-detail {
+  font-size: 12px;
+  color: var(--nd-text-2);
+  overflow-wrap: anywhere;
+}
+
+.nd-wifi-current.is-connected .nd-wifi-state-detail {
+  color: var(--nd-success);
+}
+
+.nd-wifi-address {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nd-text-2);
+}
+
+.nd-wifi-row {
+  padding: 12px;
+  border-top: 1px solid var(--nd-border);
+}
+
+.nd-wifi-row:first-child {
+  border-top: 0;
+}
+
+.nd-wifi-row.is-connected {
+  background: var(--nd-accent-subtle);
+}
+
+.nd-wifi-row.is-saved-row {
+  padding: 10px 12px;
+}
+
+.nd-wifi-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nd-wifi-line > .nd-wifi-bars {
+  flex: none;
+  color: var(--nd-text-2);
+}
+
+.nd-wifi-line > .nd-wifi-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nd-wifi-ssid-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nd-wifi-ssid {
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 190px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-wifi-sub {
+  font-size: 11px;
+  color: var(--nd-text-3);
+}
+
+.nd-wifi-lock {
+  flex: none;
+  color: var(--nd-text-3);
+}
+
+.nd-wifi-tag {
+  flex: none;
+  padding: 0 6px 1px;
+  font-size: 10px;
+  border-radius: 8px;
+  color: var(--nd-accent);
+  background: var(--nd-accent-subtle);
+  border: var(--nd-skin-outline, 0px) solid var(--nd-frame);
+}
+
+.nd-wifi-row.is-connected .nd-wifi-tag {
+  background: var(--nd-dialog-surface);
+}
+
+.nd-wifi-done {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nd-accent);
+}
+
+.nd-wifi-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.nd-wifi-entry > .nd-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nd-wifi-auto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--nd-text-2);
+}
+
+.nd-wifi-saved-slot {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 76px;
+}
+
+.nd-wifi-forget.nd-btn-link {
+  color: var(--nd-error);
+  margin-left: 4px;
+}
+
+.nd-wifi-error {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--nd-error);
+  overflow-wrap: anywhere;
+}
+
+.nd-wifi-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  padding: 32px;
+  text-align: center;
+}
+
+.nd-wifi-empty-disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  color: var(--nd-text-2);
+  background: var(--nd-card);
+  border: var(--nd-skin-line, 1px) solid var(--nd-border-strong);
+}
+
+/* ------------------------------------------------------------------ history */
+
+.nd-history-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--nd-frame);
+}
+
+.nd-history-filter > .nd-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nd-history-list {
+  padding: 12px 16px;
+}
+
+.nd-history-card.nd-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+}
+
+.nd-history-card > .nd-history-glyph {
+  flex: none;
+  color: var(--nd-accent);
+}
+
+.nd-history-card.is-failed > .nd-history-glyph,
+.nd-history-card.is-failed .nd-history-detail {
+  color: var(--nd-error);
+}
+
+.nd-history-card > .nd-history-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nd-history-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-history-detail {
+  margin-top: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin-left: 10px;
+}
+
+.nd-history-actions > .nd-btn {
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.nd-history-actions > .nd-btn-title.is-small {
+  width: 24px;
+  height: 24px;
+  color: var(--nd-text-3);
+}
+
+.nd-history-empty {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.nd-history-footer.nd-view-footer {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--nd-card);
+  border-top: 1px solid var(--nd-frame);
+}
+
+.nd-history-footer > .nd-history-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--nd-text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ dialogs */
+
+/* Frameless dialogs: the page is the transparent margin around one card. */
+.nd-window.is-dialog-host {
+  background: transparent;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+:root[data-backdrop] .nd-window.is-dialog-host {
+  background: transparent;
+}
+
+.nd-window.is-dialog-host::before {
+  display: none;
+}
+
+.nd-dlg-wrap {
+  position: relative;
+  flex: none;
+  padding: 22px;
+}
+
+.nd-dlg-wrap.is-tall-pad {
+  padding: 22px 22px 26px;
+}
+
+/* Manga skins: an ink plate 4 px under the card. */
+.nd-dlg-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 26px 22px 18px;
+  border-radius: 13px;
+  background: var(--nd-frame);
+  display: none;
+}
+
+:root[data-skin-step="true"] .nd-dlg-wrap::before,
+.nd-dlg-wrap.has-plate::before {
+  display: block;
+}
+
+.nd-dlg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1px) solid var(--nd-border-strong);
+  box-shadow: 0 0 30px rgba(0, 0, 0, calc(0.22 * var(--nd-shadow-scale, 1)));
+}
+
+/* The base `.nd-dialog::before` accent bar is replaced by an explicit element. */
+.nd-dlg-card.nd-dialog::before {
+  display: none;
+}
+
+.nd-dialog-accent-bar {
+  flex: none;
+  height: 4px;
+  border-radius: 11px 11px 0 0;
+  background: linear-gradient(90deg, var(--nd-accent) 0%, var(--nd-accent) 68%, transparent 100%);
+}
+
+:root[data-dialog-accent-bar="false"] .nd-dialog-accent-bar.is-optional {
+  display: none;
+}
+
+.nd-dialog-accent-bar.is-amber {
+  background: linear-gradient(90deg, #E8A23A 0%, #F3C56F 68%, rgba(255, 244, 206, 0) 100%);
+}
+
+.nd-dialog-accent-bar.is-xiaomi {
+  background: linear-gradient(90deg, #FF6900 0%, #FF9A3D 68%, rgba(255, 212, 181, 0) 100%);
+}
+
+.nd-dlg-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 50px;
+  padding: 0 12px 0 20px;
+  border-bottom: 1px solid var(--nd-frame);
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.nd-dlg-head > button {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.nd-dlg-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 19px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  color: var(--nd-accent-text, var(--nd-accent));
+  background: var(--nd-accent-subtle);
+  border: var(--nd-skin-outline, 0px) solid var(--nd-frame);
+  white-space: nowrap;
+}
+
+.nd-dlg-pill.is-confirm {
+  color: var(--nd-confirm-pill-fg);
+  background: var(--nd-confirm-pill-bg);
+}
+
+.nd-dlg-pill.is-warn {
+  color: var(--nd-warn-pill-fg, #8A5200);
+  background: var(--nd-warn-pill-bg, #FFF4CE);
+}
+
+.nd-dlg-pill.is-xiaomi {
+  color: #A33E00;
+  background: #FFF0E5;
+}
+
+.nd-dlg-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-dlg-title.is-who {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--nd-text-2);
+}
+
+.nd-dlg-body {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 17px;
+  min-width: 0;
+}
+
+.nd-dlg-lead-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nd-dlg-lead-row > .nd-dlg-texts {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nd-dlg-lead {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.nd-dlg-text {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 18px;
+  color: var(--nd-text-2);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.nd-dlg-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 6px;
+}
+
+.nd-dlg-scroll > .nd-dlg-text {
+  font-size: 12.5px;
+  line-height: 19px;
+}
+
+.nd-dlg-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: none;
+  min-height: 52px;
+  padding: 0 16px;
+  border-top: 1px solid var(--nd-frame);
+}
+
+.nd-dlg-foot.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 10px 16px;
+}
+
+.nd-dlg-foot .nd-btn,
+.nd-dlg-foot .nd-btn-primary {
+  height: 31px;
+  min-width: 66px;
+  padding: 0 15px;
+  font-size: 11.5px;
+}
+
+.nd-dlg-foot > .nd-dlg-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nd-dlg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nd-dlg-buttons.is-disarmed > button {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.nd-dlg-block-link.nd-btn-link {
+  align-self: flex-start;
+  margin: 6px 0 0 4px;
+  font-size: 11px;
+  color: var(--nd-text-2);
+  text-decoration: underline;
+}
+
+.nd-dlg-field-label {
+  margin: 0 0 5px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* The Xiaomi QR boxes: white, pixel-exact. */
+.nd-qr-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 10px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--nd-border-strong);
+  overflow: hidden;
+}
+
+.nd-qr-box > img,
+.nd-qr-box > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.nd-qr-placeholder {
+  position: absolute;
+  inset: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 210px;
+  margin: auto;
+  text-align: center;
+  font-size: 13px;
+  color: #666666;
+  overflow-wrap: anywhere;
+}
+
+.nd-dlg-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 20px;
+}
+
+.nd-dlg-split.is-login {
+  gap: 22px;
+  padding: 18px 22px 16px;
+  align-items: center;
+}
+
+.nd-dlg-split > .nd-qr-box { align-self: center; }
+
+.nd-dlg-split > .nd-dlg-side {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nd-dlg-info {
+  margin-top: 12px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--nd-dialog-surface);
+  border: 1px solid var(--nd-frame);
+}
+
+/* AppleIdWindow / MacImportWindow: regular framed windows with a 56 px footer. */
+.nd-form-body {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.nd-form-label {
+  margin: 10px 0 4px;
+}
+
+.nd-form-label:first-child {
+  margin-top: 0;
+}
+
+.nd-form-footer.nd-view-footer {
+  min-height: 56px;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--nd-card);
+  border-top: 1px solid var(--nd-frame);
+}
+
+.nd-form-footer .nd-btn,
+.nd-form-footer .nd-btn-primary {
+  padding: 8px 16px;
+}
+
+.nd-code-input.nd-input {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+}
+
+.nd-form-error {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--nd-error);
+  overflow-wrap: anywhere;
+}
+
+}

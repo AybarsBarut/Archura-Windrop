@@ -1,0 +1,308 @@
+// Derived from HyperClix (MIT), copyright (c) 2026 linglitel.
+syntax = "proto2";
+
+package hyperclix.proto.lyra;
+
+message WifiCapabilities {
+  optional fixed32 flags = 1;
+}
+
+message DeviceService {
+  optional string name = 1;
+  optional string app = 2;
+  optional bytes data = 3;
+  optional uint64 status = 4;
+}
+
+message PhysicalDevice {
+  optional bytes short_id = 2;
+  optional uint64 version = 3;
+  optional bytes account_id = 4;
+  optional uint64 device_type = 5;
+  optional string name = 6;
+  optional uint64 supported_medium = 9;
+  optional bytes wifi_proto = 10;
+}
+
+message DeviceCredential {
+  optional bytes nonce = 1;
+  optional bytes certificate = 2;
+  optional bytes signature = 3;
+}
+
+message DeviceGroupInner {
+  optional uint64 kind = 1;
+  optional DeviceCredential credential = 4;
+}
+
+message DeviceGroupOuter {
+  optional uint64 version = 1;
+  optional DeviceGroupInner group = 3;
+}
+
+message NetworkDevice {
+  optional string name = 1;
+  optional uint64 device_type = 2;
+  optional bytes full_id = 3;
+  optional bytes account_id = 4;
+  optional uint64 service_version = 8;
+  repeated DeviceService services = 14;
+  optional DeviceGroupOuter group = 15;
+  optional string region = 19;
+  optional string market_name = 20;
+  optional uint64 supported_medium = 21;
+  optional string short_id = 23;
+  optional uint32 lan_port = 25;
+  optional bytes lan_ip = 35;
+  optional bytes wifi_ssid = 36;
+}
+
+message NetworkingSyncBody {
+  optional uint64 version = 1;
+  optional NetworkDevice device = 2;
+}
+
+message NetworkingReplyBody {
+  optional uint64 status = 1;
+  optional uint64 version = 2;
+  optional NetworkDevice device = 3;
+}
+
+message NetworkingEnvelope {
+  optional uint64 kind = 1;
+  optional NetworkingSyncBody sync = 5;
+  optional NetworkingReplyBody reply = 6;
+}
+
+message PhysicalSync {
+  optional uint64 timestamp = 1;
+  optional PhysicalDevice device = 2;
+  optional uint64 medium = 3;
+  optional bytes quick_connect = 4;
+  optional uint64 medium_dup = 5;
+}
+
+message PhysicalSyncReply {
+  optional uint64 timestamp = 1;
+  optional PhysicalDevice device = 2;
+  optional uint64 medium = 3;
+}
+
+message PhysicalHeartbeat {
+  optional uint64 uptime_ms = 1;
+  optional uint64 status = 2;
+}
+
+message PhysicalHeartbeatAck {
+  optional uint64 uptime_ms = 1;
+  optional uint64 request_status = 2;
+  optional uint64 request_uptime_ms = 3;
+  optional uint64 request_field4 = 4;
+}
+
+message PhysicalClose {
+  optional uint64 timestamp = 1;
+}
+
+message PhysicalCloseAck {
+  optional uint64 timestamp = 1;
+}
+
+message PhysicalFrameInner {
+  optional uint64 id = 1;
+  optional uint64 kind = 2;
+  optional PhysicalSync sync_request = 3;
+  optional PhysicalSyncReply sync_reply = 4;
+  optional PhysicalHeartbeat heartbeat = 6;
+  optional PhysicalHeartbeatAck heartbeat_ack = 7;
+  optional PhysicalClose close = 8;
+  optional PhysicalCloseAck close_ack = 9;
+}
+
+message PhysicalEnvelope {
+  optional PhysicalFrameInner frame = 2;
+}
+
+message PhysicalOuter {
+  optional PhysicalEnvelope envelope = 2;
+}
+
+message UidFeature {
+  optional bytes nonce = 1;
+  optional bytes digest = 2;
+}
+
+message LogicalSync {
+  optional uint64 timeout_ms = 1;
+  optional uint32 trust = 2;
+  optional uint64 key_index = 3;
+  optional string service = 4;
+  optional bytes uid_feature = 5;
+  optional bytes cache = 8;
+}
+
+message UserInfo {
+  optional uint32 platform = 1;
+  optional bytes package_name = 2;
+  optional bytes user_data = 4;
+  optional uint64 version = 6;
+  optional bytes quick_peer_port = 10;
+}
+
+message ServiceRequest {
+  optional uint64 version = 1;
+  optional string service = 2;
+  optional bytes user_data = 3;
+  optional uint32 trust = 4;
+  optional uint64 timeout_ms = 5;
+  optional uint64 medium = 6;
+  optional uint64 flag = 7;
+}
+
+message ServiceResponse {
+  optional uint64 status = 1;
+  optional bytes user_data = 2;
+  optional uint64 version = 3;
+}
+
+message LogicalAckOptions {
+  optional uint32 tunnel_proxy_port = 1;
+}
+
+message LogicalAck {
+  optional uint32 status_code = 1;
+  optional bytes user_data = 2;
+  optional LogicalAckOptions options = 3;
+}
+
+message LogicalClose {
+  optional uint64 reason = 1;
+}
+
+message AuthExchange {
+  optional uint64 kind = 1;
+  optional bytes payload = 2;
+}
+
+message LogicalInner {
+  optional uint64 kind = 1;
+  optional ServiceRequest service_request = 2;
+  optional ServiceResponse service_response = 3;
+  optional LogicalAck ack = 4;
+  optional LogicalClose close = 5;
+  optional LogicalSync sync = 6;
+  optional AuthExchange auth = 7;
+  optional bytes upgrade = 8;
+}
+
+message LogicalFrameMsg {
+  optional uint32 local = 1;
+  optional uint32 remote = 2;
+  optional uint32 full = 3;
+  optional bool encrypted = 4;
+  optional bytes body = 5;
+}
+
+message LogicalEnvelopeMsg {
+  optional LogicalFrameMsg frame = 1;
+}
+
+message LogicalOuter {
+  optional LogicalEnvelopeMsg envelope = 2;
+}
+
+message PeerPortRequest {
+  optional uint64 id = 1;
+  optional uint64 version = 2;
+  optional uint64 full = 3;
+  optional bytes key = 4;
+}
+
+message PeerPortResponse {
+  optional uint64 request_id = 1;
+  optional uint32 sdk_id = 2;
+  optional uint32 port = 3;
+  optional uint64 version = 5;
+}
+
+message KcpEndpoint {
+  optional string ip = 1;
+  optional uint32 port = 2;
+}
+
+message WifiGroupConfig {
+  optional string ssid = 1;
+  optional string network_key = 2;
+  optional uint32 channel = 5;
+  optional KcpEndpoint kcp = 8;
+  optional string client_ip = 9;
+  optional string server_mac = 10;
+}
+
+message MediumConfig {
+  optional uint64 medium = 1;
+  optional KcpEndpoint lan_kcp = 4;
+  optional WifiGroupConfig wifi = 5;
+}
+
+message P2pRolePairInfo {
+  optional uint64 role_pair_type = 1;
+  optional uint64 can_be_server = 2;
+  optional uint64 can_be_client = 3;
+  optional uint64 c_link_client_type = 5;
+  optional uint64 c_link_server_type = 6;
+  optional uint64 s_link_client_type = 7;
+  optional uint64 s_link_server_type = 8;
+}
+
+message P2pRolePairs {
+  optional uint64 medium = 1;
+  optional uint64 role_pair_types = 2;
+  repeated P2pRolePairInfo entries = 3;
+}
+
+message ServerAvailable {
+  optional MediumConfig config = 1;
+  optional bytes server_id = 3;
+  optional P2pRolePairs roles = 5;
+}
+
+message ClientConfig {
+  optional uint64 medium = 1;
+  optional string address = 4;
+}
+
+message ServerQuery {
+  optional ClientConfig config = 1;
+  optional uint64 can_be_server = 2;
+  optional uint64 can_be_client = 3;
+  optional uint64 flag4 = 4;
+  optional P2pRolePairs roles = 5;
+}
+
+message ClientIntroduction {
+  optional bytes device_id = 1;
+  optional bytes server_id = 2;
+  optional uint64 version = 3;
+  optional string address = 4;
+  optional ClientConfig config = 5;
+}
+
+message ClientIntroductionAck {}
+
+message LogiConnUpgradeFrame {
+  optional uint64 upgrade_type = 1;
+  optional ServerAvailable server_available = 2;
+  optional ServerQuery server_query = 3;
+  optional ClientIntroduction client_introduction = 4;
+  optional ClientIntroductionAck client_introduction_ack = 5;
+}
+
+message MessageCenterBody {
+  optional bytes raw = 1;
+}
+
+message MessageCenterNetworkingFrame {
+  optional uint64 kind = 1;
+  optional MessageCenterBody body = 8;
+}

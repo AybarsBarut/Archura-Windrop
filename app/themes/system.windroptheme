@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "",
+  "order": 10,
+  "kind": "accent",
+  "name": {
+    "zh": "跟随系统",
+    "en": "Same as Windows"
+  },
+  "description": {
+    "zh": "跟随 Windows 浅色/深色模式与系统强调色",
+    "en": "Follows Windows light/dark mode and system accent colour"
+  },
+  "author": "windrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "accent": {
+    "system": true
+  }
+}

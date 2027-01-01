@@ -1,0 +1,10 @@
+[package]
+name = "windrop-mcp"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+windrop-api = { path = "../windrop-api" }
+serde_json.workspace = true
+windows-sys = { workspace = true, features = ["Win32_System_Time"] }

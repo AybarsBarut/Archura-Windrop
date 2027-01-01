@@ -1,0 +1,30 @@
+[package]
+name = "windrop-mta"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+hex.workspace = true
+windrop-plugin-sdk.workspace = true
+windrop-transfer.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+uuid.workspace = true
+
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+p256 = { workspace = true, features = ["ecdh"] }
+rand = "0.8"
+sha2.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rcgen = { version = "0.13", default-features = false, features = ["ring","pem"] }
+tungstenite = "0.28"
+# Select the flate2 backend even when this crate is built without windrop-core.
+flate2.workspace = true
+zip.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Devices_Bluetooth", "Devices_Bluetooth_Advertisement", "Devices_Bluetooth_GenericAttributeProfile", "Devices_Radios", "Foundation", "Foundation_Collections", "Storage_Streams", "Win32_System_WinRT"] }

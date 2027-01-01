@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Windrop workspace cargo-deny policy.
+# Canonical check: `cargo deny --manifest-path rust/Cargo.toml check licenses`
+# Advisories: .github/workflows/advisories.yml runs `check advisories` on every Cargo.lock.
+
+[graph]
+all-features = false
+no-default-features = false
+
+[advisories]
+version = 2
+# Report unmaintained crates only when this workspace uses them directly.
+unmaintained = "workspace"
+yanked = "warn"
+# Known on 2026-12-29. Remove an entry when its fix lands; new advisories still fail.
+ignore = [
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 comes from p256 0.13; needs a p256 upgrade" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.8
+unused-allowed-license = "allow"
+allow = [
+    "GPL-2.0-only",
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+    "0BSD",
+    "Unlicense",
+]
+# Forbidden everywhere: GPL-3.0-only (except standalone windrop-huaweishare binary),
+# MPL-2.0 (e.g., lightningcss / cssparser), and aws-lc-rs (banned below).
+exceptions = [
+    # Port of anDrop's Huawei runtime built as a standalone binary that never
+    # links the GPL-2.0-only crates of this workspace.
+    { allow = ["GPL-3.0-only"], crate = "windrop-huaweishare" },
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+deny = [
+    { name = "aws-lc-rs", use-instead = "ring" },
+    { name = "aws-lc-sys", use-instead = "ring" },
+    { name = "aws-lc-fips-sys", use-instead = "ring" },
+]

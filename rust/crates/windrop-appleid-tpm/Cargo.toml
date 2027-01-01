@@ -1,0 +1,17 @@
+[package]
+name = "windrop-appleid-tpm"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+publish = false
+
+[dependencies]
+ring = "0.17"
+zeroize = "1"
+
+[target.'cfg(windows)'.dependencies]
+rcgen = { version = "0.13", default-features = false, features = ["pem"] }
+spki = "0.7"
+rustls-cng = { version = "0.8", default-features = false }
+purecrypto-tpm = { version = "0.1", default-features = false }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_TpmBaseServices"] }

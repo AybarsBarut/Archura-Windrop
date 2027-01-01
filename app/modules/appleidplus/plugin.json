@@ -1,0 +1,15 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.appleidplus",
+  "module": "appleidplus",
+  "name": "@store.item.appleidplus",
+  "description": "@store.item.appleidplus.hint",
+  "version": "1.0.0",
+  "kind": "account",
+  "category": "account",
+  "files": [
+    "appleid-plus"
+  ],
+  "publisher": "windrop project"
+}

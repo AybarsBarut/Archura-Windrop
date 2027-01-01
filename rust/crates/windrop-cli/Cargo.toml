@@ -1,0 +1,14 @@
+[package]
+name = "windrop-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+windrop-contracts.workspace = true
+windrop-core.workspace = true
+windrop-media.workspace = true
+windrop-transfer.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true

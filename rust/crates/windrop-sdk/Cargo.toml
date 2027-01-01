@@ -1,0 +1,16 @@
+[package]
+name = "windrop-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+windrop-api = { path = "../windrop-api" }
+tokio.workspace = true
+serde_json.workspace = true
+windows-sys.workspace = true
+winreg = "0.56"

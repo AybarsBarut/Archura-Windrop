@@ -1,0 +1,15 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.quickshare",
+  "module": "quickshare",
+  "name": "@store.item.quickshare",
+  "description": "@store.item.quickshare.hint",
+  "version": "1.0.0",
+  "kind": "transport",
+  "category": "protocol",
+  "files": [
+    "windrop-quickshare.exe"
+  ],
+  "publisher": "windrop project"
+}

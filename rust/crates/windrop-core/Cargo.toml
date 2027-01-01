@@ -1,0 +1,37 @@
+[package]
+name = "windrop-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+windrop-transfer.workspace = true
+aes = "0.8"
+aes-gcm = "0.10"
+base64.workspace = true
+cbc = "0.1"
+des = "0.8"
+flate2.workspace = true
+hex.workspace = true
+md-5 = "0.10"
+windrop-contracts.workspace = true
+p256.workspace = true
+plist = "1"
+pkcs1 = "0.7"
+pkcs8 = { version = "0.10", features = ["encryption", "pem", "3des"] }
+rand = "0.8"
+rcgen = { version = "0.13", default-features = false, features = ["ring", "pem"] }
+regex.workspace = true
+reqwest.workspace = true
+ring = "0.17"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+windows-sys.workspace = true
+x509-parser = "0.18"
+zip.workspace = true

@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "windrop \u00b7 nekoexp/1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nekoexp/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,48}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "hardware": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "pattern": "^(PCI\\\\VEN_[0-9A-Fa-f]{4}&DEV_[0-9A-Fa-f]{4}|USB\\\\VID_[0-9A-Fa-f]{4}&PID_[0-9A-Fa-f]{4})$"
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{1,48}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 26
+          },
+          "hint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "on": {
+            "$ref": "#/$defs/bindings"
+          },
+          "off": {
+            "$ref": "#/$defs/bindings"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "hint",
+          "on",
+          "off"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "author",
+    "version",
+    "hardware",
+    "features"
+  ],
+  "$defs": {
+    "bindings": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "highThroughput": {
+          "type": "boolean"
+        },
+        "dataPlaneAccel": {
+          "type": "boolean"
+        },
+        "coexPlan": {
+          "type": "boolean"
+        },
+        "stationWifi6": {
+          "type": "boolean"
+        },
+        "fastUnlock": {
+          "type": "boolean"
+        },
+        "pinChannel": {
+          "enum": [
+            0,
+            6,
+            44,
+            149
+          ]
+        },
+        "airdrop.tcpSend": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 8192
+        },
+        "airdrop.tcpReceive": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 8192
+        },
+        "airdrop.httpRead": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 512
+        },
+        "airdrop.fileRead": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 2048
+        },
+        "airdrop.flushThreshold": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        },
+        "airdrop.diskWrite": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 2048
+        },
+        "airdrop.dvzipRead": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1024
+        },
+        "airdrop.zipRead": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1024
+        },
+        "localsend.fileRead": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024
+        },
+        "localsend.receiveCopy": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024
+        },
+        "quickshare.lanChunk": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 64
+        },
+        "quickshare.bluetoothChunk": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "quickshare.relaySend": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 256
+        },
+        "quickshare.relayReceive": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 256
+        },
+        "mta.archiveCopy": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024
+        },
+        "mta.download": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024
+        },
+        "xiaomi.download": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024
+        },
+        "xiaomi-lyra.sendLanes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "xiaomi-lyra.receiveLanes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "xiaomi-lyra.hashRead": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024
+        },
+        "xiaomi-lyra.fileRead": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 64
+        },
+        "huaweishare.fileRead": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 2048
+        },
+        "huaweishare.streamRead": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        },
+        "huaweishare.streamWrite": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        },
+        "huaweishare.controlRead": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        }
+      }
+    }
+  }
+}

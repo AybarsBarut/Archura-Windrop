@@ -1,0 +1,8 @@
+# Exact Windows x64 Python 3.12 wheels for the optional Quick Share worker.
+# Shared crypto wheels (cffi, cryptography, pycparser) are locked in shared-crypto-wheels.txt.
+colorama==0.4.6 --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
+ifaddr==0.2.0 --hash=sha256:085e0305cfe6f16ab12d72e2024030f5d52674afad6911bb1eee207177b8a748
+protobuf==7.36.2 --hash=sha256:a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353
+tqdm==4.67.1 --hash=sha256:26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2
+typing_extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+zeroconf==0.150.0 --hash=sha256:e68cb166f6b535c42550a554ed00939256045e18df8b998f8af3a3bd50506e99

@@ -1,0 +1,12 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.relay",
+  "module": "relay",
+  "name": "@store.item.relay",
+  "description": "@store.item.relay.hint",
+  "version": "1.0.0",
+  "kind": "integration",
+  "category": "integration",
+  "publisher": "windrop project"
+}

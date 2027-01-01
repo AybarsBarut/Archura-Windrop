@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1126" width="1200" height="1126" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">windrop · Current architecture</title>
+  <desc id="desc">The Rust and GPUI client starts protocol engines on demand. AirDrop, LocalSend, Quick Share, OPPO Share and Xiaomi Share use windrop-engine.exe; Huawei Share and the third-party plugin host are separate programs. AirDrop uses AWDL, other protocols use the LAN. The Rust system service manages radios separately from file transfers. Setup downloads and verifies the firmware for the installed adapter.</desc>
+  <defs>
+    <linearGradient id="brand" x2="1" y2="1"><stop stop-color="#aaa5ff"/><stop offset="1" stop-color="#6554e9"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#25314d"/></pattern>
+    <marker id="control" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#b7adff" stroke-width="1.4"/></marker>
+    <marker id="data" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#59decb" stroke-width="1.4"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei", "PingFang SC","Noto Sans CJK SC",sans-serif;fill:#f4f6ff;font-size:21px;font-weight:500}
+      .brand{font-size:34px;font-weight:700;letter-spacing:-1px}
+      .title{font-size:27px;font-weight:650}
+      .heading{font-size:24px;font-weight:650}
+      .body{font-size:20px;fill:#c4d0e5}
+      .note{font-size:18px;fill:#c4d0e5}
+      .mono{font:18px Consolas,"Liberation Mono",monospace;fill:#bbc9e0}
+      .data,.ctrl,.amber{font-size:19px;font-weight:650;fill:#70ebd5}
+      .ctrl{fill:#c3baff}.amber{fill:#ffcb89}
+      .ctl,.flow{fill:none;stroke-width:2.5;stroke-linecap:round}
+      .ctl{stroke:#b7adff;stroke-dasharray:6 7;marker-end:url(#control)}
+      .flow{stroke:#59decb;marker-start:url(#data);marker-end:url(#data)}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="1126" rx="24" fill="#0d1527" stroke="none"/>
+  <rect x="0" y="0" width="1200" height="1126" rx="24" fill="url(#dots)" stroke="none"/>
+  <!-- Header and connection key -->
+  <g transform="translate(36 23)">
+    <rect x="0" y="0" width="52" height="52" rx="15" fill="url(#brand)" stroke="none"/>
+    <path fill="#fff" d="M11 22L12 11Q12 8 15 10L21 16Q26 14 31 16L38 10Q40 9 40 12L41 22C48 36 36 43 26 43S4 36 11 22Z"/>
+    <circle cx="20" cy="29" r="1.8" fill="#312768"/><circle cx="32" cy="29" r="1.8" fill="#312768"/>
+  </g>
+  <text x="103" y="60" class="brand" text-anchor="start">windrop</text>
+  <path stroke="#374763" d="M277 34L277 65"/>
+  <text x="302" y="59" class="title" text-anchor="start">Current architecture</text>
+  <path class="flow" d="M785 50h46"/><text x="848" y="57" class="body" text-anchor="start">File data</text>
+  <path class="ctl" d="M978 50h46"/><text x="1042" y="57" class="body" text-anchor="start">Control</text>
+
+  <!-- User session -->
+  <rect x="36" y="98" width="1128" height="86" rx="16" fill="#252445" stroke="#655ba3"/>
+  <g transform="translate(64 122)" stroke="#c2b8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="0" y="0" width="44" height="30" rx="4"/><path d="M22 31V39M11 39H33M6 8H38"/></g>
+  <text x="131" y="150" class="title" text-anchor="start">Windows client</text>
+  <text x="387" y="149" class="body" text-anchor="start">Radar   /   Approvals   /   Relay rules   /   Plugin store</text>
+  <text x="1134" y="149" class="ctrl" text-anchor="end">Rust  ·  GPUI</text>
+  <path class="ctl" marker-start="url(#control)" d="M364 189V231"/><text x="385" y="217" class="ctrl" text-anchor="start">Requests and events</text>
+  <path class="ctl" marker-start="url(#control)" d="M937 189V231"/><text x="957" y="217" class="ctrl" text-anchor="start">Named pipe</text>
+
+  <!-- Protocol engines -->
+  <rect x="36" y="236" width="812" height="440" rx="20" fill="#122c34" stroke="#33746f"/>
+  <text x="62" y="278" class="title" text-anchor="start">Rust protocol engines</text>
+  <text x="824" y="277" class="mono" text-anchor="end">windrop-engine.exe</text>
+  <text x="62" y="312" class="body" text-anchor="start">Five protocols share one engine program   /   One process each, on demand</text>
+  <rect x="60" y="335" width="216" height="241" rx="16" fill="#163d44" stroke="#31605f"/>
+  <g transform="translate(168 414)" stroke="#70ebd5" fill="none" stroke-linecap="round">
+    <circle r="46" stroke-opacity=".2" stroke-width="2"/>
+    <circle r="34" stroke-opacity=".5" stroke-width="3"/>
+    <circle r="22" stroke-width="3"/>
+    <circle r="7" fill="#70ebd5"/>
+    <path d="M-14 43L0 20L14 43Z" fill="#70ebd5" stroke="#163d44" stroke-width="4"/>
+  </g>
+  <text x="168" y="499" class="title" text-anchor="middle">AirDrop</text>
+  <text x="168" y="532" class="body" text-anchor="middle">BLE  ·  mDNS</text>
+  <text x="168" y="558" class="mono" text-anchor="middle">HTTPS  8771</text>
+  <rect x="296" y="335" width="528" height="241" rx="16" fill="#132433" stroke="#31605f"/>
+  <circle cx="324" cy="365" r="4" fill="#70ebd5"/><text x="343" y="373" class="name" text-anchor="start">LocalSend</text><text x="800" y="373" class="mono" text-anchor="end">mTLS  ·  53317</text>
+  <path stroke="#374763" d="M318 395L802 395"/>
+  <circle cx="324" cy="425" r="4" fill="#70ebd5"/><text x="343" y="433" class="name" text-anchor="start">Quick Share</text><text x="800" y="433" class="mono" text-anchor="end">mDNS  ·  UKEY2</text>
+  <path stroke="#374763" d="M318 455L802 455"/>
+  <circle cx="324" cy="485" r="4" fill="#70ebd5"/><text x="343" y="493" class="name" text-anchor="start">OPPO Share</text><text x="800" y="493" class="mono" text-anchor="end">BLE  ·  LAN</text>
+  <path stroke="#374763" d="M318 515L802 515"/>
+  <circle cx="324" cy="545" r="4" fill="#70ebd5"/><text x="343" y="553" class="name" text-anchor="start">Xiaomi Share</text><text x="800" y="553" class="mono" text-anchor="end">Lyra  ·  LAN</text>
+  <rect x="60" y="592" width="764" height="62" rx="16" fill="#132433" stroke="#7b604b"/>
+  <text x="84" y="630" class="amber" text-anchor="start">Separate</text>
+  <path stroke="#374763" d="M188 608V638"/>
+  <text x="210" y="630" class="name" text-anchor="start">Huawei Share</text>
+  <text x="492" y="630" class="mono" text-anchor="end">CoAP  ·  DFile</text>
+  <path stroke="#374763" d="M514 608V638"/>
+  <text x="536" y="630" class="name" text-anchor="start">Plugins</text>
+  <text x="800" y="630" class="mono" text-anchor="end">AppContainer</text>
+  <path class="flow" d="M168 681V713"/><path class="flow" d="M560 681V713"/>
+  <rect x="36" y="718" width="240" height="100" rx="16" fill="#122c34" stroke="#33746f"/>
+  <text x="156" y="759" class="heading" text-anchor="middle">AWDL · awdl0</text>
+  <text x="156" y="794" class="body" text-anchor="middle">Wintun  /  IPv6</text>
+  <rect x="296" y="718" width="552" height="100" rx="16" fill="#122c34" stroke="#33746f"/>
+  <text x="572" y="759" class="heading" text-anchor="middle">Local network</text>
+  <text x="572" y="794" class="body" text-anchor="middle">Windows Wi-Fi  /  Ethernet  /  TAP adapter</text>
+  <path class="flow" d="M168 824V868"/><text x="190" y="853" class="data" text-anchor="start">Shared memory</text>
+  <path class="flow" d="M560 824V868"/><text x="582" y="853" class="data" text-anchor="start">TAP bridge only</text>
+
+  <!-- Privileged control plane -->
+  <rect x="880" y="236" width="284" height="582" rx="20" fill="#211f3b" stroke="#655ba3"/>
+  <text x="904" y="278" class="title" text-anchor="start">Rust service</text>
+  <text x="904" y="312" class="mono" text-anchor="start">WinDropService</text>
+  <text x="904" y="338" class="mono" text-anchor="start">windrop-engine.exe</text>
+  <path stroke="#374763" d="M904 361L1140 361"/>
+  <circle cx="912" cy="402" r="5" fill="#b7adff"/><text x="932" y="409" class="name" text-anchor="start">Detect adapter</text><text x="932" y="438" class="note" text-anchor="start">Intel / MTK / Realtek</text>
+  <circle cx="912" cy="498" r="5" fill="#b7adff"/><text x="932" y="505" class="name" text-anchor="start">Switch modes</text><text x="932" y="534" class="note" text-anchor="start">Concurrent / On‑demand</text>
+  <circle cx="912" cy="594" r="5" fill="#b7adff"/><text x="932" y="601" class="name" text-anchor="start">Manage Wi-Fi</text><text x="932" y="630" class="note" text-anchor="start">Join / configure</text>
+  <circle cx="912" cy="690" r="5" fill="#b7adff"/><text x="932" y="697" class="name" text-anchor="start">Supervise radios</text><text x="932" y="726" class="note" text-anchor="start">Watchdog / handoff</text>
+  <path stroke="#374763" d="M904 756L1140 756"/>
+  <text x="1022" y="796" class="ctrl" text-anchor="middle">Windows  ·  SYSTEM</text>
+  <path class="ctl" d="M937 822V869"/><text x="957" y="853" class="ctrl" text-anchor="start">Supervision</text>
+
+  <!-- User-mode radios -->
+  <rect x="36" y="874" width="1128" height="228" rx="18" fill="#2a2630" stroke="#7b604b"/>
+  <text x="62" y="920" class="heading" text-anchor="start">User-mode radios</text>
+  <text x="62" y="957" class="amber" text-anchor="start">C / C++</text>
+  <path stroke="#374763" d="M298 896L298 966"/>
+  <text x="330" y="920" class="amber" text-anchor="start">Intel</text><text x="330" y="957" class="mono" text-anchor="start">iwxradio</text>
+  <text x="541" y="920" class="amber" text-anchor="start">MediaTek</text><text x="541" y="957" class="mono" text-anchor="start">mtradio  ·  mtkradio</text>
+  <text x="865" y="920" class="amber" text-anchor="start">Realtek</text><text x="865" y="957" class="mono" text-anchor="start">devourer  ·  rtw89radio</text>
+  <path stroke="#374763" d="M62 980L1138 980"/>
+  <text x="62" y="1019" class="heading" text-anchor="start">Wi-Fi firmware</text>
+  <text x="330" y="1019" class="body" text-anchor="start">Setup downloads only what this adapter needs   /   SHA-256 checked</text>
+  <path stroke="#374763" d="M62 1041L1138 1041"/>
+  <text x="62" y="1080" class="heading" text-anchor="start">Hardware I/O</text>
+  <text x="330" y="1080" class="mono" text-anchor="start">UMDF  ·  winawdl_regproxy</text>
+  <text x="638" y="1080" class="body" text-anchor="start">PCIe / CNVi</text>
+  <text x="865" y="1080" class="mono" text-anchor="start">WinUSB</text>
+  <text x="986" y="1080" class="body" text-anchor="start">USB</text>
+</svg>

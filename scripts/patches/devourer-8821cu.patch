@@ -1,0 +1,264 @@
+diff --git a/src/ChannelSwitchCompletion.h b/src/ChannelSwitchCompletion.h
+new file mode 100644
+index 0000000..7324c43
+--- /dev/null
++++ b/src/ChannelSwitchCompletion.h
+@@ -0,0 +1,38 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#pragma once
++#include <chrono>
++#include <condition_variable>
++#include <cstddef>
++#include <cstdint>
++#include <mutex>
++
++namespace devourer {
++// One control caller, one outstanding H2C. RX notification takes no register
++// lock, so a waiter may hold the register lock while the RX ring keeps draining.
++class ChannelSwitchCompletion {
++public:
++  void arm() {
++    std::lock_guard<std::mutex> lock(mu_);
++    armed_ = true;
++    done_ = false;
++  }
++  void notify(const uint8_t *data, size_t size) {
++    // Realtek original C2H: command ID, sequence, optional payload. 0x10 is
++    // CUR_CHANNEL (halmac_original_c2h_nic.h); never accept an extended C2H.
++    if (!data || size < 2 || data[0] != 0x10) return;
++    std::lock_guard<std::mutex> lock(mu_);
++    if (armed_) { done_ = true; cv_.notify_one(); }
++  }
++  bool wait(unsigned milliseconds) {
++    std::unique_lock<std::mutex> lock(mu_);
++    const bool completed = cv_.wait_for(lock, std::chrono::milliseconds(milliseconds),
++                                        [&] { return done_; });
++    armed_ = false;
++    return completed;
++  }
++private:
++  std::mutex mu_;
++  std::condition_variable cv_;
++  bool armed_ = false, done_ = false;
++};
++}
+diff --git a/src/DeviceConfig.h b/src/DeviceConfig.h
+index 1759a60..3fee0a8 100644
+--- a/src/DeviceConfig.h
++++ b/src/DeviceConfig.h
+@@ -402,6 +402,9 @@ struct DeviceConfig {
+      * bring-up band's — active power knobs re-fold). Bench + protocol:
+      * docs/experiments/kernel-channel-switch-offload.md. */
+     int fastretune_fw = 0;
++    /* AirBridge32: live RX drains C2H while the control caller waits. Zero
++     * preserves the upstream deferred path; 1..50 bounds confirmation. */
++    unsigned fastretune_wait_ms = 0;
+     /* env: DEVOURER_KFR_OFLD — Kestrel FastRetune firmware IO-offload (mac_ax
+      * fwofld.c): batch the whole same-sub-band hop (RF18/0xcf channel set + BB
+      * reset + fixed TX power) into ONE FW_OFLD/CMD_OFLD_REG H2C the on-chip fw
+diff --git a/src/jaguar2/HalJaguar2.cpp b/src/jaguar2/HalJaguar2.cpp
+index 438ec52..fd6c911 100644
+--- a/src/jaguar2/HalJaguar2.cpp
++++ b/src/jaguar2/HalJaguar2.cpp
+@@ -1400,10 +1400,26 @@ bool HalJaguar2::fw_channel_switch(uint8_t central, uint8_t pri_ch_idx,
+                                               ((bw & 0xf) << 4))
+                         << 16) |
+                        (0x02u << 24);
++  const unsigned wait_ms = _cfg.tuning.fastretune_wait_ms;
++  if (wait_ms) _fw_completion.arm();
+   send_h2c_raw(msg, 0);
+   _fw_sw_pending = central;
+   /* The firmware rewrites RF18 (and band/AGC state) under the sw caches. */
+   _cw_primed = false;
++  if (wait_ms) {
++    const bool event = _fw_completion.wait(wait_ms < 50u ? wait_ms : 50u);
++    // A single read AFTER the completion (or bounded settle) verifies the
++    // channel even if an old/unsolicited event arrived. Do not poll the RF bus
++    // while firmware is switching. A failed check disables firmware offload
++    // for this session, so a late completion cannot acknowledge a new H2C.
++    if (!fw_switch_confirm()) {
++      _cfg.tuning.fastretune_fw = 0;
++      throw std::runtime_error("firmware channel switch unconfirmed; offload disabled");
++    }
++    if (!event)
++      _logger->warn("Jaguar2: channel {} confirmed by RF readback after {} ms (no C2H)",
++                    central, wait_ms);
++  }
+   return true;
+ }
+ 
+diff --git a/src/jaguar2/HalJaguar2.h b/src/jaguar2/HalJaguar2.h
+index 3333575..9c7c9aa 100644
+--- a/src/jaguar2/HalJaguar2.h
++++ b/src/jaguar2/HalJaguar2.h
+@@ -12,6 +12,7 @@
+ #include "TxPower.h"
+ #include "ChipVariant.h"
+ #include "Jaguar2PhyTables.h"
++#include "ChannelSwitchCompletion.h"
+ 
+ namespace jaguar2 {
+ 
+@@ -222,6 +223,9 @@ public:
+    * the firmware never landed the switch — caller resyncs via the full
+    * path. */
+   bool fw_switch_confirm();
++  void notify_channel_switch(const uint8_t *data, size_t size) {
++    _fw_completion.notify(data, size);
++  }
+ 
+   /* Channel/BW register-canary dump for tests/hop_parity_check.sh — the same
+    * grep format as the Jaguar1/Jaguar3 DumpCanary. Emitted by both the full
+@@ -373,6 +377,7 @@ private:
+   bool _warned_uncharacterized = false; /* one-shot extended-channel warning */
+   uint8_t _h2c_box = 0; /* round-robin HMEBOX index for send_h2c_raw */
+   uint8_t _fw_sw_pending = 0; /* central ch of an unconfirmed fw switch */
++  devourer::ChannelSwitchCompletion _fw_completion;
+ 
+   /* fast_set_bandwidth cache: the values a full set_channel_bw computes for the
+    * current channel, so a same-channel 20<->5/10 toggle can replay the
+diff --git a/src/jaguar2/HalmacJaguar2Fw.cpp b/src/jaguar2/HalmacJaguar2Fw.cpp
+index 07c1bba..c49d918 100644
+--- a/src/jaguar2/HalmacJaguar2Fw.cpp
++++ b/src/jaguar2/HalmacJaguar2Fw.cpp
+@@ -1,4 +1,4 @@
+-#include "HalmacJaguar2Fw.h"
++﻿#include "HalmacJaguar2Fw.h"
+ 
+ #include <array>
+ #include <chrono>
+@@ -391,19 +391,34 @@ bool HalmacJaguar2Fw::dlfw_end_flow() {
+   wlan_cpu_en(true);
+   _logger->info("Jaguar2 DLFW: download OK, CPU enabled — polling FW boot");
+ 
+-  uint32_t cnt = 5000;
++  /* Our fork (airbridge): the upstream budget is 5000 x 50 us = 250 ms. On
++     this 8821CU the MCU occasionally reports later than that, and a timeout
++     costs a full re-download through dlfw_enter's cpu-reset retry (~78 s
++     measured). Poll for up to 1 s instead and log how long the boot really
++     took, which is the only measurement of the transient we have. */
++  const auto started = std::chrono::steady_clock::now();
++  uint32_t polls = 0;
+   while (r16(REG_MCUFW_CTRL) != 0xC078) {
+-    if (cnt == 0) {
++    if (polls >= 20000) {
+       if ((r32(REG_FW_DBG7) & 0xFFFFFF00) == ILLEGAL_KEY_GROUP)
+         _logger->error("Jaguar2 DLFW: illegal key");
+-      _logger->error("Jaguar2 DLFW: FW ready check failed (0x80 != 0xC078)");
++      const auto waited = std::chrono::duration_cast<std::chrono::microseconds>(
++          std::chrono::steady_clock::now() - started).count();
++      _logger->error("Jaguar2 DLFW: FW ready check failed (0x80 != 0xC078) "
++                     "after {} us / {} polls",
++                     static_cast<long long>(waited), polls);
+       return false;
+     }
+-    cnt--;
++    polls++;
+     delay_us(50);
+   }
+   _boot.ready_ok = true;
+-  _logger->info("Jaguar2 DLFW: FW ready (0x80 = 0xC078)");
++  {
++    const auto waited = std::chrono::duration_cast<std::chrono::microseconds>(
++        std::chrono::steady_clock::now() - started).count();
++    _logger->warn("Jaguar2 DLFW: FW ready (0x80 = 0xC078) after {} us / {} polls",
++                  static_cast<long long>(waited), polls);
++  }
+   return true;
+ }
+ 
+diff --git a/src/jaguar2/Halrf8821c.h b/src/jaguar2/Halrf8821c.h
+index d7edc87..4298966 100644
+--- a/src/jaguar2/Halrf8821c.h
++++ b/src/jaguar2/Halrf8821c.h
+@@ -39,6 +39,12 @@ public:
+    * path A only (0xc94[6:1] TXAGC + 0xc1c[31:21] BB scale). */
+   void set_pwr_track_ctx(uint8_t baseline, uint8_t channel) override;
+   void pwr_track(int current_ofdm_index) override;
++  void update_pwr_track_channel(uint8_t channel) override {
++    if (_pt_channel != channel) {
++      _pt_channel = channel;
++      _pt_last_swing = 0x7fffffff;
++    }
++  }
+ 
+ private:
+   /* MIX_MODE split + register write, path A (get_mix_mode..._8822b family,
+diff --git a/src/jaguar2/Halrf8822b.h b/src/jaguar2/Halrf8822b.h
+index 938ef67..106ae3d 100644
+--- a/src/jaguar2/Halrf8822b.h
++++ b/src/jaguar2/Halrf8822b.h
+@@ -33,6 +33,12 @@ public:
+    * both paths tracked (0xc94/0xe94 + 0xc1c/0xe1c). */
+   void set_pwr_track_ctx(uint8_t baseline, uint8_t channel) override;
+   void pwr_track(int current_ofdm_index) override;
++  void update_pwr_track_channel(uint8_t channel) override {
++    if (_pt_channel != channel) {
++      _pt_channel = channel;
++      _pt_last_swing[0] = _pt_last_swing[1] = 0x7fffffff;
++    }
++  }
+ 
+ private:
+   /* MIX_MODE split (get_mix_mode_tx_agc_bb_swing_offset_8822b) + register
+diff --git a/src/jaguar2/Jaguar2Calibration.h b/src/jaguar2/Jaguar2Calibration.h
+index 284e618..e7f601a 100644
+--- a/src/jaguar2/Jaguar2Calibration.h
++++ b/src/jaguar2/Jaguar2Calibration.h
+@@ -43,6 +43,9 @@ public:
+     (void)channel;
+   }
+   virtual void pwr_track(int current_ofdm_index) { (void)current_ofdm_index; }
++  // Retune updates the band selector without resetting the thermal average
++  // or reinterpreting an already compensated BB swing as a new baseline.
++  virtual void update_pwr_track_channel(uint8_t channel) { (void)channel; }
+ };
+ 
+ /* Factory: returns the calibration impl for the given chip. cut / is_2t2r come
+diff --git a/src/jaguar2/RtlJaguar2Device.cpp b/src/jaguar2/RtlJaguar2Device.cpp
+index 4160711..6e8042e 100644
+--- a/src/jaguar2/RtlJaguar2Device.cpp
++++ b/src/jaguar2/RtlJaguar2Device.cpp
+@@ -728,6 +728,7 @@ void RtlJaguar2Device::start_rx_loop(Action_ParsedRadioPacket packetProcessor, b
+          * skips the SA/frame path (the vendor routes C2H to its own handler and
+          * never treats it as a recvframe). Mirrors the Jaguar-1/-3 RX loops. */
+         const bool is_c2h = (data[off + 11] & 0x10) != 0;
++        if (is_c2h) _hal.notify_channel_switch(f.frame, f.frame_len);
+         p.RxAtrib.pkt_rpt_type = is_c2h ? RX_PACKET_TYPE::C2H_PACKET
+                                         : RX_PACKET_TYPE::NORMAL_RX;
+         /* CCX TX report (DEVOURER_TX_REPORT / SPE_RPT feedback): the halmac
+@@ -1061,6 +1062,7 @@ void RtlJaguar2Device::SetMonitorChannel(SelectedChannel channel) {
+    * layout comments them out). */
+   _rx_bw_code.store(channel_width_to_bw_code(channel.ChannelWidth),
+                     std::memory_order_relaxed);
++  if (_cal) _cal->update_pwr_track_channel(channel.Channel);
+   /* Runtime TX-power knobs in use: re-fold them against the NEW channel's
+    * efuse group so the offset stays relative to the calibrated table (TXAGC
+    * registers are not per-channel — a cross-group move would otherwise keep
+@@ -1088,6 +1090,14 @@ void RtlJaguar2Device::FastRetune(uint8_t channel, bool cache_rf) {
+   if (_hal.fast_retune(channel, static_cast<uint8_t>(_channel.ChannelWidth),
+                        _channel.ChannelOffset, cache_rf)) {
+     _channel.Channel = channel;
++    if (_cal) _cal->update_pwr_track_channel(channel);
++    if (band_change && _brought_up && _cfg.tuning.fastretune_wait_ms) {
++      // Firmware does not update the host TXAGC table or the WiFi-only
++      // antenna grant. Restore both AFTER completion, before any TX resumes.
++      apply_tx_power_current();
++      if (!_cfg.tuning.skip_coex) _hal.coex_wlan_only(channel > 14);
++      return;
++    }
+     /* Only the fw fast path (DEVOURER_FASTRETUNE_FW=2) accepts a band
+      * change; the firmware retunes the chip but TXAGC folding is host-side —
+      * re-fold active power knobs against the new band's table (the same
+@@ -1102,6 +1112,11 @@ void RtlJaguar2Device::FastRetune(uint8_t channel, bool cache_rf) {
+   _channel.Channel = channel;
+   _hal.set_channel_bw(channel, static_cast<uint8_t>(_channel.ChannelWidth),
+                       _rfe, _channel.ChannelOffset);
++  if (_cal) _cal->update_pwr_track_channel(channel);
++  if (band_change && _brought_up && _cfg.tuning.fastretune_wait_ms) {
++    apply_tx_power_current();
++    if (!_cfg.tuning.skip_coex) _hal.coex_wlan_only(channel > 14);
++  }
+ }
+ 
+ void RtlJaguar2Device::FastSetBandwidth(ChannelWidth_t bw) {

@@ -1,0 +1,12 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.xiaomi",
+  "module": "xiaomi",
+  "name": "@store.item.xiaomi",
+  "description": "@store.item.xiaomi.hint",
+  "version": "1.0.0",
+  "kind": "transport",
+  "category": "protocol",
+  "publisher": "windrop project"
+}

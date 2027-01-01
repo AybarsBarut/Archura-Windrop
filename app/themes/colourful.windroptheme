@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "colourful",
+  "order": 5,
+  "kind": "accent",
+  "name": {
+    "zh": "多彩",
+    "en": "Colourful"
+  },
+  "description": {
+    "zh": "跟随 Windows 强调色，不同传输状态使用各自的颜色",
+    "en": "Windows accent with each transfer state in its own colour"
+  },
+  "author": "windrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "colourful": true,
+  "accent": {
+    "system": true
+  },
+  "swatch": {
+    "type": "linear",
+    "start": [0, 0],
+    "end": [1, 1],
+    "stops": [
+      { "color": "#0067C0", "offset": 0.0 },
+      { "color": "#0F7B0F", "offset": 0.35 },
+      { "color": "#FCE100", "offset": 0.65 },
+      { "color": "#C42B1C", "offset": 1.0 }
+    ]
+  }
+}

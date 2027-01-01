@@ -1,0 +1,61 @@
+name: New Wi-Fi card / 适配新网卡
+description: Ask for support for a Wi-Fi card that is not in the compatibility list, or help adapt one. / 申请适配兼容列表里没有的网卡，或一起适配。
+title: "[card] <model> (<VEN:DEV>)"
+labels: ["new card"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No code required. [Offline Card Lab](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/CARD-LAB.md) · Check [the compatibility list](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/COMPATIBILITY.md) first.
+        You can also follow [docs/ADDING-A-CARD.md](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/ADDING-A-CARD.md) to adapt a card yourself.
+  - type: input
+    id: hwid
+    attributes:
+      label: Full hardware ID / 完整硬件 ID
+      description: "Device Manager → Network adapters → your card → Properties → Details → Hardware Ids, first line. / 设备管理器 → 网络适配器 → 网卡属性 → 详细信息 → 硬件 ID，第一行。"
+      placeholder: PCI\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Card name and laptop model / 网卡型号和电脑型号
+      placeholder: Intel Wi-Fi 6E AX210, Lenovo ThinkPad X1 Carbon Gen 10
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build / Windows 版本和内部版本号
+      placeholder: Windows 11 24H2 (26100.4061)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Goal / 目标
+      options:
+        - On demand (Wi-Fi off while AirDrop runs) / 按需模式
+        - Concurrent (Wi-Fi and AirDrop together) / 同时连 Wi-Fi
+        - Faster transfers on a supported card / 已支持网卡提速
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you test builds on this card? / 能否在这张网卡上测试版本？
+      options:
+        - Yes, test builds are fine / 可以测试
+        - Only stable releases / 只用正式版
+        - I am adapting it myself / 我自己在适配
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report / 诊断报告
+      description: "Optional but very helpful: run report.ps1 (see docs/SUPPORT.md), check it for private data, then attach both files. / 可选但很有用：运行诊断报告（见 docs/SUPPORT.zh-CN.md），检查没有隐私信息后把两个文件拖进来。"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / 其他

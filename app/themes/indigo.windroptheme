@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "indigo",
+  "order": 30,
+  "kind": "accent",
+  "name": {
+    "zh": "靛蓝 · Indigo",
+    "en": "Indigo"
+  },
+  "author": "windrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "accent": {
+    "light": "#4F46E5",
+    "dark": "#818CF8",
+    "darkOn": "#0B0A2E"
+  },
+  "swatch": {
+    "light": "#4F46E5",
+    "dark": "#818CF8"
+  }
+}

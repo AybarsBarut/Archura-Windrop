@@ -1,0 +1,33 @@
+{
+  "api": 1,
+  "id": "windrop-aicradio",
+  "name": "UGREEN AIC8800DC (aicradio)",
+  "version": "0.1.0",
+  "author": "windrop",
+  "exe": "windrop-radio-aic.exe",
+  "stop": "exits-on-pipe-close",
+  "grammar": "npp-v1",
+  "capabilities": {
+    "concurrentWifi": false,
+    "highThroughput": false,
+    "structuredEvents": false,
+    "singleStream": true,
+    "band24ghz": true,
+    "channels": [6]
+  },
+  "adapters": [
+    {
+      "bus": "usb",
+      "vendorId": "A69C",
+      "deviceId": "88DE",
+      "vendorName": "UGREEN",
+      "familyName": "AIC8800DC (USB, experimental)",
+      "vendorProviderPatterns": ["AIC", "UGREEN"],
+      "minBarBytes": "0x0",
+      "driver": "winusb",
+      "proxyInf": "windrop_winusb.inf",
+      "proxyService": "WinUSB",
+      "proxyProvider": "winairdrop project"
+    }
+  ]
+}

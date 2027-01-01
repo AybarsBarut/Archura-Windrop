@@ -1,0 +1,57 @@
+{
+  "api": 2,
+  "id": "org.windrop.sample.folder-drop",
+  "name": {
+    "en": "Folder Drop (sample)",
+    "zh": "文件夹投递（示例）",
+    "zh-Hant": "資料夾投遞（範例）",
+    "ja": "フォルダードロップ（サンプル）"
+  },
+  "description": {
+    "en": "A sample share protocol: sending copies files into a folder, and files put in another folder arrive as requests. Start from it to write your own plugin.",
+    "zh": "示例协议：发送就是把文件复制到一个文件夹，放进另一个文件夹的文件会作为接收请求出现。可以从它开始写自己的插件。"
+  },
+  "version": "1.2.0",
+  "kind": "transport",
+  "category": "tool",
+  "minWindrop": "3.0.5",
+  "entry": {
+    "type": "exe",
+    "program": "folder-drop.exe"
+  },
+  "permissions": [
+    "send-files",
+    "receive-files",
+    "notify"
+  ],
+  "firewall": [],
+  "settings": [
+    {
+      "key": "notifySent",
+      "type": "switch",
+      "default": true,
+      "label": {
+        "en": "Notify when files land in the outbox",
+        "zh": "文件复制到发件箱后通知",
+        "zh-Hant": "檔案複製到寄件匣後通知",
+        "ja": "送信トレイにコピーしたら通知"
+      }
+    },
+    {
+      "key": "outbox",
+      "type": "folder",
+      "label": {
+        "en": "Outbox folder",
+        "zh": "发件箱文件夹",
+        "zh-Hant": "寄件匣資料夾",
+        "ja": "送信トレイのフォルダー"
+      },
+      "hint": {
+        "en": "Empty: the outbox in this module's own data folder",
+        "zh": "留空：使用模块自己数据文件夹里的发件箱"
+      }
+    }
+  ],
+  "publisher": "windrop project",
+  "homepage": "https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/PLUGINS.md"
+}

@@ -1,0 +1,422 @@
+/* .windroptheme v3 skin for the framed manga themes ("ink", "comic"), the
+   WebView2 counterpart of SkinManga.xaml: crisp ink outlines (SkinLine), a
+   solid ink step under raised surfaces with no blurred shadows,
+   halftone corners, a 3 px bar under the chosen tab and an
+   ink-filled segment. Sandbox rules: only .nd-* classes, :root and --nd-*
+   tokens; no imports and no external resources. Steps follow data-skin-step so framed packs
+   that turn skinStep off keep flat outlines. */
+
+/* ------------------------------------------------------------------ cards & surfaces */
+
+.nd-card {
+  background: var(--nd-card);
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.nd-radar {
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 10px;
+}
+
+.nd-grid-tile,
+.nd-plugin-bar,
+.nd-permission,
+.nd-file-chip {
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+}
+
+.nd-drop-well {
+  border: var(--nd-skin-line, 1.5px) dashed var(--nd-frame);
+  border-radius: 10px;
+}
+
+.nd-rule,
+.nd-menu-sep {
+  background: var(--nd-border);
+}
+
+/* The 2 px solid ink step under raised surfaces. */
+:root[data-skin-step="true"] .nd-card,
+:root[data-skin-step="true"] .nd-grid-tile,
+:root[data-skin-step="true"] .nd-plugin-bar {
+  box-shadow: 0 2px 0 var(--nd-frame);
+}
+
+:root[data-skin-step="true"] .nd-card.is-flat {
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ halftone */
+
+.nd-halftone {
+  background: var(--nd-halftone);
+}
+
+/* Halftone corner accent: a dot field fading out from the top-right corner. */
+.nd-halftone-corner,
+.nd-radar::before,
+.nd-dialog::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  height: 72px;
+  pointer-events: none;
+  background: var(--nd-halftone);
+  -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
+  mask-image: radial-gradient(ellipse at top right, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
+  border-top-right-radius: inherit;
+}
+
+.nd-radar::before {
+  z-index: 0;
+  width: 140px;
+  height: 110px;
+}
+
+.nd-dialog::after {
+  z-index: 0;
+}
+
+/* ------------------------------------------------------------------ title bar */
+
+.nd-btn-title {
+  color: var(--nd-text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.nd-btn-title:hover {
+  background: var(--nd-card-hover);
+  border-color: var(--nd-frame);
+}
+
+.nd-btn-title:active {
+  opacity: 0.82;
+}
+
+.nd-btn-title:focus-visible {
+  border: 1.5px solid var(--nd-accent);
+}
+
+.nd-btn-title.is-close:hover {
+  color: var(--nd-on-accent);
+  background: var(--nd-error);
+  border-color: var(--nd-frame);
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.nd-btn,
+.nd-btn-primary {
+  padding: 6px 10px;
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 7px;
+}
+
+.nd-btn {
+  color: var(--nd-text);
+  background: var(--nd-dialog-surface);
+}
+
+.nd-btn:hover {
+  background: var(--nd-card-hover);
+}
+
+.nd-btn-primary {
+  color: var(--nd-on-accent);
+  background: var(--nd-accent);
+  font-weight: 600;
+  overflow: visible;
+}
+
+:root[data-skin-step="true"] .nd-btn-primary {
+  margin-bottom: 2px;
+  box-shadow: 0 2px 0 var(--nd-frame);
+}
+
+.nd-btn-primary::after {
+  background: #FFFFFF;
+  opacity: 0;
+}
+
+.nd-btn-primary:hover::after {
+  opacity: 0.1;
+}
+
+.nd-btn-primary:active {
+  opacity: 1;
+  filter: brightness(0.94);
+}
+
+:root[data-skin-step="true"] .nd-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--nd-frame);
+}
+
+:root[data-skin-step="true"] .nd-btn-primary:disabled,
+:root[data-skin-step="true"] .nd-btn-primary[aria-disabled="true"] {
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--nd-frame) 25%, transparent);
+}
+
+.nd-btn:focus-visible,
+.nd-btn-primary:focus-visible {
+  outline: 2px solid var(--nd-accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ toggle: 38 x 20 with an ink outline, "done" colour when on */
+
+.nd-toggle {
+  width: 38px;
+  height: 20px;
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  background: var(--nd-dialog-surface);
+}
+
+.nd-toggle::before,
+.nd-toggle:hover::before {
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nd-text-3);
+  box-shadow: 0 0 0 1px var(--nd-frame);
+}
+
+.nd-toggle:is(:checked, .is-checked, [aria-checked="true"]) {
+  background: var(--nd-success);
+  border-color: var(--nd-frame);
+}
+
+.nd-toggle:is(:checked, .is-checked, [aria-checked="true"])::before,
+.nd-toggle:is(:checked, .is-checked, [aria-checked="true"]):hover::before {
+  background: var(--nd-dialog-surface);
+  transform: translateX(17px);
+}
+
+/* ------------------------------------------------------------------ pivot: a 3 px accent bar under the chosen tab */
+
+.nd-pivot {
+  padding: 10px 0 9px;
+  border-bottom: 3px solid transparent;
+}
+
+.nd-pivot:is(.is-checked, [aria-selected="true"], [aria-checked="true"]) {
+  color: var(--nd-text);
+  font-weight: 700;
+  border-bottom-color: var(--nd-accent);
+}
+
+.nd-pivot:focus-visible {
+  border-bottom-color: var(--nd-text-3);
+}
+
+/* ------------------------------------------------------------------ segmented switch: ink-filled selection */
+
+.nd-segment-box {
+  background: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 8px;
+}
+
+.nd-segment {
+  border-radius: 5px;
+}
+
+.nd-segment:is(.is-checked, [aria-checked="true"], [aria-selected="true"]) {
+  color: var(--nd-dialog-surface);
+  background: var(--nd-frame);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ mode cards: comic panel, ink step when chosen */
+
+.nd-mode-card {
+  background: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 9px;
+  margin-bottom: 2px;
+}
+
+.nd-mode-card::before {
+  border-color: var(--nd-frame);
+  background-color: var(--nd-dialog-surface);
+}
+
+.nd-mode-card:hover {
+  border-color: var(--nd-frame);
+  background: var(--nd-card-hover);
+}
+
+.nd-mode-card:is(.is-checked, [aria-checked="true"]),
+.nd-mode-card:is(.is-checked, [aria-checked="true"]):hover {
+  border-color: var(--nd-frame);
+  background: var(--nd-accent-subtle);
+}
+
+:root[data-skin-step="true"] .nd-mode-card:is(.is-checked, [aria-checked="true"]) {
+  box-shadow: 0 2px 0 var(--nd-frame);
+}
+
+.nd-mode-card:is(.is-checked, [aria-checked="true"])::before {
+  border-color: var(--nd-accent);
+}
+
+.nd-mode-card:focus-visible {
+  border-color: var(--nd-accent);
+}
+
+/* ------------------------------------------------------------------ text boxes & combo boxes: paper with an ink outline */
+
+.nd-input,
+.nd-textarea,
+.nd-select {
+  background-color: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 7px;
+}
+
+/* Thick focus edge: 1.5 px accent outline with a 2.5 px bottom. */
+.nd-input:focus,
+.nd-textarea:focus,
+.nd-select:focus-visible {
+  border-color: var(--nd-accent);
+  box-shadow: inset 0 -1px 0 var(--nd-accent);
+}
+
+.nd-select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--nd-text) 50%),
+    linear-gradient(135deg, var(--nd-text) 50%, transparent 50%);
+}
+
+.nd-select:hover {
+  background-color: var(--nd-card-hover);
+}
+
+/* ------------------------------------------------------------------ menus: ink outline with a 3 px bottom ink step */
+
+.nd-context-menu,
+.nd-popup {
+  background: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 10px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root[data-skin-step="true"] .nd-context-menu,
+:root[data-skin-step="true"] .nd-popup {
+  box-shadow: 0 3px 0 var(--nd-frame);
+}
+
+.nd-menu-item {
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.nd-menu-item:is(:hover, :focus-visible, .is-highlighted) {
+  background: var(--nd-card-hover);
+  border-color: var(--nd-frame);
+}
+
+.nd-menu-item:is(.is-selected, [aria-selected="true"]) {
+  background: var(--nd-accent-subtle);
+  border-color: var(--nd-frame);
+  font-weight: 600;
+}
+
+.nd-tooltip {
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ request bubble: comic speech panel */
+
+.nd-ask-bubble {
+  background: var(--nd-dialog-surface);
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+:root[data-skin-step="true"] .nd-ask-bubble {
+  box-shadow: 0 2px 0 var(--nd-frame);
+}
+
+/* ------------------------------------------------------------------ radar peers & hub */
+
+.nd-peer-disc {
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  box-shadow: 0 0 0 2px var(--ring, transparent);
+}
+
+:root[data-skin-step="true"] .nd-peer-disc {
+  box-shadow:
+    0 0 0 2px var(--ring, transparent),
+    0 2px 0 var(--nd-frame);
+}
+
+.nd-peer-node:hover .nd-peer-disc {
+  transform: translateY(-1px);
+}
+
+.nd-radar-hub {
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+  box-shadow: 0 3px 0 var(--nd-frame);
+}
+
+.nd-radar-ring {
+  border-style: dashed;
+  border-color: var(--nd-border);
+}
+
+.nd-peer-default {
+  background: var(--nd-frame);
+  color: var(--nd-dialog-surface);
+}
+
+/* ------------------------------------------------------------------ lists, pills, swatches */
+
+.nd-list-row:is(.is-selected, [aria-selected="true"]) {
+  border-color: var(--nd-frame);
+}
+
+.nd-list-row[data-drop-hover="true"],
+.nd-grid-tile[data-drop-hover="true"] {
+  border-color: var(--nd-frame);
+  box-shadow: 0 2px 0 var(--nd-frame);
+}
+
+.nd-pill {
+  border: 1px solid var(--nd-frame);
+}
+
+.nd-swatch:is(.is-checked, [aria-checked="true"], :focus-visible) {
+  border-color: var(--nd-frame);
+}
+
+.nd-swatch::after {
+  box-shadow: inset 0 0 0 1px var(--nd-frame);
+}
+
+.nd-theme-tile:is(.is-checked, [aria-checked="true"]) {
+  border: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+}
+
+.nd-dialog-footer {
+  background: var(--nd-dialog-surface);
+  border-top: var(--nd-skin-line, 1.5px) solid var(--nd-frame);
+}
+
+.nd-progress {
+  height: 6px;
+  border-radius: 3px;
+  border: 1px solid var(--nd-frame);
+  background: var(--nd-dialog-surface);
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sparse package: gives windrop the package identity Windows 11 requires for
+     a verb on the first level of the Explorer context menu, and for a place in
+     the Share sheet (Explorer's "Share", other apps' share buttons). It carries no
+     program files; its external location is the install folder, where
+     windrop-shell.dll, windrop.exe and the Assets\logo.png named below are
+     (the Share sheet looks for the icon there). install.ps1 signs it with the
+     certificate made on this PC (Publisher must equal its subject); the client
+     registers it for each user. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+         xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+         xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+         xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap10 desktop4 desktop5 com rescap">
+  <Identity Name="windrop.shell" ProcessorArchitecture="neutral"
+            Publisher="CN=windrop driver (signed on this PC)" Version="0.5.0.0" />
+  <Properties>
+    <DisplayName>Archura Windrop</DisplayName>
+    <PublisherDisplayName>Archura</PublisherDisplayName>
+    <Logo>Assets\logo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+  <Resources>
+    <Resource Language="zh-cn" />
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+  <Applications>
+    <Application Id="windrop" Executable="windrop.exe" uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements AppListEntry="none" DisplayName="Archura Windrop" Description="AirDrop &amp; multi-protocol sharing for Windows"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\logo.png" Square44x44Logo="Assets\logo.png" />
+      <Extensions>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type="*">
+              <desktop5:Verb Id="0000windropSend" Clsid="8F4B9E21-3C1A-4D7E-A2B6-9E5C1D8F4A32" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type="Directory">
+              <desktop5:Verb Id="0000windropSend" Clsid="8F4B9E21-3C1A-4D7E-A2B6-9E5C1D8F4A32" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+        <!-- Share sheet: files (and links, text, pictures) shared to windrop open its send window (App.Main) -->
+        <uap:Extension Category="windows.shareTarget">
+          <uap:ShareTarget Description="AirDrop">
+            <uap:SupportedFileTypes><uap:SupportsAnyFileType/></uap:SupportedFileTypes>
+            <uap:DataFormat>StorageItems</uap:DataFormat>
+            <!-- A link, text or picture shared without a file: written to a file (#167) -->
+            <uap:DataFormat>WebLink</uap:DataFormat>
+            <uap:DataFormat>Text</uap:DataFormat>
+            <uap:DataFormat>Bitmap</uap:DataFormat>
+          </uap:ShareTarget>
+        </uap:Extension>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="Archura Windrop context menu">
+              <com:Class Id="8F4B9E21-3C1A-4D7E-A2B6-9E5C1D8F4A32" Path="windrop-shell.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

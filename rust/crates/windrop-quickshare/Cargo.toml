@@ -1,0 +1,30 @@
+[package]
+name = "windrop-quickshare"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+aes = "0.8"
+base64.workspace = true
+bytes = "1"
+cbc = { version = "0.1", features = ["alloc"] }
+hex.workspace = true
+hkdf = "0.12"
+gethostname = "1"
+hmac = "0.12"
+if-addrs = "0.15"
+mdns-sd = { version = "0.22", default-features = false }
+windrop-plugin-sdk.workspace = true
+windrop-transfer.workspace = true
+p256 = { workspace = true, features = ["ecdh"] }
+prost = "0.14"
+rand = "0.8"
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+socket2 = { version = "0.5", features = ["all"] }
+tokio.workspace = true
+uuid.workspace = true
+

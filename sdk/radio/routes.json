@@ -1,0 +1,9 @@
+{
+  "PCI:8086:4D40": {"level":"research","issue":655,"next":"Obtain full SUBSYS and REV. Only 00948086 is the AX211 candidate in #655."},
+  "PCI:8086:4D40:00948086": {"level":"L2","issue":655,"backend":"iwxradio","next":"Compare #383 A840 GF, RF, firmware and upstream board match. No 4D40 hardware validation yet."},
+  "USB:A69C:8D81:02": {"level":"L5","issue":630,"next":"AIC8800D80 MI_02: community RX observations; need over-air TX confirmation on a second device."},
+  "PCI:8086:3165": {"level":"LAN-only","next":"Keep Windows Wi-Fi. LAN sharing is not AWDL support."},
+  "PCI:8086:E340:03148086": {"level":"L3","issue":654,"backend":"iwxradio","next":"BE213 experimental board; review PR #654. Not in the built-in catalog."},
+  "USB:0B05:19AA": {"level":"L4","issue":574,"next":"ASUS USB-AC58 draft. Needs a build and hardware verification."},
+  "PCI:10EC:B851": {"level":"research","issue":624,"next":"Check upstream 8851BE chip and firmware before selecting a backend."}
+}

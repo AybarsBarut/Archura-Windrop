@@ -1,0 +1,266 @@
+package,version,relation_to_gpui,path,declared_license
+gpui,0.3.0,root,normal,Apache-2.0
+gpui_platform,0.3.0,root,normal,Apache-2.0
+accesskit,0.24.1,direct,normal,MIT OR Apache-2.0
+anyhow,1.0.105,direct,normal,MIT OR Apache-2.0
+async-channel,2.5.0,direct,normal,Apache-2.0 OR MIT
+async-task,4.8.0,direct,normal,Apache-2.0 OR MIT
+backtrace,0.3.77,direct,normal,MIT OR Apache-2.0
+bitflags,2.13.2,direct,normal,MIT OR Apache-2.0
+derive_more,2.1.1,direct,normal,MIT
+embed-resource,3.0.12,direct,build,MIT
+etagere,0.2.15,direct,normal,MIT/Apache-2.0
+futures,0.3.34,direct,normal,MIT OR Apache-2.0
+gpui-macros,0.3.0,direct,proc-macro,Apache-2.0
+gpui_http_client,0.3.0,direct,normal,Apache-2.0
+gpui_platform_windows,0.3.0,direct,normal,Apache-2.0
+gpui_refineable,0.3.0,direct,normal,Apache-2.0
+gpui_scheduler,0.3.0,direct,normal,Apache-2.0
+gpui_shared_string,0.3.0,direct,normal,Apache-2.0
+gpui_sum_tree,0.3.0,direct,normal,Apache-2.0
+gpui_util,0.3.0,direct,normal,Apache-2.0
+heapless,0.9.4,direct,normal,MIT OR Apache-2.0
+icu_segmenter,2.4.0,direct,normal,Unicode-3.0
+image,0.25.10,direct,normal,MIT OR Apache-2.0
+inventory,0.3.25,direct,normal,MIT OR Apache-2.0
+itertools,0.14.0,direct,normal,MIT OR Apache-2.0
+jiff,0.2.46,direct,normal,Unlicense OR MIT
+log,0.4.35,direct,normal,MIT OR Apache-2.0
+lyon_path,1.0.19,direct,normal,MIT OR Apache-2.0
+num_cpus,1.17.0,direct,normal,MIT OR Apache-2.0
+parking,2.2.1,direct,normal,Apache-2.0 OR MIT
+parking_lot,0.12.5,direct,normal,MIT OR Apache-2.0
+pin-project,1.2.0,direct,normal,Apache-2.0 OR MIT
+pollster,0.4.0,direct,normal,Apache-2.0/MIT
+profiling,1.0.18,direct,normal,MIT OR Apache-2.0
+rand,0.9.5,direct,normal,MIT OR Apache-2.0
+raw-window-handle,0.6.2,direct,normal,MIT OR Apache-2.0 OR Zlib
+regex,1.13.2,direct,normal,MIT OR Apache-2.0
+resvg,0.49.0,direct,normal,Apache-2.0 OR MIT
+schemars,1.2.3,direct,normal,MIT
+seahash,4.1.0,direct,normal,MIT
+serde,1.0.230,direct,normal,MIT OR Apache-2.0
+serde_json,1.0.157,direct,normal,MIT OR Apache-2.0
+slotmap,1.1.1,direct,normal,Zlib
+smallvec,1.16.6,direct,normal,MIT OR Apache-2.0
+spin,0.10.1,direct,normal,MIT
+strum,0.28.0,direct,normal,MIT
+taffy,0.16.1,direct,normal,MIT
+thiserror,2.0.21,direct,normal,MIT OR Apache-2.0
+tiny-skia-path,0.12.0,direct,normal,BSD-3-Clause
+ttf-parser,0.25.1,direct,normal,MIT OR Apache-2.0
+unicode-segmentation,1.14.0,direct,normal,MIT OR Apache-2.0
+url,2.5.9,direct,normal,MIT OR Apache-2.0
+usvg,0.49.0,direct,normal,Apache-2.0 OR MIT
+uuid,1.29.3,direct,normal,Apache-2.0 OR MIT
+waker-fn,1.2.0,direct,normal,Apache-2.0 OR MIT
+windows,0.62.2,direct,normal,MIT OR Apache-2.0
+accesskit_consumer,0.38.0,transitive,normal,MIT OR Apache-2.0
+accesskit_windows,0.34.0,transitive,normal,MIT OR Apache-2.0
+adler2,2.0.1,transitive,normal,0BSD OR MIT OR Apache-2.0
+aho-corasick,1.1.5,transitive,normal,Unlicense OR MIT
+arrayref,0.3.9,transitive,normal,BSD-2-Clause
+arrayvec,0.7.9,transitive,normal,MIT OR Apache-2.0
+autocfg,1.5.1,transitive,build,Apache-2.0 OR MIT
+base64,0.23.1,transitive,normal,MIT OR Apache-2.0
+bit_field,0.10.4,transitive,normal,MIT OR Apache-2.0
+bytemuck,1.25.2,transitive,normal,Zlib OR Apache-2.0 OR MIT
+bytemuck_derive,1.12.1,transitive,proc-macro,Zlib OR Apache-2.0 OR MIT
+byteorder,1.5.1,transitive,normal,Unlicense OR MIT
+byteorder-lite,0.1.0,transitive,normal,Unlicense OR MIT
+bytes,1.12.2,transitive,normal,MIT
+cc,1.14.0,transitive,build,MIT OR Apache-2.0
+cfg-if,1.0.5,transitive,normal,MIT OR Apache-2.0
+color_quant,1.1.0,transitive,normal,MIT
+concurrent-queue,2.5.0,transitive,normal,Apache-2.0 OR MIT
+convert_case,0.10.0,transitive,proc-macro,MIT
+crc32fast,1.5.6,transitive,normal,MIT OR Apache-2.0
+crossbeam-deque,0.8.8,transitive,normal,MIT OR Apache-2.0
+crossbeam-epoch,0.9.21,transitive,normal,MIT OR Apache-2.0
+crossbeam-utils,0.8.23,transitive,normal,MIT OR Apache-2.0
+data-url,0.3.2,transitive,normal,MIT OR Apache-2.0
+derive_more-impl,2.1.1,transitive,proc-macro,MIT
+displaydoc,0.2.7,transitive,proc-macro,MIT OR Apache-2.0
+dunce,1.0.5,transitive,normal,CC0-1.0 OR MIT-0 OR Apache-2.0
+dyn-clone,1.0.20,transitive,normal,MIT OR Apache-2.0
+either,1.19.0,transitive,normal,MIT OR Apache-2.0
+enumn,0.1.14,transitive,proc-macro,MIT OR Apache-2.0
+equivalent,1.0.3,transitive,normal,Apache-2.0 OR MIT
+euclid,0.22.14,transitive,normal,MIT OR Apache-2.0
+event-listener,5.4.2,transitive,normal,Apache-2.0 OR MIT
+event-listener-strategy,0.5.4,transitive,normal,Apache-2.0 OR MIT
+exr,1.74.3,transitive,normal,BSD-3-Clause
+fax,0.2.7,transitive,normal,MIT
+fdeflate,0.3.7,transitive,normal,MIT OR Apache-2.0
+find-msvc-tools,0.1.18,transitive,build,MIT OR Apache-2.0
+flate2,1.1.11,transitive,normal,MIT OR Apache-2.0
+float-cmp,0.9.0,transitive,normal,MIT
+flume,0.12.0,transitive,normal,Apache-2.0/MIT
+foldhash,0.2.0,transitive,normal,Zlib
+font-types,0.12.7,transitive,normal,MIT OR Apache-2.0
+fontdb,0.24.0,transitive,normal,MIT
+form_urlencoded,1.2.3,transitive,normal,MIT OR Apache-2.0
+futures-channel,0.3.34,transitive,normal,MIT OR Apache-2.0
+futures-core,0.3.34,transitive,normal,MIT OR Apache-2.0
+futures-executor,0.3.34,transitive,normal,MIT OR Apache-2.0
+futures-io,0.3.34,transitive,normal,MIT OR Apache-2.0
+futures-macro,0.3.34,transitive,proc-macro,MIT OR Apache-2.0
+futures-sink,0.3.34,transitive,normal,MIT OR Apache-2.0
+futures-task,0.3.34,transitive,normal,MIT OR Apache-2.0
+futures-util,0.3.34,transitive,normal,MIT OR Apache-2.0
+getrandom,0.3.4,transitive,normal,MIT OR Apache-2.0
+getrandom,0.4.4,transitive,normal,MIT OR Apache-2.0
+gif,0.14.2,transitive,normal,MIT OR Apache-2.0
+gpui_derive_refineable,0.3.0,transitive,proc-macro,Apache-2.0
+gpui_renderer_d3d11,0.3.0,transitive,normal,Apache-2.0
+half,2.7.1,transitive,normal,MIT OR Apache-2.0
+harfrust,0.12.0,transitive,normal,MIT
+hash32,0.3.1,transitive,normal,MIT OR Apache-2.0
+hashbrown,0.16.1,transitive,normal,MIT OR Apache-2.0
+hashbrown,0.17.2,transitive,normal,MIT OR Apache-2.0
+heck,0.5.0,transitive,proc-macro,MIT OR Apache-2.0
+http,1.6.0,transitive,normal,MIT OR Apache-2.0
+http-body,1.1.0,transitive,normal,MIT
+icu_collections,2.4.0,transitive,normal,Unicode-3.0
+icu_locale_core,2.4.0,transitive,normal,Unicode-3.0
+icu_locale_fallback,2.4.0,transitive,normal,Unicode-3.0
+icu_locale_fallback_data,2.4.0,transitive,normal,Unicode-3.0
+icu_normalizer,2.4.0,transitive,normal,Unicode-3.0
+icu_normalizer_data,2.4.0,transitive,normal,Unicode-3.0
+icu_properties,2.4.0,transitive,normal,Unicode-3.0
+icu_properties_data,2.4.0,transitive,normal,Unicode-3.0
+icu_provider,2.4.0,transitive,normal,Unicode-3.0
+icu_segmenter_data,2.4.0,transitive,normal,Unicode-3.0
+idna,1.1.0,transitive,normal,MIT OR Apache-2.0
+idna_adapter,1.2.2,transitive,normal,Apache-2.0 OR MIT
+image-webp,0.2.5,transitive,normal,MIT OR Apache-2.0
+imagesize,0.15.0,transitive,normal,MIT
+indexmap,2.15.0,transitive,normal,Apache-2.0 OR MIT
+itoa,1.0.19,transitive,normal,MIT OR Apache-2.0
+jiff-core,0.1.8,transitive,normal,Unlicense OR MIT
+jiff-tzdb,0.1.10,transitive,normal,Unlicense OR MIT
+jiff-tzdb-platform,0.1.3,transitive,normal,Unlicense OR MIT
+kurbo,0.13.2,transitive,normal,Apache-2.0 OR MIT
+lebe,0.5.3,transitive,normal,BSD-3-Clause
+libc,0.2.191,transitive,build,MIT OR Apache-2.0
+libm,0.2.16,transitive,normal,MIT
+litemap,0.8.3,transitive,normal,Unicode-3.0
+lock_api,0.4.14,transitive,normal,MIT OR Apache-2.0
+lyon_geom,1.0.20,transitive,normal,MIT OR Apache-2.0
+memchr,2.8.4,transitive,normal,Unlicense OR MIT
+memmap2,0.9.12,transitive,normal,MIT OR Apache-2.0
+miniz_oxide,0.8.9,transitive,normal,MIT OR Zlib OR Apache-2.0
+miniz_oxide,0.9.1,transitive,normal,MIT OR Zlib OR Apache-2.0
+moxcms,0.8.2,transitive,normal,BSD-3-Clause OR Apache-2.0
+multiversion,0.8.1,transitive,normal,MIT OR Apache-2.0
+multiversion-macros,0.8.1,transitive,proc-macro,MIT OR Apache-2.0
+num-traits,0.2.19,transitive,normal,MIT OR Apache-2.0
+once_cell,1.21.4,transitive,normal,MIT OR Apache-2.0
+parking_lot_core,0.9.12,transitive,normal,MIT OR Apache-2.0
+percent-encoding,2.3.2,transitive,normal,MIT OR Apache-2.0
+pico-args,0.5.0,transitive,normal,MIT
+pin-project-internal,1.2.0,transitive,proc-macro,Apache-2.0 OR MIT
+pin-project-lite,0.2.19,transitive,normal,Apache-2.0 OR MIT
+png,0.18.1,transitive,normal,MIT OR Apache-2.0
+polycool,0.4.0,transitive,normal,MIT OR Apache-2.0
+potential_utf,0.1.6,transitive,normal,Unicode-3.0
+ppv-lite86,0.2.21,transitive,normal,MIT OR Apache-2.0
+proc-macro2,1.0.107,transitive,proc-macro,MIT OR Apache-2.0
+profiling-procmacros,1.0.18,transitive,proc-macro,MIT OR Apache-2.0
+pxfm,0.2.2,transitive,normal,BSD-3-Clause OR Apache-2.0
+qoi,0.4.1,transitive,normal,MIT/Apache-2.0
+quick-error,2.0.1,transitive,normal,MIT/Apache-2.0
+quote,1.0.47,transitive,proc-macro,MIT OR Apache-2.0
+rand_chacha,0.9.0,transitive,normal,MIT OR Apache-2.0
+rand_core,0.9.5,transitive,normal,MIT OR Apache-2.0
+rayon,1.12.0,transitive,normal,MIT OR Apache-2.0
+rayon-core,1.13.0,transitive,normal,MIT OR Apache-2.0
+read-fonts,0.41.0,transitive,normal,MIT OR Apache-2.0
+ref-cast,1.0.27,transitive,normal,MIT OR Apache-2.0
+ref-cast-impl,1.0.27,transitive,proc-macro,MIT OR Apache-2.0
+regex-automata,0.4.19,transitive,normal,MIT OR Apache-2.0
+regex-syntax,0.8.12,transitive,normal,MIT OR Apache-2.0
+rgb,0.8.53,transitive,normal,MIT
+roxmltree,0.21.3,transitive,normal,MIT OR Apache-2.0
+rustc-demangle,0.1.28,transitive,normal,MIT/Apache-2.0
+rustc-hash,2.1.4,transitive,normal,Apache-2.0 OR MIT
+rustc_version,0.4.1,transitive,build,MIT OR Apache-2.0
+ryu,1.0.23,transitive,normal,Apache-2.0 OR BSL-1.0
+schemars_derive,1.2.3,transitive,proc-macro,MIT
+scopeguard,1.2.0,transitive,normal,MIT OR Apache-2.0
+semver,1.0.28,transitive,build,MIT OR Apache-2.0
+serde_core,1.0.230,transitive,normal,MIT OR Apache-2.0
+serde_derive,1.0.230,transitive,proc-macro,MIT OR Apache-2.0
+serde_derive_internals,0.30.0,transitive,proc-macro,MIT OR Apache-2.0
+serde_spanned,1.1.3,transitive,build,MIT OR Apache-2.0
+serde_urlencoded,0.7.1,transitive,normal,MIT/Apache-2.0
+sha1_smol,1.0.1,transitive,normal,BSD-3-Clause
+shlex,2.0.1,transitive,build,MIT OR Apache-2.0
+simd-adler32,0.3.10,transitive,normal,MIT
+simplecss,0.2.2,transitive,normal,Apache-2.0 OR MIT
+siphasher,1.0.5,transitive,normal,MIT OR Apache-2.0
+skrifa,0.44.0,transitive,normal,MIT OR Apache-2.0
+slab,0.4.12,transitive,normal,MIT
+smol_str,0.3.7,transitive,normal,MIT OR Apache-2.0
+spin,0.9.9,transitive,normal,MIT
+stable_deref_trait,1.2.1,transitive,normal,MIT OR Apache-2.0
+static_assertions,1.1.0,transitive,normal,MIT OR Apache-2.0
+strict-num,0.1.1,transitive,normal,MIT
+strum_macros,0.28.0,transitive,proc-macro,MIT
+svg_fmt,0.4.5,transitive,normal,MIT/Apache-2.0
+svgtypes,0.16.2,transitive,normal,Apache-2.0 OR MIT
+syn,2.0.119,transitive,proc-macro,MIT OR Apache-2.0
+syn,3.0.10,transitive,proc-macro,MIT OR Apache-2.0
+synstructure,0.14.0,transitive,proc-macro,MIT
+target-features,0.1.6,transitive,normal,MIT OR Apache-2.0
+thiserror-impl,2.0.21,transitive,proc-macro,MIT OR Apache-2.0
+tiff,0.11.3,transitive,normal,MIT
+tiny-skia,0.12.0,transitive,normal,BSD-3-Clause
+tinystr,0.8.5,transitive,normal,Unicode-3.0
+tinyvec,1.13.3,transitive,normal,Zlib OR Apache-2.0 OR MIT
+toml,1.2.3+spec-1.1.0,transitive,build,MIT OR Apache-2.0
+toml_datetime,1.1.3+spec-1.1.0,transitive,build,MIT OR Apache-2.0
+toml_parser,1.1.7+spec-1.1.0,transitive,build,MIT OR Apache-2.0
+toml_writer,1.2.0+spec-1.1.0,transitive,build,MIT OR Apache-2.0
+unicode-bidi,0.3.18,transitive,normal,MIT OR Apache-2.0
+unicode-ident,1.0.27,transitive,proc-macro,(MIT OR Apache-2.0) AND Unicode-3.0
+unicode-script,0.5.9,transitive,normal,MIT OR Apache-2.0
+unicode-vo,0.1.0,transitive,normal,MIT/Apache-2.0
+utf8_iter,1.1.0,transitive,normal,Apache-2.0 OR MIT
+utf_types,1.0.0,transitive,normal,Apache-2.0 OR MIT
+version_check,0.9.5,transitive,build,MIT/Apache-2.0
+vswhom,0.1.0,transitive,build,MIT
+vswhom-sys,0.1.3,transitive,build,MIT
+web-time,1.1.0,transitive,normal,MIT OR Apache-2.0
+weezl,0.1.12,transitive,normal,MIT OR Apache-2.0
+which,8.0.7,transitive,normal,MIT
+windows-collections,0.3.2,transitive,normal,MIT OR Apache-2.0
+windows-core,0.62.2,transitive,normal,MIT OR Apache-2.0
+windows-future,0.3.2,transitive,normal,MIT OR Apache-2.0
+windows-implement,0.60.2,transitive,proc-macro,MIT OR Apache-2.0
+windows-interface,0.59.3,transitive,proc-macro,MIT OR Apache-2.0
+windows-link,0.2.1,transitive,normal,MIT OR Apache-2.0
+windows-numerics,0.3.1,transitive,normal,MIT OR Apache-2.0
+windows-registry,0.6.1,transitive,normal,MIT OR Apache-2.0
+windows-result,0.4.1,transitive,normal,MIT OR Apache-2.0
+windows-strings,0.5.1,transitive,normal,MIT OR Apache-2.0
+windows-sys,0.61.2,transitive,build,MIT OR Apache-2.0
+windows-threading,0.2.1,transitive,normal,MIT OR Apache-2.0
+winnow,1.0.5,transitive,build,MIT
+winreg,0.56.0,transitive,build,MIT
+writeable,0.6.4,transitive,normal,Unicode-3.0
+xmlwriter,0.1.0,transitive,normal,MIT
+yoke,0.8.4,transitive,normal,Unicode-3.0
+yoke-derive,0.8.4,transitive,proc-macro,Unicode-3.0
+zerocopy,0.8.66,transitive,normal,BSD-2-Clause OR Apache-2.0 OR MIT
+zerocopy-derive,0.8.66,transitive,proc-macro,BSD-2-Clause OR Apache-2.0 OR MIT
+zerofrom,0.1.8,transitive,normal,Unicode-3.0
+zerofrom-derive,0.1.8,transitive,proc-macro,Unicode-3.0
+zerotrie,0.2.5,transitive,normal,Unicode-3.0
+zerovec,0.11.9,transitive,normal,Unicode-3.0
+zerovec-derive,0.11.7,transitive,proc-macro,Unicode-3.0
+zlib-rs,0.6.9,transitive,normal,Zlib
+zmij,1.0.23,transitive,normal,MIT
+zune-core,0.5.4,transitive,normal,MIT OR Apache-2.0 OR Zlib
+zune-inflate,0.2.54,transitive,normal,MIT OR Apache-2.0 OR Zlib
+zune-jpeg,0.5.15,transitive,normal,MIT OR Apache-2.0 OR Zlib

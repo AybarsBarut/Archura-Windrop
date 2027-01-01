@@ -1,0 +1,45 @@
+[package]
+name = "windrop-mtav1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+aes = "0.8"
+base64.workspace = true
+ctr = "0.9"
+hex.workspace = true
+windrop-plugin-sdk.workspace = true
+windrop-transfer.workspace = true
+p256 = { workspace = true, features = ["ecdh"] }
+rand = "0.8"
+rcgen = { version = "0.13", default-features = false, features = ["ring", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+tungstenite = "0.28"
+uuid.workspace = true
+# Select the flate2 backend even when this crate is built without windrop-core.
+flate2.workspace = true
+zip.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_Advertisement",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Devices_Enumeration",
+    "Devices_WiFiDirect",
+    "Foundation",
+    "Foundation_Collections",
+    "Security_Credentials",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_System_WinRT",
+] }
+windows-sys.workspace = true

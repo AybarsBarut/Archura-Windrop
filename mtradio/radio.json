@@ -1,0 +1,31 @@
+{
+  "api": 1,
+  "id": "windrop-mtradio",
+  "name": "MediaTek MT7902 / MT7925 / MT7927 (mtradio)",
+  "version": "2.9.5",
+  "author": "windrop",
+  "exe": "windrop-radio-mt.exe",
+  "stop": "quit",
+  "grammar": "mediatek",
+  "capabilities": {
+    "concurrentWifi": true,
+    "stationOn24GHz": false,
+    "highThroughput": true,
+    "dataPlaneAccel": true,
+    "slowScan": true,
+    "panelHints": true,
+    "restoreDriverOnFailedStart": true,
+    "passiveChannelFallback": false,
+    "reportsFirmwareMac": true,
+    "liveStationModeSwitch": true,
+    "structuredEvents": false
+  },
+  "adapters": [
+    { "bus": "pcie", "vendorId": "14C3", "deviceId": "7902", "vendorName": "MediaTek", "familyName": "MT7902", "vendorProviderPatterns": ["MediaTek"], "minBarBytes": "0x10000" },
+    { "bus": "pcie", "vendorId": "14C3", "deviceId": "7925", "vendorName": "MediaTek", "familyName": "MT7925", "vendorProviderPatterns": ["MediaTek"], "minBarBytes": "0x200000", "chipArgs": ["--mt7925"] },
+    { "bus": "pcie", "vendorId": "14C3", "deviceId": "0717", "vendorName": "MediaTek", "familyName": "MT7925 (RZ717)", "vendorProviderPatterns": ["MediaTek", "AMD"], "minBarBytes": "0x200000", "chipArgs": ["--mt7925"] },
+    { "bus": "pcie", "vendorId": "14C3", "deviceId": "7927", "vendorName": "MediaTek", "familyName": "MT7927 (experimental)", "vendorProviderPatterns": ["MediaTek"], "minBarBytes": "0x200000", "chipArgs": ["--mt7927"] },
+    { "bus": "pcie", "vendorId": "14C3", "deviceId": "6639", "vendorName": "MediaTek", "familyName": "MT7927 (experimental)", "vendorProviderPatterns": ["MediaTek"], "minBarBytes": "0x200000", "chipArgs": ["--mt7927"] },
+    { "bus": "pcie", "vendorId": "14C3", "deviceId": "0738", "vendorName": "MediaTek", "familyName": "MT7927 (RZ738, experimental)", "vendorProviderPatterns": ["MediaTek", "AMD"], "minBarBytes": "0x200000", "chipArgs": ["--mt7927"] }
+  ]
+}

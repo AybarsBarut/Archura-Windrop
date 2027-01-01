@@ -1,0 +1,12 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.finder",
+  "module": "finder",
+  "name": "@store.item.finder",
+  "description": "@store.item.finder.hint",
+  "version": "1.0.0",
+  "kind": "ui",
+  "category": "ui",
+  "publisher": "windrop project"
+}

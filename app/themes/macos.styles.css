@@ -1,0 +1,346 @@
+/* .windroptheme v3 styles.css for "macOS Glass" (macos.windroptheme), the WebView2
+   counterpart of macos.styles.xaml: frosted glass cards, capsule buttons with
+   a top sheen, the green pill switch, pill tabs, a recessed segmented control
+   and NSMenu-style menus. Sandbox rules: only .nd-* classes, :root and --nd-*
+   tokens; no imports and no external resources. */
+
+/* ------------------------------------------------------------------ glass cards */
+
+.nd-card {
+  background: var(--nd-card);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-card-radius, 12px);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 var(--nd-glass-highlight, transparent),
+    0 1px 3px rgba(0, 0, 0, calc(0.06 * var(--nd-shadow-scale, 1))),
+    0 4px 14px rgba(0, 0, 0, calc(0.05 * var(--nd-shadow-scale, 1)));
+}
+
+.nd-grid-tile,
+.nd-plugin-bar,
+.nd-drop-well {
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-radius: var(--nd-card-radius, 12px);
+}
+
+.nd-grid-tile {
+  box-shadow: inset 0 1px 0 var(--nd-glass-highlight, transparent);
+}
+
+.nd-radar {
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-card-radius, 12px);
+  box-shadow: inset 0 1px 0 var(--nd-glass-highlight, transparent);
+}
+
+.nd-dialog {
+  border-radius: var(--nd-dialog-radius, 16px);
+}
+
+.nd-dialog-footer {
+  background: transparent;
+  border-top-color: var(--nd-border);
+}
+
+/* ------------------------------------------------------------------ title bar */
+
+:root[data-titlebar="macos"] .nd-titlebar {
+  height: 38px;
+}
+
+.nd-btn-title {
+  border-radius: 7px;
+}
+
+.nd-btn-title:hover {
+  background: var(--nd-card-hover);
+}
+
+/* ------------------------------------------------------------------ capsule buttons */
+
+.nd-btn,
+.nd-btn-primary {
+  min-height: 28px;
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: var(--nd-button-radius, 14px);
+}
+
+.nd-btn {
+  color: var(--nd-text);
+  background: var(--nd-dialog-surface);
+  border: 1px solid var(--nd-border-strong);
+  box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, calc(0.08 * var(--nd-shadow-scale, 1)));
+}
+
+.nd-btn:hover {
+  background: var(--nd-card-hover);
+}
+
+.nd-btn:active {
+  opacity: 0.82;
+}
+
+.nd-btn:disabled,
+.nd-btn[aria-disabled="true"] {
+  opacity: 0.42;
+}
+
+.nd-btn:focus-visible,
+.nd-btn-primary:focus-visible {
+  outline: 2px solid var(--nd-accent);
+  outline-offset: 2px;
+}
+
+.nd-btn-primary {
+  padding: 5px 14px;
+  color: var(--nd-on-accent);
+  background: var(--nd-accent);
+  border: 0;
+  font-weight: 600;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, calc(0.12 * var(--nd-shadow-scale, 1))),
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+
+/* The top glass sheen: white fading out by 55 %, 22 % strong, 34 % on hover. */
+.nd-btn-primary::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 55%);
+  opacity: 0.22;
+}
+
+.nd-btn-primary:hover::after {
+  opacity: 0.34;
+}
+
+.nd-btn-primary:active {
+  opacity: 0.84;
+}
+
+/* ------------------------------------------------------------------ macOS switch: 40 x 22 green pill, 18 px white knob */
+
+.nd-toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  border: 0.5px solid var(--nd-border);
+  background: var(--nd-border-strong);
+  transition: background-color 160ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.nd-toggle::before,
+.nd-toggle:hover::before {
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  background: #FFFFFF;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.25),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  transition: transform 160ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.nd-toggle:is(:checked, .is-checked, [aria-checked="true"]) {
+  background: var(--nd-success);
+  border-color: transparent;
+}
+
+.nd-toggle:is(:checked, .is-checked, [aria-checked="true"])::before,
+.nd-toggle:is(:checked, .is-checked, [aria-checked="true"]):hover::before {
+  background: #FFFFFF;
+  transform: translateX(18px);
+}
+
+.nd-toggle:focus-visible {
+  box-shadow: 0 0 0 3px var(--nd-accent-subtle), 0 0 0 1.5px var(--nd-accent);
+}
+
+/* ------------------------------------------------------------------ pill tabs */
+
+.nd-pivot-bar {
+  gap: 6px;
+  align-items: center;
+}
+
+.nd-pivot {
+  margin: 6px 0;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.nd-pivot:hover {
+  color: var(--nd-text);
+  background: var(--nd-card);
+}
+
+.nd-pivot:is(.is-checked, [aria-selected="true"], [aria-checked="true"]) {
+  color: var(--nd-accent);
+  background: var(--nd-accent-subtle);
+  font-weight: 600;
+}
+
+.nd-pivot:focus-visible {
+  box-shadow: 0 0 0 2px var(--nd-accent);
+}
+
+/* ------------------------------------------------------------------ segmented control: recessed track, raised selection */
+
+.nd-segment-box {
+  padding: 2px;
+  background: var(--nd-border);
+  border: 0.5px solid var(--nd-border);
+  border-radius: 9px;
+}
+
+.nd-segment {
+  padding: 4px 9px;
+  border-radius: var(--nd-segment-radius, 7px);
+}
+
+.nd-segment:is(.is-checked, [aria-checked="true"], [aria-selected="true"]) {
+  color: var(--nd-text);
+  background: var(--nd-dialog-surface);
+  font-weight: 600;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, calc(0.12 * var(--nd-shadow-scale, 1))),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+/* ------------------------------------------------------------------ mode cards */
+
+.nd-mode-card {
+  border-radius: var(--nd-card-radius, 12px);
+  background: var(--nd-card);
+}
+
+.nd-mode-card:is(.is-checked, [aria-checked="true"]) {
+  border-color: var(--nd-accent);
+  background: var(--nd-accent-subtle);
+}
+
+/* ------------------------------------------------------------------ inputs */
+
+.nd-input,
+.nd-textarea {
+  background: var(--nd-dialog-surface);
+  border: 1px solid var(--nd-border-strong);
+  border-radius: var(--nd-input-radius, 8px);
+}
+
+.nd-input:focus,
+.nd-textarea:focus {
+  border-color: var(--nd-accent);
+  box-shadow: 0 0 0 3px var(--nd-accent-subtle);
+}
+
+.nd-select {
+  background-color: var(--nd-dialog-surface);
+  border-radius: var(--nd-input-radius, 8px);
+  box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, calc(0.08 * var(--nd-shadow-scale, 1)));
+}
+
+/* ------------------------------------------------------------------ NSMenu */
+
+.nd-context-menu,
+.nd-popup {
+  padding: 5px;
+  background: var(--nd-dialog-surface);
+  border: 1px solid var(--nd-border-strong);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, calc(0.18 * var(--nd-shadow-scale, 1))),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06);
+}
+
+.nd-menu-item {
+  min-height: 24px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border: 0;
+  border-radius: 6px;
+}
+
+.nd-menu-item:is(:hover, :focus-visible, .is-highlighted) {
+  color: var(--nd-on-accent);
+  background: var(--nd-accent);
+}
+
+.nd-menu-item:is(:hover, :focus-visible, .is-highlighted) :is(.nd-icon, .nd-menu-icon, .nd-menu-check) {
+  color: var(--nd-on-accent);
+}
+
+.nd-menu-item.is-danger:is(:hover, :focus-visible, .is-highlighted) {
+  color: var(--nd-on-accent);
+  background: var(--nd-error);
+}
+
+.nd-menu-item:is(.is-selected, [aria-selected="true"]):not(:hover) {
+  background: transparent;
+}
+
+.nd-menu-sep {
+  margin: 4px 10px;
+}
+
+/* ------------------------------------------------------------------ request bubble */
+
+.nd-ask-bubble {
+  background: var(--nd-dialog-surface);
+  border: 1px solid var(--nd-border-strong);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 var(--nd-glass-highlight, transparent),
+    0 6px 20px rgba(0, 0, 0, calc(0.16 * var(--nd-shadow-scale, 1)));
+}
+
+/* ------------------------------------------------------------------ traffic lights */
+
+.nd-mac-dot {
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 0.75px rgba(0, 0, 0, 0.14);
+}
+
+.nd-mac-dot.is-close { background: #FF5F57; }
+.nd-mac-dot.is-min { background: #FEBC2E; }
+.nd-mac-dot.is-max { background: #28C840; }
+
+.nd-mac-dot::after {
+  color: rgba(0, 0, 0, 0.72);
+}
+
+/* ------------------------------------------------------------------ list rows & swatches */
+
+.nd-list-row {
+  border-radius: 8px;
+}
+
+.nd-list-row:is(.is-selected, [aria-selected="true"]) {
+  color: var(--nd-on-accent);
+  background: var(--nd-accent);
+}
+
+.nd-list-row:is(.is-selected, [aria-selected="true"]) :is(.nd-list-sub, .nd-list-trail) {
+  color: var(--nd-on-accent);
+  opacity: 0.85;
+}
+
+.nd-swatch::after {
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.nd-radar-hub {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 6px 18px rgba(0, 0, 0, calc(0.2 * var(--nd-shadow-scale, 1)));
+}

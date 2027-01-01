@@ -1,0 +1,45 @@
+{
+  "api": 1,
+  "id": "windrop-iwmradio",
+  "name": "Intel Wireless-AC 8265 / 9560 / 9260 (iwmradio)",
+  "version": "1.0.0",
+  "author": "LLuptak",
+  "exe": "windrop-radio-iwm.exe",
+  "stop": "quit-check-exit",
+  "grammar": "npp-v1",
+  "capabilities": {
+    "concurrentWifi": false,
+    "highThroughput": false,
+    "structuredEvents": false,
+    "passiveChannelFallback": true
+  },
+  "adapters": [
+    {
+      "bus": "pcie",
+      "vendorId": "8086",
+      "deviceId": "A370",
+      "vendorName": "Intel",
+      "familyName": "Wireless-AC 9560 (9000, experimental)",
+      "vendorProviderPatterns": ["Intel", "Killer", "Rivet Networks"],
+      "minBarBytes": "0x2000"
+    },
+    {
+      "bus": "pcie",
+      "vendorId": "8086",
+      "deviceId": "2526",
+      "vendorName": "Intel",
+      "familyName": "Wireless-AC 9260 (9000, experimental)",
+      "vendorProviderPatterns": ["Intel", "Killer", "Rivet Networks"],
+      "minBarBytes": "0x2000"
+    },
+    {
+      "bus": "pcie",
+      "vendorId": "8086",
+      "deviceId": "24FD",
+      "vendorName": "Intel",
+      "familyName": "Wireless-AC 8265 (8000, experimental)",
+      "vendorProviderPatterns": ["Intel", "Killer", "Rivet Networks"],
+      "minBarBytes": "0x2000"
+    }
+  ]
+}

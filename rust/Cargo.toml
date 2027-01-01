@@ -1,0 +1,102 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/windrop-engine",
+    "crates/windrop-flclash-shim",
+    "crates/windrop-gpui",
+    "crates/windrop-mcp",
+    "crates/windrop-api",
+    "crates/windrop-sdk",
+    "crates/windrop-mta",
+    "crates/windrop-mtav1",
+    "crates/windrop-xiaomi",
+    "crates/windrop-huaweishare",
+    "crates/windrop-quickshare",
+    "crates/windrop-localsend",
+    "crates/windrop-transfer",
+    "crates/windrop-contracts",
+    "crates/windrop-plugin-sdk",
+    "crates/windrop-flclash-link",
+    "crates/windrop-service",
+    "crates/windrop-core",
+    "crates/windrop-cli",
+    "crates/windrop-airdrop",
+    "crates/windrop-appleid-tpm",
+    "crates/windrop-media",
+    "crates/windrop-win-platform",
+    "crates/windrop-win-shell",
+    "crates/windrop-desktop",
+    "crates/windrop-plugin-host",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
+# Keep the default panic = "unwind" for std::panic::catch_unwind in windrop-service/src/card.rs.
+
+[workspace.dependencies]
+base64 = "0.22"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+hex = "0.4"
+p256 = { version = "0.13", features = ["ecdsa", "pkcs8"] }
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls-native-roots",
+    "http2",
+    "charset",
+    "cookies",
+    "system-proxy",
+    "gzip",
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tempfile = "3.14"
+thiserror = "2.0"
+tokio = { version = "1.43", features = [
+    "fs", "io-util", "macros", "net", "process", "rt", "rt-multi-thread", "signal", "sync", "time",
+] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+windows-service = "0.7"
+windows-sys = { version = "0.59", features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+windrop-contracts = { path = "crates/windrop-contracts" }
+windrop-plugin-sdk = { path = "crates/windrop-plugin-sdk" }
+windrop-core = { path = "crates/windrop-core" }
+windrop-transfer = { path = "crates/windrop-transfer" }
+windrop-media = { path = "crates/windrop-media" }
+windrop-win-platform = { path = "crates/windrop-win-platform" }
+windrop-win-shell = { path = "crates/windrop-win-shell" }
+# zip's aggregate "deflate" also enables Zopfli. Use the workspace flate2 backend instead.
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[profile.release.package.tauri-runtime]
+opt-level = 2
+[profile.release.package.tauri-runtime-wry]
+opt-level = 2

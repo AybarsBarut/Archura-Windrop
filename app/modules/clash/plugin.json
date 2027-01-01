@@ -1,0 +1,15 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.clash",
+  "module": "clash",
+  "name": "@store.item.clash",
+  "description": "@store.item.clash.hint",
+  "version": "1.0.0",
+  "kind": "integration",
+  "category": "integration",
+  "files": [
+    "windrop-flclash-link.*"
+  ],
+  "publisher": "windrop project"
+}

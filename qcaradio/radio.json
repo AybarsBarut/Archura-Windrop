@@ -1,0 +1,50 @@
+{
+  "api": 1,
+  "id": "windrop-qcaradio",
+  "name": "Qualcomm WCN7850 / FastConnect 7800 (qcaradio)",
+  "version": "2.9.5",
+  "author": "windrop",
+  "exe": "windrop-radio-qca.exe",
+  "stop": "quit-check-exit",
+  "grammar": "mediatek",
+  "capabilities": {
+    "concurrentWifi": true,
+    "stationOn24GHz": true,
+    "dataPlaneAccel": true,
+    "stationWifi6": true,
+    "highThroughput": false,
+    "structuredEvents": false
+  },
+  "adapters": [
+    {
+      "bus": "pcie",
+      "vendorId": "17CB",
+      "deviceId": "1107",
+      "vendorName": "Qualcomm",
+      "familyName": "WCN7850 (FastConnect 7800)",
+      "vendorProviderPatterns": ["Qualcomm"],
+      "minBarBytes": "0x200000",
+      "subsystemPattern": "VEN_17CB&DEV_1107&SUBSYS_E0F7105B(?=&|\\\\|$)"
+    },
+    {
+      "bus": "pcie",
+      "vendorId": "17CB",
+      "deviceId": "1107",
+      "vendorName": "Qualcomm",
+      "familyName": "WCN7850 (FastConnect 7800)",
+      "vendorProviderPatterns": ["Qualcomm"],
+      "minBarBytes": "0x200000",
+      "subsystemPattern": "VEN_17CB&DEV_1107&SUBSYS_80001EAC(?=&|\\\\|$)"
+    },
+    {
+      "bus": "pcie",
+      "vendorId": "17CB",
+      "deviceId": "1107",
+      "vendorName": "Qualcomm",
+      "familyName": "WCN7850 (FastConnect 7800)",
+      "vendorProviderPatterns": ["Qualcomm"],
+      "minBarBytes": "0x200000",
+      "subsystemPattern": "VEN_17CB&DEV_1107&SUBSYS_E0E617AA(?=&|\\\\|$)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.huaweishare",
+  "module": "huaweishare",
+  "name": "@store.item.huaweishare",
+  "description": "@store.item.huaweishare.hint",
+  "version": "1.0.0",
+  "kind": "transport",
+  "category": "protocol",
+  "files": [
+    "windrop-huaweishare.exe"
+  ],
+  "publisher": "windrop project"
+}

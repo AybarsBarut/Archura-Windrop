@@ -1,0 +1,15 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.mtav1",
+  "module": "mtav1",
+  "name": "@store.item.mtav1",
+  "description": "@store.item.mtav1.hint",
+  "version": "1.0.0",
+  "kind": "transport",
+  "category": "protocol",
+  "requires": [
+    "bluetooth-le"
+  ],
+  "publisher": "windrop project"
+}

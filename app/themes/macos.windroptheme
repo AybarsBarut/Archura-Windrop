@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "id": "macos",
+  "order": 80,
+  "kind": "theme",
+  "name": {
+    "zh": "仿 macOS · Glass",
+    "en": "macOS Glass"
+  },
+  "description": {
+    "zh": "毛玻璃质感、红黄绿三键标题栏、胶囊按钮与 Apple 风格开关和菜单",
+    "en": "Frosted glass look, traffic-light title bars, capsule buttons and macOS menus"
+  },
+  "author": "windrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "colourful": true,
+  "brandMark": "airdrop",
+  "shadowScale": 1.05,
+  "dialogAccentBar": false,
+  "chrome": {
+    "titleBar": "macos",
+    "backdrop": "acrylic",
+    "corners": "round"
+  },
+  "geometry": {
+    "cardRadius": 12,
+    "dialogRadius": 16,
+    "popupRadius": 12,
+    "buttonRadius": 14,
+    "inputRadius": 8,
+    "segmentRadius": 7,
+    "menuItemRadius": 6,
+    "buttonBorderThickness": 1
+  },
+  "accent": {
+    "light": "#007AFF",
+    "dark": "#0A84FF",
+    "lightOn": "#FFFFFF",
+    "darkOn": "#FFFFFF"
+  },
+  "swatch": {
+    "type": "linear",
+    "start": [0, 0],
+    "end": [1, 1],
+    "stops": [
+      { "color": "#5AC8FA", "offset": 0.0 },
+      { "color": "#007AFF", "offset": 0.55 },
+      { "color": "#5856D6", "offset": 1.0 }
+    ]
+  },
+  "light": {
+    "Window": "#EEF2F8",
+    "Mica": "#E8EEF2F8",
+    "MicaSolid": "#F5F7FB",
+    "MicaAlt": "#F2F5FA",
+    "Card": "#CCFFFFFF",
+    "CardHover": "#F2FFFFFF",
+    "DialogSurface": "#FAFBFD",
+    "RadarBg": {
+      "type": "radial",
+      "center": [0.5, 0.45],
+      "from": "#FAFFFFFF",
+      "to": "#DAE6F4FF"
+    },
+    "Border": "#1A000000",
+    "BorderStrong": "#2A000000",
+    "GlassHighlight": "#CCFFFFFF",
+    "Text": "#1D1D1F",
+    "Text2": "#515154",
+    "Text3": "#86868B",
+    "Success": "#28CD41",
+    "SuccessBg": "#E4F8E8",
+    "Warn": "#C97A00",
+    "WarnBg": "#FFF3D6",
+    "Error": "#FF3B30",
+    "ErrorBg": "#FFEBEA",
+    "Sending": "#007AFF",
+    "Asking": "#FF9500",
+    "AskingBg": "#FFF3DC",
+    "AskDisc": "#FFCC00",
+    "SendDisc": "#E3F0FF",
+    "TrayOpenItemBg": "#E6FFFFFF"
+  },
+  "dark": {
+    "Window": "#1C1C1E",
+    "Mica": "#E61C1C1E",
+    "MicaSolid": "#242426",
+    "MicaAlt": "#2C2C2E",
+    "Card": "#24FFFFFF",
+    "CardHover": "#33FFFFFF",
+    "DialogSurface": "#262629",
+    "RadarBg": {
+      "type": "radial",
+      "center": [0.5, 0.45],
+      "from": "#243A6EA8",
+      "to": "#141C1C1E"
+    },
+    "Border": "#20FFFFFF",
+    "BorderStrong": "#33FFFFFF",
+    "GlassHighlight": "#38FFFFFF",
+    "Text": "#F5F5F7",
+    "Text2": "#AEAEB2",
+    "Text3": "#8E8E93",
+    "Success": "#30D158",
+    "SuccessBg": "#2830D158",
+    "Warn": "#FF9F0A",
+    "WarnBg": "#28FF9F0A",
+    "Error": "#FF453A",
+    "ErrorBg": "#28FF453A",
+    "Sending": "#0A84FF",
+    "Asking": "#FF9F0A",
+    "AskingBg": "#28FF9F0A",
+    "AskDisc": "#38FF9F0A",
+    "SendDisc": "#2A0A84FF",
+    "TrayOpenItemBg": "#22FFFFFF"
+  },
+  "relayPalette": ["#007AFF", "#34C759", "#FF9500", "#AF52DE"]
+}

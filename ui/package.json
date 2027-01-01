@@ -1,0 +1,20 @@
+{
+  "name": "windrop-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "windrop WebView2 frontend (Vite + TypeScript, Tauri v2 IPC)",
+  "license": "GPL-2.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}

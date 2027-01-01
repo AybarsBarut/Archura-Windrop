@@ -1,0 +1,1 @@
+本百科由仓库的 [docs/wiki](https://github.com/AybarsBarut/Archura-Windrop/tree/main/docs/wiki) 自动同步，想改内容请在那里提交 PR。 / This wiki is synced from [docs/wiki](https://github.com/AybarsBarut/Archura-Windrop/tree/main/docs/wiki); to change it, open a PR there.

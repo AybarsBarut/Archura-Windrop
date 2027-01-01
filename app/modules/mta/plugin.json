@@ -1,0 +1,15 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.mta",
+  "module": "mta",
+  "name": "@store.item.mta",
+  "description": "@store.item.mta.hint",
+  "version": "1.0.0",
+  "kind": "transport",
+  "category": "protocol",
+  "requires": [
+    "bluetooth-le"
+  ],
+  "publisher": "windrop project"
+}

@@ -1,0 +1,14 @@
+{
+  "productName": "Archura Windrop",
+  "version": "2.0.0",
+  "identifier": "com.windrop.desktop",
+  "build": { "frontendDist": "../../../ui/dist", "beforeBuildCommand": "npm --prefix ../../../ui run build" },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost",
+      "capabilities": [{ "identifier": "desktop-events", "windows": ["*"], "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-start-dragging", "core:window:allow-toggle-maximize"] }]
+    }
+  },
+  "bundle": { "active": false, "icon": ["../../../app/assets/windrop.ico"] }
+}

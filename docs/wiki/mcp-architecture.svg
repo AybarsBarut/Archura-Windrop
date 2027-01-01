@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">windrop · AI Assistant (MCP) Architecture</title>
+  <desc id="desc">Local MCP bridge connecting AI coding assistants to windrop over stdio and Windows named pipes, turning static troubleshooting docs into a three-stage closed loop: read-only observation and diagnosis, guarded A/B radio and buffer experiments, and automatic rollback with structured feedback reports.</desc>
+  <defs>
+    <linearGradient id="brand" x2="1" y2="1"><stop stop-color="#aaa5ff"/><stop offset="1" stop-color="#6554e9"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#25314d"/></pattern>
+    <marker id="m-teal" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#59decb" stroke-width="1.5"/></marker>
+    <marker id="m-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#b7adff" stroke-width="1.5"/></marker>
+    <marker id="m-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#ffcb89" stroke-width="1.5"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#f4f6ff;font-size:18px;font-weight:500}
+      .brand{font-size:32px;font-weight:700;letter-spacing:-0.8px}
+      .title{font-size:24px;font-weight:650}
+      .card-title{font-size:21px;font-weight:700}
+      .body{font-size:16px;fill:#c4d0e5}
+      .small{font-size:14.5px;fill:#9eb0cf}
+      .mono{font:14.5px Consolas,"Liberation Mono",monospace;fill:#e6eeff;font-weight:600}
+      .pill{font-size:14px;font-weight:650}
+      .teal{fill:#70ebd5}
+      .purple{fill:#c3baff}
+      .amber{fill:#ffcb89}
+      .arrow-t{fill:none;stroke:#59decb;stroke-width:2.4;stroke-linecap:round;marker-end:url(#m-teal)}
+      .arrow-tb{fill:none;stroke:#59decb;stroke-width:2.4;stroke-linecap:round;marker-start:url(#m-teal);marker-end:url(#m-teal)}
+      .arrow-p{fill:none;stroke:#b7adff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 6;marker-end:url(#m-purple)}
+      .arrow-a{fill:none;stroke:#ffcb89;stroke-width:2.4;stroke-linecap:round;marker-end:url(#m-amber)}
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="760" rx="24" fill="#0d1527"/>
+  <rect x="0" y="0" width="1200" height="760" rx="24" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <g transform="translate(36 22)">
+    <rect x="0" y="0" width="48" height="48" rx="14" fill="url(#brand)"/>
+    <path fill="#fff" d="M10 20L11 10Q11 7 14 9L19 15Q24 13 29 15L35 9Q37 8 37 11L38 20C44 33 33 40 24 40S4 33 10 20Z"/>
+    <circle cx="18.5" cy="26.5" r="1.7" fill="#312768"/><circle cx="29.5" cy="26.5" r="1.7" fill="#312768"/>
+  </g>
+  <text x="98" y="56" class="brand">windrop</text>
+  <path stroke="#374763" stroke-width="1.5" d="M258 31V60"/>
+  <text x="278" y="55" class="title">AI Assistant · MCP Architecture</text>
+
+  <!-- Legend -->
+  <path class="arrow-t" d="M726 47h34"/><text x="770" y="52" class="small">Read / Observe</text>
+  <path class="arrow-p" d="M894 47h34"/><text x="938" y="52" class="small">Guarded Write</text>
+  <path class="arrow-a" d="M1054 47h34"/><text x="1098" y="52" class="small">Rollback</text>
+
+  <!-- Row 1: Client <-> Local MCP Bridge -->
+  <rect x="36" y="92" width="454" height="92" rx="16" fill="#252445" stroke="#655ba3" stroke-width="1.4"/>
+  <text x="60" y="128" class="card-title">AI Client / Coding Agent</text>
+  <text x="60" y="156" class="body">Codex · Claude Code · Cursor · Antigravity</text>
+  <text x="60" y="175" class="small">"My iPhone can't see my PC — diagnose &amp; tune"</text>
+
+  <path class="arrow-tb" d="M498 138h104"/>
+  <text x="550" y="126" class="mono teal" text-anchor="middle">MCP · stdio</text>
+  <text x="550" y="158" class="small" text-anchor="middle">22 tools</text>
+
+  <rect x="610" y="92" width="554" height="92" rx="16" fill="#162b3d" stroke="#3c7399" stroke-width="1.4"/>
+  <text x="634" y="128" class="card-title">Local MCP Bridge</text>
+  <text x="1140" y="126" class="mono teal" text-anchor="end">windrop-mcp.exe</text>
+  <text x="634" y="156" class="body">Windows Named Pipe · Bundled Offline Wiki</text>
+  <text x="634" y="175" class="small">Privacy boundary: paths, filenames, SSIDs &amp; keys stay on-device</text>
+
+  <!-- Access Guardrail Strip -->
+  <rect x="36" y="204" width="1128" height="50" rx="12" fill="#151d33" stroke="#314161" stroke-width="1.2"/>
+  <text x="56" y="235" class="pill" fill="#f4f6ff">PERMISSION GATES</text>
+  <rect x="224" y="215" width="194" height="28" rx="8" fill="#122c34" stroke="#33746f"/>
+  <text x="321" y="234" class="pill teal" text-anchor="middle">Read-only by default</text>
+  <rect x="434" y="215" width="302" height="28" rx="8" fill="#211f3b" stroke="#655ba3"/>
+  <text x="585" y="234" class="pill purple" text-anchor="middle">Write grant: 30m / 1h / Session / Always</text>
+  <rect x="752" y="215" width="242" height="28" rx="8" fill="#2a2630" stroke="#7b604b"/>
+  <text x="873" y="234" class="pill amber" text-anchor="middle">Tuning: Separate opt-in</text>
+  <text x="1144" y="234" class="small" text-anchor="end">32-op audit log</text>
+
+  <!-- Vertical connectors into 3-stage loop -->
+  <path class="arrow-t" d="M212 254v28"/>
+  <path class="arrow-p" d="M600 254v28"/>
+  <path class="arrow-a" d="M988 254v28"/>
+
+  <!-- Stage 1: Observe & Diagnose -->
+  <rect x="36" y="288" width="352" height="292" rx="18" fill="#122c34" stroke="#33746f" stroke-width="1.5"/>
+  <text x="58" y="324" class="card-title teal">01 · Observe &amp; Diagnose</text>
+  <text x="58" y="348" class="small">Read-only · Zero risk · Structured context</text>
+  <path stroke="#295257" d="M58 362H366"/>
+
+  <text x="58" y="390" class="mono">overview · diagnose</text>
+  <text x="58" y="410" class="small">Card, driver, radio, service &amp; transfer stages</text>
+
+  <text x="58" y="442" class="mono">wiki_search · workflow</text>
+  <text x="58" y="462" class="small">Offline Wiki (windrop://wiki/*) &amp; repo skills</text>
+
+  <text x="58" y="494" class="mono">log_query · history_query</text>
+  <text x="58" y="514" class="small">60-min ring buffer (8,192 events) &amp; transfers</text>
+
+  <text x="58" y="546" class="mono">buffer_status</text>
+  <text x="58" y="566" class="small">Live socket sizes, defaults &amp; safe bounds</text>
+
+  <!-- Stage 1 -> 2 arrow -->
+  <path class="arrow-p" d="M392 434h26"/>
+
+  <!-- Stage 2: Experiment & Tune -->
+  <rect x="424" y="288" width="352" height="292" rx="18" fill="#211f3b" stroke="#655ba3" stroke-width="1.5"/>
+  <text x="446" y="324" class="card-title purple">02 · Experiment &amp; Tune</text>
+  <text x="446" y="348" class="small">Guarded write · Controlled A/B verification</text>
+  <path stroke="#463e75" d="M446 362H754"/>
+
+  <text x="446" y="390" class="mono">repair_discovery</text>
+  <text x="446" y="410" class="small">Trigger service-level radio wake &amp; recovery</text>
+
+  <text x="446" y="442" class="mono">channel_trial · trial_start</text>
+  <text x="446" y="462" class="small">Fixed ch (0/6/44/149) &amp; radio feature trials</text>
+
+  <text x="446" y="494" class="mono">buffer_trial</text>
+  <text x="446" y="514" class="small">1 KiB buffer &amp; lane tuning across 7 protocols</text>
+
+  <text x="446" y="546" class="mono">test_begin · test_results · compare_runs</text>
+  <text x="446" y="566" class="small">Baseline vs. trial median MiB/s benchmarks</text>
+
+  <!-- Stage 2 -> 3 arrow -->
+  <path class="arrow-a" d="M780 434h26"/>
+
+  <!-- Stage 3: Guardrail & Feedback -->
+  <rect x="812" y="288" width="352" height="292" rx="18" fill="#2a2630" stroke="#7b604b" stroke-width="1.5"/>
+  <text x="834" y="324" class="card-title amber">03 · Guardrail &amp; Feedback</text>
+  <text x="834" y="348" class="small">Auto-restore · Signed profiles · Clean reports</text>
+  <path stroke="#57473f" d="M834 362H1142"/>
+
+  <text x="834" y="390" class="mono">undo · trial_stop</text>
+  <text x="834" y="410" class="small">Instant rollback + 120s auto-restore safety</text>
+
+  <text x="834" y="442" class="mono">profile_export</text>
+  <text x="834" y="462" class="small">SHA-256 verified .nekotune export / import</text>
+
+  <text x="834" y="494" class="mono">prepare_feedback · save_report</text>
+  <text x="834" y="514" class="small">Redacted Markdown report for Issue / support</text>
+
+  <text x="834" y="546" class="mono">audit · pr_reference</text>
+  <text x="834" y="566" class="small">Write history &amp; regression PR attribution</text>
+
+  <!-- Vertical connectors down to Local Runtime Targets -->
+  <path class="arrow-tb" d="M212 584v34"/>
+  <path class="arrow-p" d="M600 584v34"/>
+  <path class="arrow-a" d="M988 584v34"/>
+
+  <!-- Row 3: Local Runtime Targets -->
+  <rect x="36" y="624" width="1128" height="106" rx="16" fill="#132433" stroke="#374763" stroke-width="1.4"/>
+
+  <text x="64" y="662" class="card-title">GPUI Desktop Client</text>
+  <text x="64" y="688" class="body">Live state · Access toggles</text>
+  <text x="64" y="710" class="small">Tuning profiles (.nekotune) · UI feedback</text>
+
+  <path stroke="#374763" stroke-width="1.4" d="M406 644V712"/>
+
+  <text x="434" y="662" class="card-title">WinDropService (SYSTEM)</text>
+  <text x="434" y="688" class="body">Intel · MediaTek · Realtek radios</text>
+  <text x="434" y="710" class="small">Channel trials · Watchdog · 120s auto-restore</text>
+
+  <path stroke="#374763" stroke-width="1.4" d="M794 644V712"/>
+
+  <text x="822" y="662" class="card-title">7 Protocol Engines</text>
+  <text x="822" y="688" class="body">AirDrop · Quick Share · LocalSend</text>
+  <text x="822" y="710" class="small">Xiaomi · OPPO · Huawei · Socket buffers</text>
+</svg>

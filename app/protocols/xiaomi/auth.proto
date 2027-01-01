@@ -1,0 +1,92 @@
+// Derived from HyperClix (MIT), copyright (c) 2026 linglitel.
+syntax = "proto2";
+
+package hyperclix.proto.auth;
+
+message KeyPoint {
+  optional uint64 kind = 1;
+  optional bytes data = 2;
+}
+
+message EncryptionSuite {
+  optional uint64 id = 1;
+  optional bytes nonce = 2;
+  optional uint64 capability = 3;
+  optional uint64 cipher = 4;
+  optional KeyPoint point = 5;
+}
+
+message Credential {
+  optional bytes certificate = 1;
+  optional bytes signature = 2;
+}
+
+message AuthFlag {
+  optional uint64 enabled = 1;
+}
+
+message PairClientNotify {
+  optional EncryptionSuite suite = 1;
+  optional AuthFlag flag2 = 2;
+  optional AuthFlag flag3 = 3;
+}
+
+message PairServerNotify {
+  optional EncryptionSuite suite = 1;
+  optional bytes encrypted_credential = 2;
+  optional AuthFlag flag3 = 3;
+  optional AuthFlag flag4 = 4;
+}
+
+message PairClientFinished {
+  optional bytes encrypted_credential = 1;
+  optional bytes encrypted_private_data = 2;
+}
+
+message PairServerFinished {
+  optional bytes encrypted_proof = 1;
+}
+
+message PairAuthMessage {
+  optional uint64 kind = 1;
+  optional PairClientNotify notify = 2;
+  optional PairServerNotify reply = 3;
+  optional PairClientFinished finished = 4;
+  optional PairServerFinished proof = 5;
+}
+
+message CertificateNotify {
+  optional EncryptionSuite suite = 1;
+  optional uint64 marker = 2;
+}
+
+message CertificateReply {
+  optional EncryptionSuite suite = 1;
+  optional bytes encrypted_signature = 2;
+  optional AuthFlag flag4 = 4;
+  optional AuthFlag flag5 = 5;
+}
+
+message CertificateFinished {
+  optional bytes encrypted_signature = 1;
+  optional bytes private_data = 2;
+}
+
+message CertificateProof {
+  optional bytes encrypted_proof = 1;
+}
+
+message CertificateAuthMessage {
+  optional uint64 kind = 1;
+  optional CertificateNotify notify = 2;
+  optional CertificateReply reply = 3;
+  optional CertificateFinished finished = 4;
+  optional CertificateProof proof = 5;
+}
+
+message AuthEnvelope {
+  optional uint64 family = 1;
+  optional uint64 subkind = 2;
+  optional PairAuthMessage pair = 6;
+  optional CertificateAuthMessage certificate = 7;
+}

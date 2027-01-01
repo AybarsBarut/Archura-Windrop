@@ -1,0 +1,291 @@
+{
+  "bindings": {
+    "PCI:0B48:7922": {
+      "backend": "mtkradio",
+      "family": "MT7922"
+    },
+    "PCI:10EC:8922": {
+      "backend": "rtw89radio",
+      "family": "RTL8922AE"
+    },
+    "PCI:10EC:892B": {
+      "backend": "rtw89radio",
+      "family": "RTL8922AE-VS"
+    },
+    "PCI:10EC:B852": {
+      "backend": "devourer",
+      "family": "Realtek RTL8852BE"
+    },
+    "PCI:10EC:B85B": {
+      "backend": "devourer",
+      "family": "Realtek RTL8852BE"
+    },
+    "PCI:10EC:C821": {
+      "backend": "devourer",
+      "family": "Realtek RTL8821CE (experimental)"
+    },
+    "PCI:10EC:C822": {
+      "backend": "devourer",
+      "family": "Realtek RTL8822CE (experimental)"
+    },
+    "PCI:10EC:C852": {
+      "backend": "devourer",
+      "family": "Realtek RTL8852CE"
+    },
+    "PCI:14C3:0608": {
+      "backend": "mtkradio",
+      "family": "MT7921 (RZ608)"
+    },
+    "PCI:14C3:0616": {
+      "backend": "mtkradio",
+      "family": "MT7922 (RZ616)"
+    },
+    "PCI:14C3:0717": {
+      "backend": "mtradio",
+      "family": "MT7925 (RZ717)"
+    },
+    "PCI:14C3:0738": {
+      "backend": "mtradio",
+      "family": "MT7927 (RZ738, experimental)"
+    },
+    "PCI:14C3:6639": {
+      "backend": "mtradio",
+      "family": "MT7927 (experimental)"
+    },
+    "PCI:14C3:7902": {
+      "backend": "mtradio",
+      "family": "MT7902"
+    },
+    "PCI:14C3:7920": {
+      "backend": "mtkradio",
+      "family": "MT7920"
+    },
+    "PCI:14C3:7922": {
+      "backend": "mtkradio",
+      "family": "MT7922"
+    },
+    "PCI:14C3:7925": {
+      "backend": "mtradio",
+      "family": "MT7925"
+    },
+    "PCI:14C3:7927": {
+      "backend": "mtradio",
+      "family": "MT7927 (experimental)"
+    },
+    "PCI:14C3:7961": {
+      "backend": "mtkradio",
+      "family": "MT7921"
+    },
+    "PCI:17CB:1107": {
+      "backend": "qcaradio",
+      "family": "WCN7850 (FastConnect 7800)",
+      "verifiedBoards": {
+        "80001EAC": "WCN7850 (FastConnect 7800)",
+        "E0E617AA": "WCN7850 (FastConnect 7800)",
+        "E0F7105B": "WCN7850 (FastConnect 7800)"
+      }
+    },
+    "PCI:8086:02F0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:06F0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:24FD": {
+      "backend": "iwmradio",
+      "family": "Wireless-AC 8265 (8000, experimental)"
+    },
+    "PCI:8086:2526": {
+      "backend": "iwmradio",
+      "family": "Wireless-AC 9260 (9000, experimental)"
+    },
+    "PCI:8086:2723": {
+      "backend": "iwxradio",
+      "family": "AX200"
+    },
+    "PCI:8086:2725": {
+      "backend": "iwxradio",
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:272B": {
+      "backend": "iwxradio",
+      "family": "BE200 (experimental)"
+    },
+    "PCI:8086:34F0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:3DF0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:43F0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:4DF0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:51F0": {
+      "backend": "iwxradio",
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:51F1": {
+      "backend": "iwxradio",
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:54F0": {
+      "backend": "iwxradio",
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:7740": {
+      "backend": "iwxradio",
+      "boards": {
+        "00E08086": "BE201 (FM)",
+        "00E48086": "BE201 (FM)",
+        "00E88086": "BE201 (FM)",
+        "00EC8086": "BE201 (FM)"
+      },
+      "family": "AX203 (Bz)"
+    },
+    "PCI:8086:7A70": {
+      "backend": "iwxradio",
+      "boards": {
+        "00748086": "AX201 (SoF/HR2)"
+      },
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:7AF0": {
+      "backend": "iwxradio",
+      "boards": {
+        "00748086": "AX201 (SoF/HR2)"
+      },
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:7E40": {
+      "backend": "iwxradio",
+      "family": "AX211 (Ma, experimental)"
+    },
+    "PCI:8086:7F70": {
+      "backend": "iwxradio",
+      "family": "AX210 / AX211 / AX411"
+    },
+    "PCI:8086:A0F0": {
+      "backend": "iwxradio",
+      "family": "AX201 / 9560 (Qu/QuZ)"
+    },
+    "PCI:8086:A370": {
+      "backend": "iwmradio",
+      "family": "Wireless-AC 9560 (9000, experimental)"
+    },
+    "PCI:8086:A840": {
+      "backend": "iwxradio",
+      "boards": {
+        "00908086": "AX211 (Bz/GF)",
+        "00948086": "AX211 (Bz/GF)",
+        "00988086": "AX211 (Bz/GF)",
+        "009C8086": "AX211 (Bz/GF)"
+      },
+      "family": "BE201 (experimental)"
+    },
+    "PCI:8086:E440": {
+      "backend": "iwxradio",
+      "boards": {
+        "00948086": "AX211 (Sc/GF)"
+      },
+      "family": "BE211 (Panther Lake WH, experimental)"
+    },
+    "USB:0BDA:B851": {
+      "backend": "devourer",
+      "family": "Realtek RTL8851BU (USB, experimental)",
+      "mi": "02"
+    },
+    "USB:0BDA:C811": {
+      "backend": "devourer",
+      "family": "Realtek RTL8811CU (USB, experimental)"
+    },
+    "USB:0BDA:C820": {
+      "backend": "devourer",
+      "family": "Realtek RTL8821CU (USB, experimental)",
+      "mi": "02"
+    },
+    "USB:0DB0:991D": {
+      "backend": "devourer",
+      "family": "MSI AXE5400 (RTL8852CU, experimental)"
+    },
+    "USB:2357:0150": {
+      "backend": "devourer",
+      "family": "TP-Link RTL8832CU (USB)"
+    },
+    "USB:A69C:88DE": {
+      "backend": "aicradio",
+      "family": "AIC8800DC (USB, experimental)"
+    }
+  },
+  "builds": {
+    "aicradio": "aic",
+    "devourer": "rtl",
+    "iwmradio": "iwm",
+    "iwxradio": "intel",
+    "mtkradio": "mtk",
+    "mtradio": "mt",
+    "qcaradio": "qca",
+    "rtw89radio": "rtw89"
+  },
+  "files": {
+    "PCI": "driver/regproxy/winawdl_regproxy.inf",
+    "USB": "driver/winusb/windrop_winusb.inf",
+    "common": [
+      "rust/crates/windrop-service/src/card_catalog.rs",
+      "rust/crates/windrop-service/src/card.rs",
+      "rust/crates/windrop-service/src/radio_backends.rs",
+      "app/service/CardCatalog.cs",
+      "rust/crates/windrop-core/src/firmware.rs",
+      "installer/install.ps1",
+      "installer/report.ps1",
+      "installer/restore.ps1",
+      "scripts/driver-settings.ps1"
+    ]
+  },
+  "routes": {
+    "PCI:10EC:B851": {
+      "issue": 624,
+      "level": "research",
+      "next": "Check upstream 8851BE chip and firmware before selecting a backend."
+    },
+    "PCI:8086:3165": {
+      "level": "LAN-only",
+      "next": "Keep Windows Wi-Fi. LAN sharing is not AWDL support."
+    },
+    "PCI:8086:4D40": {
+      "issue": 655,
+      "level": "research",
+      "next": "Obtain full SUBSYS and REV. Only 00948086 is the AX211 candidate in #655."
+    },
+    "PCI:8086:4D40:00948086": {
+      "backend": "iwxradio",
+      "issue": 655,
+      "level": "L2",
+      "next": "Compare #383 A840 GF, RF, firmware and upstream board match. No 4D40 hardware validation yet."
+    },
+    "PCI:8086:E340:03148086": {
+      "backend": "iwxradio",
+      "issue": 654,
+      "level": "L3",
+      "next": "BE213 experimental board; review PR #654. Not in the built-in catalog."
+    },
+    "USB:0B05:19AA": {
+      "issue": 574,
+      "level": "L4",
+      "next": "ASUS USB-AC58 draft. Needs a build and hardware verification."
+    },
+    "USB:A69C:8D81:02": {
+      "issue": 630,
+      "level": "L5",
+      "next": "AIC8800D80 MI_02: community RX observations; need over-air TX confirmation on a second device."
+    }
+  }
+}

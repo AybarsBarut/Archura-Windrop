@@ -1,0 +1,25 @@
+[package]
+name = "windrop-station-security"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+cbc-mac = { version = "0.1.1", default-features = false }
+ofb = { version = "0.6.1", default-features = false, features = ["zeroize"] }
+sm4 = { version = "0.5.1", default-features = false, features = ["zeroize"] }
+subtle = { version = "2.6", default-features = false }
+hkdf = { version = "0.12.4", default-features = false }
+p256 = { version = "0.13.2", default-features = false, features = ["arithmetic", "expose-field", "hash2curve"] }
+sha2 = { version = "0.10", default-features = false }
+zeroize = { version = "1", default-features = false }
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+lto = true
+codegen-units = 1

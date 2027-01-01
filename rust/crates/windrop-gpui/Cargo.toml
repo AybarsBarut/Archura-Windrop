@@ -1,0 +1,45 @@
+[package]
+name = "windrop-gpui"
+version.workspace = true
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+windrop-api = { path = "../windrop-api" }
+windrop-mcp = { path = "../windrop-mcp" }
+raw-window-handle = "0.6"
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = { version = "=0.3.0", default-features = false }
+windrop-core.workspace = true
+windrop-appleid-tpm = { path = "../windrop-appleid-tpm" }
+zeroize = "1"
+
+windrop-win-shell.workspace = true
+windrop-win-platform.workspace = true
+windrop-media.workspace = true
+serde_json.workspace = true
+unicode-segmentation = "1.14"
+sha2.workspace = true
+uuid.workspace = true
+tokio.workspace = true
+rfd = "0.15"
+reqwest.workspace = true
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+
+windrop-contracts.workspace = true
+windrop-transfer.workspace = true
+windows-sys = { workspace = true, features = ["Win32_System_Services", "Win32_System_Power", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_Input_Pointer", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+base64.workspace = true
+zip.workspace = true
+tempfile.workspace = true
+
+[build-dependencies]
+tauri-winres = "0.3.7"
+
+[dev-dependencies]
+windrop-sdk = { path = "../windrop-sdk" }
+windrop-localsend = {path="../windrop-localsend"}
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.61"
+features = ["Win32_Graphics_DirectWrite", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"]

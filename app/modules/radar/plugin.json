@@ -1,0 +1,12 @@
+{
+  "api": 3,
+  "builtin": true,
+  "id": "org.windrop.radar",
+  "module": "radar",
+  "name": "@store.item.view.radar",
+  "description": "@store.item.view.radar.hint",
+  "version": "1.0.0",
+  "kind": "ui",
+  "category": "ui",
+  "publisher": "windrop project"
+}

@@ -1,0 +1,25 @@
+[package]
+name = "windrop-transfer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+rand = "0.8"
+hex.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+unicode-normalization = "0.1"
+unicode-segmentation = "1.14"
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[[example]]
+name = "folder-drop"
+path = "../../../docs/plugins/folder-drop/main.rs"

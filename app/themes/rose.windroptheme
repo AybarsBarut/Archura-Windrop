@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "rose",
+  "order": 50,
+  "kind": "accent",
+  "name": {
+    "zh": "玫瑰 · Rose",
+    "en": "Rose"
+  },
+  "author": "windrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "accent": {
+    "light": "#BE123C",
+    "dark": "#FB7185",
+    "darkOn": "#2E050E"
+  },
+  "swatch": {
+    "light": "#BE123C",
+    "dark": "#FB7185"
+  }
+}

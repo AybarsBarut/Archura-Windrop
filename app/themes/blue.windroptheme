@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "blue",
+  "order": 20,
+  "kind": "accent",
+  "name": {
+    "zh": "海蓝 · Blue",
+    "en": "Blue"
+  },
+  "author": "windrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "accent": {
+    "light": "#0067C0",
+    "dark": "#4CC2FF",
+    "darkOn": "#001B2E"
+  },
+  "swatch": {
+    "light": "#0067C0",
+    "dark": "#4CC2FF"
+  }
+}

@@ -1,0 +1,46 @@
+name: Bug report / Sorun bildirimi
+description: Archura Windrop does not work or shows an error / Archura Windrop çalışmıyor veya hata veriyor
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please create the **diagnostic report** first: Start menu → **Archura Windrop - diagnostic report** (or tray → Diagnostic report). Two files appear on the Desktop; the report is on the clipboard.
+        Lütfen önce **tanılama raporunu** oluşturun: Başlat menüsü → **Archura Windrop - diagnostic report**.
+
+        SSIDs, MAC and private IP addresses, your user name and computer name are replaced by placeholders; please look it over before posting.
+        Full steps: [Diagnostic report (English)](https://github.com/AybarsBarut/Archura-Windrop/blob/main/docs/SUPPORT.md#reporting-a-problem-the-diagnostic-report) · [report.ps1](https://github.com/AybarsBarut/Archura-Windrop/blob/main/installer/report.ps1)
+  - type: input
+    id: version
+    attributes:
+      label: Archura Windrop version / Sürüm
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: card
+    attributes:
+      label: 网卡 / Wi-Fi card
+      options:
+        - AX200
+        - AX201
+        - AX210
+        - AX211 / AX411 / Killer 1690
+        - 9560 / 9462 / 9461
+        - 其他 / other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 做了什么、看到了什么提示、期望是什么 / What you did, what you saw, what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 诊断报告 / Diagnostic report
+      description: 粘贴 windrop-report-*.md 的内容（剪贴板里就有），并把 windrop-logs-*.txt 拖到下面作为附件 / Paste windrop-report-*.md (it is on the clipboard) and drag windrop-logs-*.txt below as an attachment
+    validations:
+      required: true

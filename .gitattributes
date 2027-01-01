@@ -1,0 +1,5 @@
+# The C# under app/ is the retired WPF client and service (see README, "当前架构").
+# It is not part of current installers, so leave it out of GitHub's language statistics.
+app/**/*.cs linguist-vendored
+app/**/*.xaml linguist-vendored
+*.nekoexp text eol=lf

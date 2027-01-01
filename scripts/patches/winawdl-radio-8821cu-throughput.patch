@@ -1,0 +1,215 @@
+diff --git a/radio/block_ack.h b/radio/block_ack.h
+index 02055db..a756e4a 100644
+--- a/radio/block_ack.h
++++ b/radio/block_ack.h
+@@ -171,7 +171,7 @@ inline std::vector<uint8_t> action_to(const Mac &peer, const Mac &own,
+ /* A radiotap header and the ADDBA response that accepts `request`: immediate
+  * block ack, no A-MSDU inside an aggregate. */
+ inline std::vector<uint8_t> response(const Request &request, const Mac &own,
+-                                     const Mac &bssid) {
++                                     const Mac &bssid, uint16_t status = 0) {
+   using namespace detail;
+   const uint16_t params =
+       static_cast<uint16_t>(kParamImmediate | (request.tid << kParamTidShift) |
+@@ -179,8 +179,8 @@ inline std::vector<uint8_t> response(const Request &request, const Mac &own,
+   const uint8_t body[] = {kCategoryBlockAck,
+                           kActionAddbaResponse,
+                           request.dialog_token,
+-                          0,
+-                          0, /* status: success */
++                          static_cast<uint8_t>(status),
++                          static_cast<uint8_t>(status >> 8),
+                           static_cast<uint8_t>(params),
+                           static_cast<uint8_t>(params >> 8),
+                           0,
+diff --git a/radio/outgoing_session.h b/radio/outgoing_session.h
+index fadacbd..838c658 100644
+--- a/radio/outgoing_session.h
++++ b/radio/outgoing_session.h
+@@ -25,6 +25,13 @@ public:
+   static constexpr unsigned kFramesBeforeAsking = 16;
+   static constexpr std::chrono::seconds kAskAgainAfter{1};
+   static constexpr unsigned kMostAsks = 3;
++  /* A peer that ends an open session may be asked again, but only this many
++   * times without a session staying open; keeps a DELBA/ADDBA exchange from
++   * turning into a request per burst of frames. */
++  static constexpr unsigned kMostRenewals = 3;
++  /* After the renewal allowance is used up, a quiet period without another
++   * peer-ended session restores it, so a later bulk transfer can aggregate. */
++  static constexpr std::chrono::seconds kRenewalQuietAfter{30};
+   static constexpr uint16_t kSequenceMask = 0x0FFF;
+ 
+   struct Ask {
+@@ -47,11 +54,23 @@ public:
+       _station = station;
+       _state = State::Idle;
+       _frames = _asks = 0;
++      _renewals = 0;
++      _renewal_at = Clock::time_point{};
++      _retry_after = Clock::time_point{};
+     }
+-    if (++_frames < kFramesBeforeAsking || _asks >= kMostAsks) return {};
++    if (_state == State::Idle && _renewals >= kMostRenewals &&
++        now - _renewal_at >= kRenewalQuietAfter) {
++      _renewals = 0;
++      _asks = 0;
++    }
++    _last_frame_at = now;
++    if (++_frames < kFramesBeforeAsking || _asks >= kMostAsks ||
++        now < _retry_after)
++      return {};
+     if (_state == State::Asked && now - _asked_at < kAskAgainAfter) return {};
+     _state = State::Asked;
+     _asked_at = now;
++    _retry_after = Clock::time_point{};
+     _asks++;
+     _all_asks++;
+     return Ask{station, ++_token, _next_sequence};
+@@ -104,8 +123,18 @@ public:
+ 
+   /* Ends the session without a word; the station may be asked again. */
+   void close() {
++    const bool was_open = _state == State::Open;
+     _state = State::Idle;
+     _frames = 0;
++    if (!was_open) return;
++    if (_renewals < kMostRenewals) {
++      _renewals++;
++      _asks = 0;
++      _retry_after = _last_frame_at + kAskAgainAfter;
++    } else {
++      _asks = kMostAsks;
++    }
++    _renewal_at = _last_frame_at;
+   }
+ 
+ private:
+@@ -113,8 +142,9 @@ private:
+ 
+   State _state = State::Idle;
+   Mac _station{};
+-  Clock::time_point _asked_at{};
+-  unsigned _frames = 0, _asks = 0;
++  Clock::time_point _asked_at{}, _last_frame_at{}, _retry_after{},
++      _renewal_at{};
++  unsigned _frames = 0, _asks = 0, _renewals = 0;
+   uint8_t _token = 0;
+   uint16_t _next_sequence = 0;
+   uint64_t _all_asks = 0, _numbered = 0;
+diff --git a/radio/tests/block_ack_test.cpp b/radio/tests/block_ack_test.cpp
+index 6289557..c8eb037 100644
+--- a/radio/tests/block_ack_test.cpp
++++ b/radio/tests/block_ack_test.cpp
+@@ -77,6 +77,10 @@ int main() {
+          "it accepts, echoing the token");
+   expect(answer[body + 5] == 0x02 && answer[body + 6] == 0x10,
+          "it grants 64 frames on TID 0, immediate, without A-MSDU");
++  const auto declined = block_ack::response(*request, kOwn, kBssid, 37);
++  expect(declined.size() == answer.size() && declined[body + 2] == 0x25 &&
++             declined[body + 3] == 37 && declined[body + 4] == 0,
++         "a backend without a receive BA responder can decline the request");
+ 
+   auto wide = *request;
+   wide.buffer_frames = 256;
+diff --git a/radio/tests/outgoing_session_test.cpp b/radio/tests/outgoing_session_test.cpp
+index d5e80b4..870cc2c 100644
+--- a/radio/tests/outgoing_session_test.cpp
++++ b/radio/tests/outgoing_session_test.cpp
+@@ -83,6 +83,62 @@ int main() {
+     expect(again && again->start_sequence == 2,
+            "and it is asked again, from where the numbers stopped");
+   }
++  {
++    OutgoingSession session;
++    Clock::time_point now = start;
++    for (unsigned round = 0; round < OutgoingSession::kMostRenewals; round++) {
++      const auto ask = frames_until_ask(session, kPeer, now, before);
++      expect(ask.has_value(), "a peer-ended session is asked again");
++      expect(session.answered(answer_to(*ask, true, 64)) == 64,
++             "and the renewed request opens a session");
++      expect(session.number(kPeer).has_value(),
++             "frames are numbered in the renewed session");
++      expect(session.ended({.peer = kPeer, .tid = 0, .by_sender = false}),
++             "the peer can end that session too");
++      if (round == 0) {
++        expect(!frames_until_ask(session, kPeer, now + milliseconds(500),
++                                 before),
++               "a peer-ended session is not asked again during backoff");
++      } else if (round == 1) {
++        expect(!frames_until_ask(session, kPeer, now + seconds(2),
++                                 before - 1),
++               "the frame threshold starts over after a peer ends it");
++      }
++      now += seconds(2);
++    }
++    const auto renewed = frames_until_ask(session, kPeer, now, before);
++    expect(renewed &&
++               session.asks() == OutgoingSession::kMostRenewals + 1,
++           "after three peer-ended sessions it asks again and counts each request");
++  }
++  {
++    OutgoingSession session;
++    Clock::time_point now = start;
++    unsigned opened = 0;
++    for (unsigned round = 0; round <= OutgoingSession::kMostRenewals; round++) {
++      const auto ask = frames_until_ask(session, kPeer, now, before);
++      if (!ask) break;
++      opened++;
++      expect(session.answered(answer_to(*ask, true, 64)) == 64,
++             "each request that reaches the peer opens a session");
++      expect(session.number(kPeer).has_value(),
++             "the opened session numbers frames");
++      expect(session.ended({.peer = kPeer, .tid = 0, .by_sender = false}),
++             "and each session is ended by the peer");
++      now += seconds(2);
++    }
++    expect(opened == OutgoingSession::kMostRenewals + 1,
++           "the renewal allowance lets one more session open");
++    const uint64_t total = session.asks();
++    expect(total == opened, "every request stays in the total count");
++    expect(!frames_until_ask(session, kPeer, now + seconds(10), before * 10) &&
++               session.asks() == total,
++           "after the renewal allowance is used up it waits out the quiet period");
++    const auto quiet_again =
++        frames_until_ask(session, kPeer, now + seconds(40), before);
++    expect(quiet_again && session.asks() == total + 1,
++           "after the quiet period it asks once more, not in a storm");
++  }
+   {
+     OutgoingSession session;
+     const auto ask = frames_until_ask(session, kPeer, start, before);
+diff --git a/radio/winawdl_radio.cpp b/radio/winawdl_radio.cpp
+index f8f78db..8f02ba7 100644
+--- a/radio/winawdl_radio.cpp
++++ b/radio/winawdl_radio.cpp
+@@ -635,8 +635,14 @@ void answer_block_ack(IRadio &radio, PipeServer &pipe, Session &session,
+   }
+   if (!radio.AcceptBlockAck({request->peer}, request->tid,
+                             request->start_sequence,
+-                            block_ack::granted_frames(*request)))
++                            block_ack::granted_frames(*request))) {
++    /* The card has no receive-side Block Ack responder on this backend
++     * (RTL8821CU's Jaguar2 HAL returns false). Silence makes the peer repeat
++     * ADDBA and stall its own ACK traffic; decline so it stays unaggregated. */
++    send_frame(radio, capture, rates,
++               block_ack::response(*request, own, bssid, 37));
+     return;
++  }
+   session.reorder.start(request->peer, request->tid, request->start_sequence,
+                         pipe);
+   send_frame(radio, capture, rates, block_ack::response(*request, own, bssid));
+@@ -1034,7 +1040,13 @@ int main(int argc, char **argv) {
+ 
+   WiFiDriver driver(logger);
+   devourer::DeviceConfig config;
+-  config.tx.retry_limit = options->retries;
++  /* RTL8821CU high-throughput: 7 retries expire inside the iPhone's
++   * 100-600 ms AWDL pauses and TCP falls back to RTO. 96 MiB measured
++   * retransmits 1.6-2.0% at 7, 0.69% at 31 and 0.29% at 62 (3.0 MiB/s). */
++  config.tx.retry_limit =
++      options->usb_id == "0bda:c820" && options->data_rate == "VHT1SS_MCS9/40/SGI"
++          ? 62
++          : options->retries;
+   /* windrop (RTL8852B carrier sense): devourer leaves the RTL8852B die's
+    * CCA gates cleared, as unmeasured, and the card then sends over the
+    * phone's frames: an iPhone's upload ran at 6-10 MB/s with 25-50% of its

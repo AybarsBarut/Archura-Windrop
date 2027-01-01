@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="288" viewBox="0 0 296 144" preserveAspectRatio="xMaxYMax meet">
+ <defs>
+ <linearGradient id="faded"><stop stop-color="white" stop-opacity="0"/><stop offset=".53" stop-color="white"/></linearGradient>
+ <linearGradient id="setting" x2="0" y2="1"><stop stop-color="var(--gold)"/><stop offset="1" stop-color="var(--pink)"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="var(--mid)"/><stop offset="1" stop-color="var(--first)"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="var(--first)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient>
+ <mask id="leftfade"><rect width="296" height="144" fill="url(#faded)"/></mask>
+ <clipPath id="disk"><path d="M150 20h82v42h-82zM150 64h82v5h-82zM150 72h82v4h-82zM150 79h82v3h-82zM150 86h82v2h-82z"/></clipPath>
+ </defs>
+ <g mask="url(#leftfade)">
+ <circle cx="191" cy="64" r="33" clip-path="url(#disk)" fill="url(#setting)" opacity=".91"/>
+ <path fill="url(#mount)" opacity=".36" d="M0 91 63 72 88 77 132 55 151 67 161 65 189 88 226 72 234 73 282 49 296 58V98H0Z"/>
+ <path fill="var(--first)" opacity=".43" d="M0 74 46 67 75 76 91 68 115 80 140 76 180 94 204 89 216 84 230 85 263 69 278 71 296 60V99H0z"/>
+ <path fill="var(--mid)" opacity=".5" d="m0 86 34-25 45 31 43-7 36 9 38 4 22-4 38-6 26-9 14 1v19H0Z"/>
+ <path fill="url(#floor)" d="M0 99h296v45H0z"/>
+ <path stroke="var(--mid)" opacity=".48" stroke-width=".65" d="M0 99h296M0 102h296M0 107h296M0 115h296M0 127h296M0 143h296M55 99l-205 46M80 99l-168 46M104 99l-128 46M128 99l-92 46M152 99l-54 46M176 99l-19 46M200 99l18 46M224 99l56 46M248 99l92 46M272 99l130 46"/>
+ <g fill="var(--mid)"><path d="M115 24q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6M253 34q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/><circle cx="140" cy="18" r="1.4"/><circle cx="227" cy="25" r="1"/><circle cx="275" cy="22" r="1.6"/><circle cx="95" cy="48" r="1.3"/></g>
+ </g></svg>
